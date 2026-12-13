@@ -1,0 +1,22 @@
+lumaXMB native in-game menu 0.16
+
+Native PAF main-thread/widget integration was reviewed against:
+GrapheneCt/PSVshellPlus, commit b70f1c7fe78882ff1327d50ccd703b0ea429076e.
+https://github.com/GrapheneCt/PSVshellPlus
+MIT license included in PSVshellPlus-MIT.txt.
+
+Typed native API bindings and widget declarations were checked against:
+GrapheneCt/ScePaf-RE, commit 7b1d3b6aca81131fd90c65b81f317909e4feda1c,
+and the exact retail 3.60 SceShell/ScePaf binary profile.
+https://github.com/GrapheneCt/ScePaf-RE
+
+The existing firmware-specific QuickMenuPlus adapter retains its GPL-3.0
+source notice and license. This menu has no dependency on installing
+PSVshellPlus or QuickMenuReborn, and includes no clock-control component.
+
+0.29: native power-button construction replaces optional music-section hook.
+Native PAF positions, colors and sizes are initialized explicitly. No custom renderer.
+
+0.31: Standby, Restart and Power off follow the existing Return to LiveArea
+button in its native parent, using validated native dimensions and spacing.
+No custom renderer, input layer or animation task is introduced.

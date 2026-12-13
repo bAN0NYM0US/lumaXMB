@@ -1,0 +1,40 @@
+path	234-360_size	234-360_sha	234-365_size	234-365_sha	255-365_size	255-365_sha	status
+assets/audio/s_0d49ba696312d1672a48762f.wav	59658	0d49ba696312	59658	0d49ba696312	59658	0d49ba696312	identical all
+assets/audio/s_105ccfe7c73ceacec0aaf414.wav	8970	105ccfe7c73c	8970	105ccfe7c73c	8970	105ccfe7c73c	identical all
+assets/audio/s_1082dec210465f724e8f619a.wav	384044	1082dec21046	384044	1082dec21046	384044	1082dec21046	identical all
+assets/audio/s_23ce586e53200a66b0b82b42.mp3	7112851	23ce586e5320	7112851	23ce586e5320	7112851	23ce586e5320	identical all
+assets/audio/s_33a3f6762381b5b23e4d73bb.wav	154278	33a3f6762381	154278	33a3f6762381	154278	33a3f6762381	identical all
+assets/audio/s_47294b11c18589f660d49a8b.wav	691244	47294b11c185	691244	47294b11c185	691244	47294b11c185	identical all
+assets/audio/s_5d9c1a0aa9296f5a3335b4c3.wav	1166332	5d9c1a0aa929	1166332	5d9c1a0aa929	1166332	5d9c1a0aa929	identical all
+assets/audio/s_b7cee95b3d60805d77aeefeb.wav	6374478	b7cee95b3d60	6374478	b7cee95b3d60	6374478	b7cee95b3d60	identical all
+assets/audio/s_d5cddd06e710b731e4e49b6a.wav	8970	d5cddd06e710	8970	d5cddd06e710	8970	d5cddd06e710	identical all
+assets/bundle/LUMAPSP01.vpk	431108	63b3b72eb478	431108	63b3b72eb478	431110	ff80e3b6af78	DIFFERENT
+assets/bundle/LUMAXMB01.vpk	21312689	73b075088f06	21316610	c3aed4d4569b	21208281	2c07b97757b7	DIFFERENT
+assets/bundle/manifest.json	16168	6fb7b5f42664	16168	9d4528beb237	16168	f04b1af18ecb	DIFFERENT
+assets/bundle/resources.zip	54041854	641402617347	54041854	641402617347	54041854	641402617347	identical all
+assets/licenses/MiniZip-zlib-license.txt	103848	818667d6ab6a	103848	818667d6ab6a	103848	818667d6ab6a	identical all
+assets/licenses/QuickMenuPlus-GPL-3.0.txt	35823	230184f60bae	35823	230184f60bae	35823	230184f60bae	identical all
+assets/licenses/QuickMenuPlus-NOTICE.txt	704	9ac39bfc4444	704	9ac39bfc4444	704	9ac39bfc4444	identical all
+assets/licenses/QuickMenuReborn-MIT.txt	1094	320a0883658f	1094	320a0883658f	1094	320a0883658f	identical all
+assets/licenses/VitaShell-GPL-3.0.txt	35823	230184f60bae	35823	230184f60bae	35823	230184f60bae	identical all
+assets/licenses/hosted-Mbed-TLS.txt	29852	9b405ef4c893	29852	9b405ef4c893	29852	9b405ef4c893	identical all
+assets/licenses/libvita2d-MIT.txt	1110	bfcd754f76d4	1110	bfcd754f76d4	1110	bfcd754f76d4	identical all
+assets/licenses/minimp3-CC0.txt	6556	6a1ee543e528	6556	6a1ee543e528	6556	6a1ee543e528	identical all
+assets/licenses/ps3-icons-sounds-MIT.txt	1070	4394e00d486b	1070	4394e00d486b	1070	4394e00d486b	identical all
+assets/licenses/ps3-icons-sounds.txt	413	23dcbc495749	413	23dcbc495749	413	23dcbc495749	identical all
+assets/licenses/taiHEN-MIT.txt	1075	b82d83d4c589	1075	b82d83d4c589	1075	b82d83d4c589	identical all
+assets/release/boot-5e06070d3bc2ed67.suprx			12200	774803a6a3b2			MISSING in some
+assets/release/boot-bc823ae67890f367.suprx					16748	1fd097c1bf17	MISSING in some
+assets/release/boot-d14b8ed4ddcef65d.suprx	12204	03d5c2c4b291					MISSING in some
+assets/release/manifest.json	594	98c70ebdcdd7	594	dba62e2b9c59	692	1d2a98592153	DIFFERENT
+assets/release/psp-return.suprx	9549	d2e1dd230061	9568	ee13c0949764	9568	ee13c0949764	DIFFERENT
+assets/utility-background.png	54625	67828b8df9c7	54625	67828b8df9c7	54625	67828b8df9c7	identical all
+assets/utility-splash.png	488782	1b53e0bad247	488782	1b53e0bad247	488782	1b53e0bad247	identical all
+assets/xmb/f_6f9cbe5f7c4a3001f5af4e0c.ttf	2309788	6f9cbe5f7c4a	2309788	6f9cbe5f7c4a	2309788	6f9cbe5f7c4a	identical all
+eboot.bin	1007832	d3aaa2d95f3c	1007864	6598bf10da2e	1008564	6400c9bec5b7	DIFFERENT
+sce_sys/icon0.png	2691	d2bada86eb22	2691	d2bada86eb22	2691	d2bada86eb22	identical all
+sce_sys/livearea/contents/bg.png	210494	9707343e8bf2	210494	9707343e8bf2	210494	9707343e8bf2	identical all
+sce_sys/livearea/contents/startup.png	2481	40abf0a7d791	2481	40abf0a7d791	2481	40abf0a7d791	identical all
+sce_sys/livearea/contents/template.xml	245	fdb494c2cd43	245	fdb494c2cd43	245	fdb494c2cd43	identical all
+sce_sys/param.sfo	912	a81e80dec0f5	912	a81e80dec0f5	912	e35ff548a9b7	DIFFERENT
+sce_sys/pic0.png	210494	9707343e8bf2	210494	9707343e8bf2	210494	9707343e8bf2	identical all

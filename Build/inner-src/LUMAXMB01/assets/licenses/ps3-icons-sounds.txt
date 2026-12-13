@@ -1,0 +1,6 @@
+PlayStation 3 icon and system sound preset
+Source: https://github.com/JMRDev0/XMB-PS3-Icons-Sounds-Pack-
+Original systematic artwork and effects, supplied in PS3 Icons + Sounds.zip.
+Archive SHA-256: a6ed2061abac4d3b2ffe32236774c7385b014281a314e8fe2087e7e9a456a865
+Runtime glyph bounds and luminance follow lumaXMB global appearance controls.
+Sound conversions: PCM16 stereo 48kHz, -22 LUFS, -3dBTP ceiling.

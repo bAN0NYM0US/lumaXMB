@@ -1,0 +1,6 @@
+The in-game menu ABI views and firmware profile are adapted from QuickMenuPlus.
+Copyright 2020 Asakura Reiko and Princess-of-Sleeping. GPL-3.0.
+Pinned source: https://github.com/psv-plugins-archive/QuickMenuPlus/tree/a3c468d2139b60f6fce828d03ff6abdb0271056f
+Modified module source is supplied in lumaXMB-Native-Menu-0.31-Source.zip.
+
+Native power additions: QuickMenuPlus source reference https://github.com/PsArchive/QuickMenuPlus commit 5fcdcdd655d61ac9014aa49ea9e4e1508da6c279. Native child creation reviewed against QuickMenuReborn (MIT, Muhammad Ibrahim) and GrapheneCt/ScePaf-RE commit 7b1d3b6aca81131fd90c65b81f317909e4feda1c. No custom renderer or external QuickMenuPlus plugin is enabled.

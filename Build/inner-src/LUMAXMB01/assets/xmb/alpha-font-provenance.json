@@ -1,0 +1,22 @@
+[
+  {
+    "language": "ko",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/KR/NotoSansKR-Regular.otf",
+    "source_sha256": "69975a0ac8472717870aefeab0a4d52739308d90856b9955313b2ad5e0148d68",
+    "asset": "assets/xmb/alpha-ko.otf",
+    "glyphs": 29,
+    "bytes": 7316,
+    "sha256": "bbb7736631310d1a60bc0d84c834ca1b326fdccbf86682a56b3c3f430d5686c6",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "language": "zh-CN",
+    "source": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf",
+    "source_sha256": "faa6c9df652116dde789d351359f3d7e5d2285a2b2a1f04a2d7244df706d5ea9",
+    "asset": "assets/xmb/alpha-sc.otf",
+    "glyphs": 30,
+    "bytes": 9592,
+    "sha256": "60405cb315b6ff1f7fb48d25c53866ce7b54bfa4cdeeba8d78f6c833e56115e0",
+    "license": "SIL Open Font License 1.1"
+  }
+]

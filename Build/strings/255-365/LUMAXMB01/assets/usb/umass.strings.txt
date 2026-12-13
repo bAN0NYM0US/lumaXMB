@@ -1,0 +1,54 @@
+]B]AC|
+45F4F%F
+AFRF F
+"S#B C!O
+p Fbr!F
+`` F!p!F
+!b`*!:
+SceUsbMass
+SceUsbMassForDriver
+SceSblAIMgrForDriver
+SceDebugForDriver
+SceSysclibForDriver
+SceThreadmgrForDriver
+SceSysmemForDriver
+SceSysrootForDriver
+SceIntrmgrForDriver
+SceCpuForDriver
+SceUsbdForDriver
+SceUsbServForDriver
+_sceUsbMassDoRequestSense
+_sceUsbMassDoCSW
+_sceUsbMassDoReadCapacity
+_sceUsbMassWriteSector
+_sceUsbMassGetDevInfo
+_sceUsbMassAttach
+[Umass]%08x:%s: 3 endpoints
+[Umass]%08x:%s: Too many endpoints %d
+[Umass]%08x:%s: CBW send failed %#x
+[Umass]%08x:%s: Data transfer failed ret=%#x usbd=%#x
+[Umass]%08x:%s: CSW length wrong %d
+[Umass]%08x:%s: CSW tag doesnot match %#x %#x
+[Umass]%08x:%s: CSW signature wrong %#x
+[Umass]%08x:%s: CSW receive failed %#x
+[Umass]%08x:%s: RequestSense CBW/Data failed %#x
+[Umass]%08x:%s: residue mismatch %#x %#x %#x
+[Umass]%08x:%s: CSW is not meainingful %#x
+[Umass]%08x:%s: Unit Attention. Drive may not work %#x key=%#x asc=%#x ascq=%#x
+[Umass]%08x:%s: ReadCapacity failed
+[Umass]%08x:%s: Sector size is not %d (%d)
+[Umass]%08x:%s: Capacity is not even %#x
+[Umass]%08x:%s: already attached 
+[Umass]%08x:%s: Read10 CBW/Data failed %#x
+[Umass]%08x:USB mass storage (%04x:%04x) attached
+[Umass]%08x:%s: Device did not become ready
+[Umass]%08x:%s: Multiple LUN %d
+[Umass]%08x:%s: ReadCapacity CBW/Data failed %#x
+[Umass]%08x:%s: Write10 CBW/Data failed %#x
+SceUsbMassLock
+SceUsbMassUsbdSync
+SceUsbMassIOBuf
+_sceUsbMassReadSector
+_sceUsbMassDoCBW
+_sceUsbMassProbe
+YUUUYUUU

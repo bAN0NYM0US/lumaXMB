@@ -1,0 +1,24 @@
+lumaXMB hosted components, 1.1.0
+
+This executable incorporates GPLv3-covered YouTube/ViTube, vita-hw-decoder,
+vita-https, wiliwili/FFmpeg and vitaLINK/Moonlight code. The accompanying source
+archive retains their per-file notices and LICENSE files, full modified module
+sources, dependency sources/archives, build scripts and exact static-library hashes.
+Original MIT-licensed lumaXMB portions retain LICENSE-original-MIT.txt. The new
+geometric glyphs are authored assets; brand names do not grant brand rights.
+
+YouTube sources: vendor/components/tube. GPL-3.0-only. See retained
+THIRD_PARTY_NOTICES.md, external decoder and HTTPS notices.
+vitaLINK sources: vendor/components/link. Main/session ancestry GPL-3.0-or-later;
+Moonlight common, ENet, inih, libuuid and other sources retain their own notices.
+Dependency libraries: vendor/components/dependencies; exact hashes in
+build/hosted/dependency-provenance.json and integration/release-provenance.json.
+FFmpeg is the pinned patched n6.0 tree, including the Vita decoder and local HLS
+seek initialization patch. Curl 8.21.0/Mbed TLS 3.6.5 transport is pinned. The
+OpenSSL pairing/relay, Opus, Expat and Zstandard VitaSDK packages retain their
+upstream terms and packaged provenance. No authentication/pairing files are
+included in the source/build packages.
+
+Build: set VITASDK to the matching VitaSDK toolchain and run build.ps1 -Sdk <path>
+with Python 3. The root CMake target invokes the same audited Windows build.
+Launcher and final-VPK preflights are mandatory. Runtime assets remain RGBA.

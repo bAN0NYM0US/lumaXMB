@@ -1,0 +1,24 @@
+HQ 241
+%llu rev=230 pid=%u request=%llu stage=%u result=%08X
+ur0:/data/lumaXMB/bridge/psp-exit-events.txt
+ux0:/data/lumaXMB/psp-exit-events.txt
+AdrenalineUser
+ScePspemu
+ur0:/data/lumaXMB/bridge/psp-menu-lease.bin
+ur0:/data/lumaXMB/bridge/psp-ready.bin
+ur0:/data/lumaXMB/bridge/psp-exit-go.bin
+luma_psp_return
+Exit PspEmu Application
+AdrenalineDraw
++F F*FiF
++F*F)FO
+kF*F)FO
++F*F)FO
+kF*F)FO
+$kF"F!FO
+LumaPspExit
+SceIofilemgr
+SceModulemgr
+SceLibKernel
+SceThreadmgr
+taihen

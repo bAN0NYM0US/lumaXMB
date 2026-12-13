@@ -1,0 +1,12 @@
+SceShell
+ScePaf
+SceAppMgr
+SceKernelModulemgr
+FullXmbView
+FullXmbView
+SceThreadmgrForDriver
+taihenForKernel
+SceDisplayForDriver
+SceSysclibForDriver
+SceProcessmgrForKernel
+SceSysmemForDriver

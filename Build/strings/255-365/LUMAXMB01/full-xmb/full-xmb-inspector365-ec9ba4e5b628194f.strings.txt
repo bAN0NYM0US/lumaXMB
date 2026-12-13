@@ -1,0 +1,13 @@
+LPR1p@-
+SceShell
+ScePaf
+SceAppMgr
+SceKernelModulemgr
+FullXmbInspector365
+FullXmbInspector365
+SceProcessmgrForKernel
+SceThreadmgrForDriver
+taihenForKernel
+SceSysclibForDriver
+SceProcessmgrForDriver
+SceSysmemForDriver

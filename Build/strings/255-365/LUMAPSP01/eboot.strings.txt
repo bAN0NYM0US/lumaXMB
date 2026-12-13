@@ -1,0 +1,110 @@
+ #F"FC
+##cal!
+`!Ftf4a
+#(`3`
+#h!kSD#`ch
+#h!F0F=D;D#`
+E!h:F(F
+i+F:F0F
+#,` `"q
+##`chK
+FLh@FD
+4 F3`p
+1F h:F
+GrhJE)
+[FBF9+
+//////////
+///////////////////////QOMKIGECA?=;9753
+SUWY[]_acegikmo1qsuw11111y{111}1
+e:FIF(F
+e"FIF(F'F
+5\a5a0F
+*F1F8F
+*F)F8F
+FFDIht
+!F$h(F
+!F$h(F
+BFiFPF
+F]E+FRF(
+` `QFZF
+#h!F@F[D#`
+Ci`ChC
+C`&F@F
+`,F2FUF
+Pj`@FT
+Please enable unsafe homebrew first before using this software.
+ux0:app/PSPEMUCFW/eboot.bin
+Adrenaline has not been installed yet.
+In order to use AdrBubbleBooter you need to install Adrenaline first.
+ux0:app/PSPEMUCFW/eboot.pbp
+app0:/data/boot.bin
+pspemu/
+Select a PSP or PS1 game in lumaXMB first.
+Circle: exit
+ux0:app/PSPEMUCFW/sce_module
+Unverified or mismatched Adrenaline modules.
+Use a supported v7/v8 Bubble Booter installation.
+Circle: exit
+ux0:app/PSPEMUCFW/sce_module/adrenaline_kernel.skprx
+Could not load adrenaline_kernel.skprx. Please reboot or use the AdrBubbleBooterInstaller.
+adrbubblebooter.suprx
+adrenaline_kernel.skprx
+adrenaline_user.suprx
+adrenaline_vsh.suprx
+bootconv.suprx
+log_mutex
+display
+displayblock: 0x%08x
+fd conversion table mutex
+malloc mutex
+sbrk mutex
+Newlib heap
+0123456789ABCDEF
+0123456789abcdef
+(null)
+[VITASDK] FATAL: Exhausted all thread reent resources!
+reent list access mutex
+Infinity
+Balloc succeeded
+/__w/autobuilds/autobuilds/build/newlib-prefix/src/newlib/newlib/libc/stdlib/dtoa.c
+LC_COLLATE
+LC_CTYPE
+LC_MONETARY
+LC_NUMERIC
+LC_TIME
+LC_MESSAGES
+/__w/autobuilds/autobuilds/build/newlib-prefix/src/newlib/newlib/libc/stdlib/mprec.c
+, function: 
+assertion "%s" failed: file "%s", line %d%s%s
+         (((((                  
+AAAAAA
+BBBBBB
+         (((((                  
+AAAAAA
+BBBBBB
+0000000000000000                0000000000000000                
+D0000000000000000                
+\launcher.elf
+SceIofilemgr
+SceCtrl
+SceLibKernel
+taihenUnsafe
+SceThreadmgr
+SceNet
+SceRtcUser
+SceDisplayUser
+SceSysmem
+p8DDD8
+0($$( 
+p     p
+      
+p@@@@@p
+`@@HP`PH
+`     p
+8@0HH0
+????????
+  p p  
+0HHpHHp
+0@@ PPP 
+(            
+888888

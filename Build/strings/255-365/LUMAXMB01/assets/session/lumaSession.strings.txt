@@ -1,0 +1,163 @@
+CiFp" F
+F1FKF(F
+0KFJFo
+JFYF5 
+JF!F4 
+3`#`CF
+)D+D(F
+Z`[F*F0`
+ZI<FPF
+bFsFIF `
+psgm:play?titlei
+p"!F<H
+=cya;aO
+)Fp" F
+[FZF!F
+0KhAF
+d [FRF
+psgm:play?titlei
+[F!F !
+zhci8h!i
+"F!F(h
+%s result=0x%08X detail=0x%08X
+ur0:/data/lumaXMB/bridge/menu-startup.txt
+time_us=%llu pid=%u
+Native button size x100
+Native button local x100
+%llu pid=%u stage=%u result=%08X
+ur0:/data/lumaXMB/bridge/psp-exit-dispatch.txt
+ur0:/data/lumaXMB/global/config.bin
+Explicit native Standby
+ur0:/data/lumaXMB/bridge/status1.bin
+ur0:/data/lumaXMB/bridge/status0.bin
+ur0:/data/lumaXMB/bridge/status.tmp
+Explicit native Power off
+Explicit native Restart
+LUMAHOME1
+LUMAXMB01
+ur0:/data/lumaXMB/global/autoboot.log
+ur0:/data/lumaXMB/global/autoboot.previous.log
+boot=%08X%08X uptime_us=%llu target=%s event=%s result=0x%08X
+ur0:/data/lumaXMB/bridge/return-result.bin
+ur0:/data/lumaXMB/bridge/observer-start.bin
+ur0:/data/lumaXMB/bridge/native-start-result.bin
+ur0:/data/lumaXMB/bridge/launch-events.txt
+ur0:/data/lumaXMB/bridge/launch-events.previous.txt
+boot=%llu time_us=%llu nonce=%llu seq=%u frontend=%u title=%s stage=%u error=0x%08X phase=%u target_pid=%u bound=%u deadline_us=%llu
+PSPEMUCFW
+LUMAPSP01
+ur0:/data/lumaXMB/bridge/menu-result.bin
+boot=%llu time_us=%llu target=%s pid=%u stage=%u error=0x%08X app_id=%d
+ur0:/data/lumaXMB/bridge/menu-events.txt
+ur0:/data/lumaXMB/bridge/cycle-state.bin
+Return to XMB
+Return to LiveArea
+lumaXMB In-game
+Resume game
+Native return geometry unavailable
+Native first Return geometry unavailable
+Native last Return position x100
+impose_plugin
+Native resolved button column unavailable
+Native first Return position x100
+Native power missing factory
+Native power missing style
+Native power allocation failed
+Native power geometry unavailable
+Native power positioning failed
+Native power distinct row
+Native power positioning did not settle
+Native power buttons ready
+ur0:/data/lumaXMB/global/utility-boot.pending
+ux0:/app/LUMAHOME1/eboot.bin
+ur0:/data/lumaXMB/global/autoboot.pending
+ux0:/app/LUMAXMB01/eboot.bin
+psgm:play?titleid=LUMAHOME1
+psgm:play?titleid=LUMAXMB01
+utility-process-observed
+xmb-hello
+readiness-timeout
+launch-refused
+ack-timeout
+circle-skip
+triangle-utility
+disabled
+livearea-ready
+launch-intent
+launch-return
+marker-retired
+ur0:/data/lumaXMB/bridge/menu-resident.bin
+psgm:play?titleid=%s
+ur0:/data/lumaXMB/bridge/psp-ready.bin
+ur0:/data/lumaXMB/bridge/psp-exit-go.bin
+VLNK00001
+VACU00001
+NPXS10079
+NPXS19999
+ScePaf
+Native power plugin
+Native power create
+Native power hash
+Native power size
+Native power position
+Native power get_size
+Native power get_position
+Native power button_type
+ur0:/data/lumaXMB/bridge/cover-request.bin
+ur0:/data/lumaXMB/bridge/cover-ack.tmp
+ur0:/data/lumaXMB/bridge/cover-ack.bin
+boot-armed
+boot-suppressed-or-off
+ur0:/data/lumaXMB/global/disabled
+ur0:/data/lumaXMB/bridge/observe.session
+ur0:/data/lumaXMB/bridge/request0.bin
+ur0:/data/lumaXMB/bridge/request1.bin
+Menu 0.36 stock-buttons startup
+No known quick-menu module loaded
+ScePaf profile
+PAF malloc
+PAF free
+PAF widget lookup
+PAF widget color
+SceShell user module info
+SceShell text length
+Thumb call-site guard
+Original power-widget opcode
+Power additions unavailable; retaining Return buttons
+Pre-hook residency guard
+Button initializer hook
+Background initializer hook
+ur0:/data/lumaXMB/bridge/menu-tint.bin
+Stock Return-button menu ready; custom rendering deprecated
+ur0:/data/lumaXMB/bridge/native-start-ready.bin
+ur0:/data/lumaXMB/bridge/native-start-ack.bin
+ur0:/data/lumaXMB/bridge/psp-menu-lease.bin
+boot=%llu time_us=%llu nonce=%llu seq=%u phase=%u complete=%d home=%u target=%u title=%s other=%d query=0x%08X home_lookup=0x%08X target_lookup=0x%08X bound=%u owned=%u generation=%u
+ur0:/data/lumaXMB/bridge/session-events.txt
+apps=%s,%s,%s,%s,%s,%s,%s,%s
+SceShell
+ur0:/data/lumaXMB/bridge/observe.once
+ur0:/data/lumaXMB/global/runtime.bin
+ur0:/data
+ur0:/data/lumaXMB
+ur0:/data/lumaXMB/bridge
+ur0:/data/lumaXMB/bridge/cycle.once
+luma_cover_watchdog
+luma_home_observer
+QuickMenuPlus
+quickmenuplus
+QuickMenuReborn
+lumaHomeObserver
+SceIofilemgr
+SceModulemgr
+SceCtrl
+SceLibKernel
+SceAppMgrUser
+SceAppMgr
+SceThreadmgr
+SceRtcUser
+SceThreadmgrCoredumpTime
+SceVshBridge
+taihen
+ScePower
+_common_default_style_button
