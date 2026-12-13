@@ -8,11 +8,11 @@
 
 | Package | What to use |
 | --- | --- |
-| [Test Utility installer 2.55 VPK (FW 3.65)](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Installer-2.55-FW3.65-bc82.vpk) | Start here for Vita: installs lumaXMB **3.05**, the Adrenaline helper and resources. |
-| [Test Utility 2.34 · FW 3.60](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Test-Utility-2.34-FW-3.60.vpk) | lumaXMB **2.92**, for 3.60 users. |
-| [Test Utility 2.34 · FW 3.65](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Test-Utility-2.34-FW-3.65.vpk) | lumaXMB **2.92**, for 3.65 users. |
-| [Companion app for Windows](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
-| [Desktop Engine / Wallpaper Engine package](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
+| [Test Utility installer 2.55 VPK (FW 3.65)](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.55/lumaXMB-Installer-2.55-FW3.65-bc82.vpk) | Start here for Vita: installs lumaXMB **3.05**, the Adrenaline helper and resources. |
+| [Test Utility 2.34 · FW 3.60](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.34/lumaXMB-Test-Utility-2.34-FW-3.60.vpk) | lumaXMB **2.92**, for 3.60 users. |
+| [Test Utility 2.34 · FW 3.65](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.34/lumaXMB-Test-Utility-2.34-FW-3.65.vpk) | lumaXMB **2.92**, for 3.65 users. |
+| [Companion app for Windows](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
+| [Desktop Engine / Wallpaper Engine package](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
 
 ## A quick look
 
