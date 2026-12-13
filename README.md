@@ -8,7 +8,7 @@
 
 | Package | What to use |
 | --- | --- |
-| [Test Utility installer 2.55 VPK (FW 3.65)](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.55/lumaXMB-Installer-2.55-FW3.65-bc82.vpk) | Start here for Vita: installs lumaXMB **3.05**, the Adrenaline helper and resources. |
+| [Test Utility installer 2.55 VPK (FW 3.65 only)](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.55/lumaXMB-Installer-2.55-FW3.65-bc82.vpk) | Start here on FW 3.65: installs lumaXMB **3.05**, the Adrenaline helper and resources. 3.60 users, use the 2.34 build below. |
 | [Test Utility 2.34 · FW 3.60](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.34/lumaXMB-Test-Utility-2.34-FW-3.60.vpk) | lumaXMB **2.92**, for 3.60 users. |
 | [Test Utility 2.34 · FW 3.65](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.34/lumaXMB-Test-Utility-2.34-FW-3.65.vpk) | lumaXMB **2.92**, for 3.65 users. |
 | [Companion app for Windows](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
