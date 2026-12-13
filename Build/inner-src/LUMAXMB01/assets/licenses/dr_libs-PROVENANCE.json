@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/mackron/dr_libs",
+  "commit": "d422edf14ec2b81ac40a7f22b5a7f64276b5fc34",
+  "license": "MIT-0 alternative, notices preserved",
+  "files": {
+    "dr_mp3.h": "b20b683c4e15ed9ca097427801a70b32e6afc3a389c9caec3653d373b3a222c5",
+    "dr_flac.h": "b7b21c2ebaa3b0cb0fcdc2205bb6f64ba70f607d831eaaae6127f6f6bd41fa5b",
+    "LICENSE": "a13603628866863f196c0201891a6dcc8062481e83b5d686f34cf9e45ceec899"
+  }
+}

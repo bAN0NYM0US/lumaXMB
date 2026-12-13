@@ -1,0 +1,93 @@
+zcFXB1
+Qh"(1r
++h#`XL
+DK[m?+
+2F9F@F
+K[m?+?
+kF0h"F9F
+]B]A(F
+LXA1XWS1C
+LXV1@KL
+#,` `"q
+##`chK
+FLh@FD
+4 F3`p
+1F h:F
+GrhJE)
+[FBF9+
+//////////
+///////////////////////QOMKIGECA?=;9753
+SUWY[]_acegikmo1qsuw11111y{111}1
+5\a5a0F
+*F1F8F
+*F)F8F
+FFDIht
+!F$h(F
+!F$h(F
+Ci`ChC
+C`&F@F
+`,F2FUF
+Pj`@FT
+`!Ftf4a
+BFiFPF
+F]E+FRF(
+` `QFZF
+#h!F@F[D#`
+##cal!
+fd conversion table mutex
+malloc mutex
+sbrk mutex
+Newlib heap
+0123456789ABCDEF
+0123456789abcdef
+(null)
+[VITASDK] FATAL: Exhausted all thread reent resources!
+reent list access mutex
+Infinity
+Balloc succeeded
+/__w/autobuilds/autobuilds/build/newlib-prefix/src/newlib/newlib/libc/stdlib/dtoa.c
+LC_COLLATE
+LC_CTYPE
+LC_MONETARY
+LC_NUMERIC
+LC_TIME
+LC_MESSAGES
+/__w/autobuilds/autobuilds/build/newlib-prefix/src/newlib/newlib/libc/stdlib/mprec.c
+, function: 
+assertion "%s" failed: file "%s", line %d%s%s
+NPXS19999
+ux0:/data/637ace375fbb9a6d/%016llx
+ux0:/data/637ace375fbb9a6d/worker-%016llx-%016llx-%016llx-%u-%u.once
+ux0:/data/637ace375fbb9a6d/qualification-%016llx-%016llx-%016llx.json
+{"build":"%016llx","boot":%llu,"sample":%llu,"worker":%u,"thread":%u,"result":%d,"capabilities":%u,"lease_error":%d,"attempted":%u,"done":%u,"settled":%u,"last_frame_sample":%llu,"last_frame_owner":%u,"last_frame_expected":%u,"last_frame_thread":%d,"last_frame_result":%d,"last_frame_width":%u,"last_frame_height":%u,"last_frame_pitch":%u,"last_frame_vblank":%u,"last_frame_vcount":%u}
+LUMAXMB01
+ux0:/data/637ace375fbb9a6d/worker-state-%016llx-%016llx-%016llx-%u.json
+{"build":"%016llx","boot":%llu,"request":%llu,"sample":%llu,"worker":%u,"thread":%u,"phase":%u,"error":%d,"native_op":%u,"native_result":%d,"native_capabilities":%u,"close_consumed":%u,"menu_mode":%u,"return_pid":%u,"generation":%llu,"lease_error":%d,"lease_done":%u,"lease_settled":%d,"rpc_op":%u,"rpc_us":%llu,"commit_kind":%u,"commit_command":%u,"commit_us":%llu,"commit_sync_us":%llu,"commit_open_us":%llu,"commit_write_us":%llu,"commit_close_us":%llu,"commit_readback_us":%llu,"close_waits":%u}
+LUMAXWK01
+XFS%08x%08x
+XF%c%08x%016llx
+ux0:/data/637ace375fbb9a6d/worker-admission.bin
+XFB%08x%08x
+FullXmbBootstrapV1
+XFNative%08x%08x
+LumaFullXmbNativeV3
+FullXmbPublish
+FullXmbTrace
+ux0:/data/637ace375fbb9a6d/worker-start-failed-%016llx-%08x.json
+{"build":"%016llx","pid":%u,"stage_result":%d,"entered":%llu,"sample":%llu,"admission_sample":%llu,"admission_frame":%llu,"admission_frontend":%u}
+%016llx/%016llx/
+ux0:/data/637ace375fbb9a6d/
+0000000000000000                
+         (((((                  
+AAAAAA
+BBBBBB
+0000000000000000                
+\worker.elf
+SceIofilemgr
+SceLibKernel
+SceAppMgrUser
+SceThreadmgr
+SceNet
+SceRtcUser
+SceSysmem
+SceProcessmgr

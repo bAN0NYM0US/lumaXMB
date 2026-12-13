@@ -1,0 +1,83 @@
+LXV1@KL
+d}DM+hU
+@C3Hp"
+ pGCk[
+pGLXG1
+ pGLXF1
+#RF9F^
+e0"YF(F
+jF!l F
+JF ! F
+?h"! F
+:F#! F
+BF9F F
+KFJF9F@F
+D %! F
+IK:F&! F
+cAF FC
+;F:F)F&
+2FIF F
+2FIF F
+$ F;hY
+b 5Ib"
+2HpG1H;
+0J1I#H
+"F!F(F
+NPXS19999
+SceShell
+ScePaf
+ux0:/data/0988c5b37565bd33/boundary-%016llx-%016llx-%016llx-%u.json
+{"diagnostic_only":true,"build":"%016llx","boot":%llu,"request":%llu,"sample":%llu,"event":%u,"result":%d,"dropped":%u,"prior_write_failures":%u}
+ux0:/data/0988c5b37565bd33/scope-%016llx-%016llx-%016llx-%u.json
+{"build":"%016llx","boot":%llu,"request":%llu,"sample":%llu,"event":%u,"worker_rpc_sample":%llu,"worker_sequence":%llu,"worker_op":%u,"worker_fresh":%d,"lifecycle_fault":%d,"visible_generation":%llu,"consumed":%u,"return_pid":%u,"family_pid":%u,"family_thread":%u,"family_app":%u,"family_generation":%u,"menu_result":%d,"menu_fault":%d,"menu_enabled":%u,"menu_claimed":%u,"menu_registered":%u,"menu_pending":%u,"lease_error":%d,"lease_done":%u,"lease_settled":%d,"return_stage":%u,"return_resolved":%u,"return_info_result":%d,"return_status_result":%d,"return_status_bits":%d,"return_thread":%d,"return_thread_result":%d,"return_parent":%d,"return_frame_result":%d,"return_frame_owner":%u,"return_frame_thread":%d,"surface_result":%d,"surface_owner":%u,"surface_thread":%d,"surface_width":%u,"surface_height":%u,"surface_sample":%llu}
+LUMAXMB01
+ux0:/data/0988c5b37565bd33/startup-health-%016llx-%016llx-%016llx.json
+{"build":"%016llx","boot":%llu,"sample":%llu,"qualified":%u,"provider_fault":%d,"display_healthy":%d,"sound_healthy":%d,"menu_healthy":%d,"lease_error":%d,"done":%u,"settled":%d,"gain_state":%u,"gain_requested":%u,"gain_error":%d,"gain_stage":%d,"gain_profile":%d,"gain_current":%d,"gain_expected":%d,"gain_original":[%u,%u,%u],"gain_targets":[%d,%d,%d],"memory_result":%d,"memory_user":%d,"memory_cdram":%d,"memory_phycont":%d,"menu_pool_bytes":%u}
+XFNative%08x%08x
+LumaFullXmbNativeV4
+FullXmbNative
+FullXmbScopeTrace
+NPXS10032
+LUMAXWK01
+ux0:/data/0988c5b37565bd33/family-%016llx-%016llx-%016llx-g%u-%u.once
+ux0:/data/0988c5b37565bd33/background-%016llx-%016llx-%016llx-%u.once
+ux0:/data/0988c5b37565bd33/launch-%016llx-%016llx-%016llx-%u.once
+psgm:play?titleid=%s
+Return to XMB
+Return to LiveArea
+LUMAPSP01
+PSPEMUCFW
+ux0:/data/0988c5b37565bd33/menu-%016llx-%016llx-%016llx-%u.once
+QuickMenuPlus
+quickmenuplus
+QuickMenuReborn
+%016llx/%016llx/
+ux0:/data/0988c5b37565bd33/
+ux0:/data
+ux0:/data/0988c5b37565bd33
+SceDriverUser
+FullXmbRestore
+`o 4a4c
+NPXS19999
+ux0:/data/0988c5b37565bd33/%016llx-%016llx-%016llx-%016llx-%x-%x-%x-%08x.bin
+LUMAXMB01
+ux0:/data/0988c5b37565bd33/%016llx
+/%016llx
+SceShell
+ScePaf
+ux0:/data/0988c5b37565bd33/gain-%016llx-%016llx-%016llx-%016llx.once
+FullXmbNative0988c5b3
+FullXmbBootstrap
+SceIofilemgr
+SceModulemgr
+FullXmbResident
+SceLibKernel
+SceAppMgrUser
+SceAppMgr
+SceThreadmgr
+SceAudio
+SceSysmem
+SceVshBridge
+FullXmbView365
+FullXmbInspector365
+taihen

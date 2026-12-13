@@ -1,0 +1,57 @@
+# vitaTube third-party notices
+
+vitaTube derives from ViTube and is licensed under GPL-3.0-only (see `LICENSE`). The VPK
+statically links the components below; their licence texts ship inside the
+VPK under `licenses/` and the complete corresponding source is this application
+source archive that accompanies the VPK plus the pinned upstream sources
+named here.
+
+| Component | Licence | Source |
+|-----------|---------|--------|
+| ViTube application base, commit `a8c4ac8405e13ca1ec6e7c64ae6d888649c9de9f` | GPL-3.0-only | https://github.com/shorelight82/vitube-vpk |
+| VacuumTube adapted settings styles and interface references, commit `3fa684ec5bb69d6df00ea934c74556cd05432c0f` | MIT | https://github.com/shy1132/VacuumTube; `licenses/VacuumTube-MIT.txt` |
+| vita-hw-decoder, vita-https (`external/`) | GPL-3.0-only | this archive |
+| VitaWave ancestry of `src/media/vita_decoder.c` | GPL-3.0-only | this archive |
+| FFmpeg n6.0, commit `ea3d24bbe3c58b171e55fe2151fc7ffaca3ab3d2`, configured without `--enable-gpl` | LGPL-2.1-or-later | https://github.com/FFmpeg/FFmpeg |
+| wiliwili `h264_vita` backend, commit `88e5876bea9502d06f46a8656e3530684d3aaf7d` (patch sha256 `2d38529d10c74560db3909cf8c2f3e359b128c04fb29f6dd0085770ed81cef6c`), plus `external/vita-hw-decoder/tools/h264-vita-dpb.patch` and `h264-vita-internal-decode.patch`; the patched FFmpeg is therefore GPL-3.0 | GPL-3.0 | https://github.com/xfangfang/wiliwili |
+| libcurl | curl licence | https://curl.se/docs/copyright.html |
+| Mbed TLS 3.6.5 | Apache-2.0 | https://github.com/Mbed-TLS/mbedtls |
+| zlib, Zstandard | zlib licence, BSD-3-Clause | https://zlib.net, https://github.com/facebook/zstd |
+| certifi root-CA bundle (`external/vita-https/src/ca_bundle.c`) | MPL-2.0 | see `external/vita-https/CA_BUNDLE_PROVENANCE.md` |
+| jansson (`external/jansson`) | MIT | https://github.com/akheron/jansson |
+| Roboto Regular, official googlefonts/roboto-2 commit `38062f4b4a0be4346d07a928408da21602545e9e` (`assets/font.ttf`) | Apache-2.0 | `assets/FONT-LICENSE.txt`, `assets/FONT-PROVENANCE.json`; https://github.com/googlefonts/roboto-2 |
+| DejaVu Sans, secondary glyph fallback (`assets/fallback.ttf`) | Bitstream Vera / DejaVu licence | `assets/FALLBACK-FONT-LICENSE.txt` |
+| Noto Emoji (`assets/emoji.ttf`) | OFL-1.1 | `assets/EMOJI-LICENSE.txt` |
+| vita2d, VitaSDK | MIT / respective licences | https://vitasdk.org |
+
+`external/vita-hw-decoder/tools/build-ffmpeg.sh` reproduces the patched
+FFmpeg build and installs the exact upstream source archives next to the
+generated libraries (`build/deps/ffmpeg-vita-hw/share/sources/`).
+
+Local changes to vendored `vita-https`: `VitaHttpsRequest` can reference an
+optional second cancellation-flag pointer slot. Progress callbacks observe
+both sources, permitting HLS session/seek cancellation while keeping the
+factory's shutdown flag independent. Source and regression tests are included
+in this application archive; the library remains GPL-3.0-only. Revision 0.2
+also changes media prefetch cancellation/priority, connection reuse and
+bounded throughput/request timeouts. The vendored hardware decoder's startup
+buffer policy is locally adjusted to target approximately half a second of
+video. Full corresponding modified library source is included here.
+
+Revision 0.4 uses the icon supplied by the user (`assets/youtube-user.png`) for
+the launcher and in-app identity. The original PNG is retained in source and
+resized by the launcher asset build. YouTube's name/logo belong to their owner;
+the app's GPL licence does not grant rights to those brand assets. The older
+original vitaTube vector remains historical source artwork and is not displayed.
+
+### Revision 0.5 authored assets and Roboto Bold
+
+The rounded play/pause SVG and PNG assets are original project graphics under
+the application's GPL-3.0-only license. The supplied YouTube logo is unchanged;
+the UI-size derivative only resizes it and does not claim brand rights.
+Roboto Bold is pinned to googlefonts/roboto-2 commit
+38062f4b4a0be4346d07a928408da21602545e9e, src/hinted/Roboto-Bold.ttf,
+SHA256 61f89f8db49261c2f6106e8dccc35df7b2f7ed909020db40a3fc905e95f99334.
+It uses the existing assets/FONT-LICENSE.txt (Apache-2.0), shipped in the VPK.
+The optional NV12 filter callback is part of the included modified decoder
+source; its corresponding code travels in the application source archive.

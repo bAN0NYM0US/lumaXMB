@@ -1,0 +1,11 @@
+LUMAXMB01
+LumaKey%08x
+NPXS19999
+LumaPanelKey1
+luma panel key observer
+LumaPanelKey1
+SceCtrl
+SceLibKernel
+SceAppMgrUser
+SceThreadmgr
+SceRtcUser

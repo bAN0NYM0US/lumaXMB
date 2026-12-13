@@ -1,0 +1,7 @@
+ReAvPlayer by SonicMastr, based on GrapheneCt's reverse engineering.
+MIT license: assets/licenses/ReAvPlayer-LICENSE.txt
+Source: https://github.com/SonicMastr/ReAvPlayer
+Bundled module: https://github.com/SonicMastr/Vita-Media-Player/blob/main/modules/reAvPlayer.suprx
+Git blob d0a8df61bed6bc7920b044b099fa63f51a9f5db4
+SHA-256 8b6d26c97b7e9a3b24ae69d2eadf1f6e7223102dcc375b9ca30e466815a04850
+Loaded inside lumaXMB only. No system plugin configuration is changed.

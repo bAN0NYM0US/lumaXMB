@@ -1,0 +1,26 @@
+a;h;b;k{b
+x`9`L 
+Ran sceVideodecQueryMemSize_patch
+Ran sceAvcdecQueryDecoderMemSize_patch
+Ran _sceVideodecInitLibraryWithUnmapMem_patch
+Ran sceAvcdecCreateDecoder_patch
+Ran sceAvcdecDecode_patch
+SceAvcdecCtrl frameBuf.size %d
+sceAvcdecDecodeAuInternal() 0x%08x
+sceAvcdecDecodeGetPictureWithWorkPictureInternal() 0x%08x
+picture array: numOfOutput %d
+ numOfElm %d
+## Start AV Player Module: %d
+SceAvcodecUser
+Hook 0: 0x%08x
+Hook 1: 0x%08x
+Hook 2: 0x%08x
+Hook 3: 0x%08x
+Hook 4: 0x%08x
+SceAvPlayer
+## MODULE STOP ##
+reAvPlayer
+SceLibKernel
+taihen
+SceVideodecUser
+SceSysmodule

@@ -1,0 +1,12 @@
+en	Public alpha: known bugs and experimental features. Press X or START to continue. Hold L and R to disable this prompt.
+de	Öffentliche Alpha mit bekannten Fehlern und experimentellen Funktionen. Mit X oder START bestätigen und fortfahren.
+es	Alfa pública con errores conocidos y funciones experimentales. Pulsa X o START para aceptar y continuar.
+fr	Alpha publique avec bugs connus et fonctions expérimentales. Appuyez sur X ou START pour accepter et continuer.
+it	Alpha pubblica con bug noti e funzioni sperimentali. Premi X o START per confermare e continuare.
+nl	Openbare alfa met bekende fouten en experimentele functies. Druk op X of START om te bevestigen en door te gaan.
+pt	Alfa pública com erros conhecidos e funções experimentais. Prima X ou START para confirmar e continuar.
+ru	Публичная альфа: известные ошибки и экспериментальные функции. Нажмите X или START для подтверждения и продолжения.
+ja	公開アルファ版：不具合と実験的機能があります。XまたはSTARTで確認し続行。
+ko	공개 알파: 알려진 버그와 실험 기능. X / START로 확인 후 계속.
+zh-CN	公开测试版含已知问题及实验功能。按X或START确认并继续。
+zh-TW	公開測試版含已知問題及實驗功能。按X或START確認並繼續。
