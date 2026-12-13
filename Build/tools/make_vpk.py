@@ -15,7 +15,12 @@ def pack(src: Path, out: Path):
     files = sorted(p for p in src.rglob("*") if p.is_file())
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for p in files:
-            z.write(p, p.relative_to(src).as_posix())
+            # Deterministic entries: fixed timestamp/permissions so the same
+            # contents pack to identical bytes on any machine/clone time.
+            zi = zipfile.ZipInfo(p.relative_to(src).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            z.writestr(zi, p.read_bytes(), compresslevel=6)
     print(f"packed {len(files)} files -> {out} ({out.stat().st_size} bytes)")
 
 def inventory(vpk: Path):

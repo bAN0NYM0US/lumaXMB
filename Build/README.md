@@ -1,82 +1,56 @@
-# Build/ — recovered 2.55 (FW 3.65) tree and rebuild tooling
+# Build/ — Installer 2.56 (merged Enso 3.60 + 3.65), recovered tree & tooling
 
-This folder was recovered on 2026-12-13 by unpacking the shipped
-`lumaXMB-Installer-2.55-FW3.65-bc82.vpk` (and its nested packages).
-Original release files were not modified; all work was done on copies.
+Recovered/merged on 2026-12-13 from the shipped 2.34 (FW 3.60 / 3.65)
+and 2.55 (FW 3.65) VPKs. Original release files were never modified;
+all work was done on copies. See `reports/MERGED-2.56.md` for the full
+merge notes, the installer gate patch, and known limitations.
 
 ## What is in here
 
 | Path | Contents |
 |---|---|
-| `vpk-src/` | Unpacked contents of the shipped 2.55 VPK (37 files). Repacking it reproduces the shipped VPK file-for-file (verified). Three payloads are fetched at build time instead of stored here — see below. |
-| `inner-src/LUMAXMB01/` | Unpacked lumaXMB 03.05 package (479 files) — edit assets here. Its `eboot.bin` is fetched at build time (see below). |
-| `inner-src/LUMAPSP01/` | Unpacked Launch Assistant 01.03 package. |
-| `elf/255-365/` | Every executable converted from Sony SELF to ARM ELF (`tools/fself_extract.py`). Segments in these fself files are plain/zlib, so conversion is lossless. Build‑machine path strings in the frontend ELF copy are redacted same‑length (code bytes unchanged). |
-| `decompiled/255-365/` | Ghidra pseudo‑C for every 2.55 executable (reconstruction aid — not the original C source). Build‑machine paths are redacted. |
-| `strings/` | `strings` dumps of each ELF (helps locate paths, hashes, feature flags). Build‑machine paths are redacted. |
-| `reports/` | 2.34 vs 2.55 comparison and full file inventory (identifiers redacted). |
-| `tools/` | `make_vpk.py` (pack/verify VPKs), `update_bundle_manifest.py`, `fself_extract.py`, `build-2.55.sh`. |
+| `vpk-src/` | Merged outer Test Utility tree (2.56). `eboot.bin` is the patched installer (dual‑firmware gate, neutral merged strings, updated bundle hashes — see reports). Three payloads are fetched/built at build time (below). |
+| `inner-src/LUMAXMB01/` | Union inner package (483 files): shared assets + **both** firmware module stacks (`290d…` for 3.60, `0988…`/`inspector365`/`view365` for 3.65, common `a828…` core), both 2.34 boot modules, plus 2.55 asset updates (`boot-title.png`, `pic0.png`, `lumaXMB_usb.skprx`). Its `eboot.bin` is fetched at build time. |
+| `inner-src/LUMAPSP01/` | Launch Assistant 1.03 (from 2.55; eboot identical across builds). |
+| `elf/merged/` | Every executable in the merged build as ARM ELF (SELF segments are plain/zlib; conversion via `tools/fself_extract.py`). Build‑machine path strings in the frontend ELF copy are redacted same‑length. |
+| `decompiled/merged/` | Ghidra pseudo‑C for the merged executables (reconstruction aid — not original C source). |
+| `strings/merged/` | `strings` dumps of the ELFs. |
+| `reports/` | 2.34 vs 2.55 comparison, file inventory, and `MERGED-2.56.md`. |
+| `tools/` | `build-2.56.sh`, `make_vpk.py` (deterministic pack/verify), `update_bundle_manifest.py`, `fself_extract.py`. |
 
-## Identifier redaction — what was removed, and the three fetched files
+## Identifier redaction & fetched payloads
 
-No identifying information from the original build machine or from the
-maintainer's machine is present in this folder's text files, scripts,
-decompiled output, string dumps, or ELF copies (verified by scanning
-for build‑machine usernames and home‑directory paths before upload).
+No identifying information (original build‑machine paths/usernames, or
+maintainer machine paths) is present in this folder's tracked files —
+verified by scanning for those byte patterns before upload. Three
+shipped payloads embed such identifiers inside the binaries/metadata
+themselves and are not stored here; `tools/build-2.56.sh` fetches the
+first two from the public `alpha-2.34` release and hash‑verifies them,
+and builds the third deterministically from `inner-src/`:
 
-Three shipped payloads embed such identifiers **inside the shipped
-binaries/metadata themselves** and therefore are not stored here:
+- `vpk-src/assets/bundle/resources.zip` (fetched, SHA‑256 verified)
+- `inner-src/LUMAXMB01/eboot.bin` (fetched, SHA‑256 verified)
+- `vpk-src/assets/bundle/LUMAXMB01.vpk` (built, SHA‑256 verified)
 
-- `vpk-src/assets/bundle/LUMAXMB01.vpk` (contains the frontend eboot,
-  whose compiled‑in assert paths reference the original build tree)
-- `vpk-src/assets/bundle/resources.zip` (its provenance JSON entries
-  reference original source locations on the build machine)
-- `inner-src/LUMAXMB01/eboot.bin` (same frontend binary)
-
-`tools/build-2.55.sh` fetches these three from the public `alpha-2.55`
-GitHub release on first build, hash‑verifies them against
-`assets/bundle/manifest.json`, and caches them under `.cache/`
-(git‑ignored). Removing the identifiers from those binaries in place is
-not possible without changing their hashes/module IDs and breaking the
-installer's integrity checks — that requires a rebuild from the
-original C source. The files are already public as part of the shipped
-release; this folder simply does not duplicate them.
-
-## Honesty note — what this is and is not
-
-Everything **except the C code** is the shipped material: assets,
-manifests, `param.sfo` and licenses are the shipped files themselves.
-The executables exist here as shipped SELF binaries (in `vpk-src/` /
-`inner-src/`, or fetched as above) and as recovered ELFs. The original
-C source is **not** in the VPKs. The pseudo‑C in `decompiled/` is a
-reconstruction aid for contributors, not the original source. If the
-original source tree is available, it should replace/augment the
-`elf/` + `decompiled/` + `strings/` material.
-
-## Rebuild the VPK (macOS / Linux)
+## Rebuild (macOS / Linux)
 
 ```bash
-bash tools/build-2.55.sh
+bash tools/build-2.56.sh
 ```
 
-This fetches the three payloads above on first run (network required
-once; later builds are offline), hash‑verifies them, packs `vpk-src/`
-into `out/`, and verifies the result file‑for‑file against the shipped
-release copy (contents identical; zip metadata may differ). Requires
-Python 3 (standard library), `curl`, and `unzip`. See the wiki
-“Building” pages for the step‑by‑step version. Windows build
-instructions are intentionally not provided; the project is phasing
-Windows out.
+Requires Python 3 (stdlib), `curl`, `unzip`. First run needs network
+once (to fetch the two payloads into `.cache/`); later runs are
+offline. Packing is deterministic: same contents → same bytes.
+Output: `out/lumaXMB-Installer-2.56-merged.vpk`.
 
-`bash tools/build-2.55.sh --rebuild-inner` additionally repacks the inner
-packages from `inner-src/` and refreshes `assets/bundle/manifest.json`.
-Note that zip metadata changes the inner `.vpk` SHA‑256 values, and those
-values are also embedded as strings in the outer installer eboot — so an
-inner rebuild also requires updating those constants in the outer eboot
-(see `reports/COMPARISON-2.34-vs-2.55.md`).
+## Status — read before installing
 
-Editing any binary in `vpk-src/` changes its SHA‑256, which is embedded
-in `assets/release/manifest.json` (and, for modules, in the outer
-installer's own constants). Asset‑only edits in `inner-src/` rebuild
-cleanly through the script above; code changes require updating those
-manifest hashes — see `reports/COMPARISON-2.34-vs-2.55.md`.
+2.56 is a **merged‑package experiment**: the installer now accepts
+either Enso 3.60 or 3.65 (patched gate, "detected" reporting for
+unsupported firmware), and the single VPK contains both firmware
+profiles' files. The inner frontend currently loads the 3.65 native
+stack; automatic per‑firmware native‑stack selection inside the
+frontend is not yet implemented (see `reports/MERGED-2.56.md`).
+Hardware testing on both firmwares is required before treating 2.56
+as the unified release. Windows build instructions are intentionally
+not provided.
