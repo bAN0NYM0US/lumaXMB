@@ -1,18 +1,19 @@
 {
   "schema": 1,
-  "frontend": "d50e44f0747e",
+  "frontend": "b1827d017a49",
   "native": "0988c5b37565bd33",
-  "autoboot": "5e06070d3bc2ed67",
-  "module_sha256": "774803a6a3b237d9cb4a0196840f99e63b7b68100d43ae82e24a1dac0bf4bbbb",
+  "autoboot": "bc823ae67890f367",
+  "module_sha256": "1fd097c1bf17e9b555e7b31802d86e4e7eaa5fdf90437c34ed7aa8def039bf7c",
   "psp_helper_sha256": "ee13c094976461a2ff0ec653d7f423e22b3a8d7f3c44253b1d1524ea125680eb",
   "autoboot_default": "disabled",
   "native_features_firmware": "3.65 only",
   "core_firmware_profiles": [
-    "3.60",
     "3.65"
   ],
-  "core_365_physical_acceptance": "pending",
+  "core_365_physical_acceptance": "pending_clock_fix_regression",
   "basic_install": "app_only",
   "optional_features_default": "disabled",
-  "hardware_accepted": false
+  "hardware_accepted": false,
+  "installer_physical_acceptance": "pending",
+  "rejected_static_logo_included": false
 }
