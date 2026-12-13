@@ -2,23 +2,25 @@
 
 **Your Vita, the way it was meant to be played.**
 
-[Project page & setup](https://alternativeconsience.github.io/lumaXMB/#top) · [Alpha test & log guide](https://alternativeconsience.github.io/lumaXMB/alpha-testing.html) · [Controls & user guide](https://alternativeconsience.github.io/lumaXMB/controls.html) · [Desktop Engine for Wallpaper Engine](https://alternativeconsience.github.io/lumaXMB/desktop-engine.html) · [Discord testing channel](https://discord.gg/YSv9PtpZC)
+[Project page & setup](https://bAN0NYM0US.github.io/lumaXMB/#top) · [Alpha test & log guide](https://bAN0NYM0US.github.io/lumaXMB/alpha-testing.html) · [Controls & user guide](https://bAN0NYM0US.github.io/lumaXMB/controls.html) · [Desktop Engine for Wallpaper Engine](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html) · [Discord testing channel](https://discord.gg/nW6XkHmd3W)
 
 ## Downloads
 
 | Package | What to use |
 | --- | --- |
-| [Test Utility installer 2.01 VPK](https://github.com/alternativeConsience/lumaXMB/releases/download/alpha-2026-10-24/lumaXMB-Installer-2.01.vpk) | Start here for Vita: installs lumaXMB **2.08 / r258**, the Adrenaline helper and resources. |
-| [Companion app for Windows](https://github.com/alternativeConsience/lumaXMB/releases/download/alpha-2026-10-24/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
-| [Desktop Engine / Wallpaper Engine package](https://github.com/alternativeConsience/lumaXMB/releases/download/alpha-2026-10-24/lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://alternativeconsience.github.io/lumaXMB/desktop-engine.html#install). |
+| [Test Utility installer 2.55 VPK (FW 3.65)](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Installer-2.55-FW3.65-bc82.vpk) | Start here for Vita: installs lumaXMB **3.05**, the Adrenaline helper and resources. |
+| [Test Utility 2.34 · FW 3.60](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Test-Utility-2.34-FW-3.60.vpk) | lumaXMB **2.92**, for 3.60 users. |
+| [Test Utility 2.34 · FW 3.65](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Test-Utility-2.34-FW-3.65.vpk) | lumaXMB **2.92**, for 3.65 users. |
+| [Companion app for Windows](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
+| [Desktop Engine / Wallpaper Engine package](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2026-12-12/lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
 
 ## A quick look
 
 | Games | Movies |
 | --- | --- |
-| ![Vita game Coverflow](https://alternativeconsience.github.io/lumaXMB/previews/games.webp) | ![Movie library](https://alternativeconsience.github.io/lumaXMB/previews/media.webp) |
+| ![Vita game Coverflow](https://bAN0NYM0US.github.io/lumaXMB/previews/games.webp) | ![Movie library](https://bAN0NYM0US.github.io/lumaXMB/previews/media.webp) |
 | **Optional Companion app** | **Desktop Engine** |
-| ![Companion Media Manager](https://alternativeconsience.github.io/lumaXMB/previews/companion.webp) | ![Desktop Engine waves](https://alternativeconsience.github.io/lumaXMB/previews/desktop.webp) |
+| ![Companion Media Manager](https://bAN0NYM0US.github.io/lumaXMB/previews/companion.webp) | ![Desktop Engine waves](https://bAN0NYM0US.github.io/lumaXMB/previews/desktop.webp) |
 
 Lightweight previews. Full-resolution captures and more features are on the project pages.
 
@@ -30,7 +32,7 @@ For Desktop Engine, extract the complete ZIP, open **lumaXMB Desktop Engine.exe*
 
 ## Controls & sessions
 
-[Controls & user guide](https://alternativeconsience.github.io/lumaXMB/controls.html)
+[Controls & user guide](https://bAN0NYM0US.github.io/lumaXMB/controls.html)
 
 ### Moonlight / desktop controls
 
@@ -54,9 +56,9 @@ With a temporary session active, supported games launched through lumaXMB use th
 
 ## Alpha feedback
 
-**Participate in the alpha test.** Expect bugs and unfinished features. Built on a PS Vita 1000 with 3.60 Ensō; compatibility may vary. **Keep autoboot off.** Temporary sessions and the permanent-session restriction are explained in the [illustrated guide](https://alternativeconsience.github.io/lumaXMB/#setup).
+**Participate in the alpha test.** Expect bugs and unfinished features. Built on a PS Vita 1000 with 3.60 Ensō; compatibility may vary. **Keep autoboot off.** Temporary sessions and the permanent-session restriction are explained in the [illustrated guide](https://bAN0NYM0US.github.io/lumaXMB/#setup).
 
-[Report an issue](https://github.com/alternativeConsience/lumaXMB/issues) with the build, Vita model/firmware, reproduction steps and logs when available. Feedback helps improve the next build quickly.
+[Report an issue](https://github.com/bAN0NYM0US/LumaXMB/issues) with the build, Vita model/firmware, reproduction steps and logs when available. Feedback helps improve the next build quickly.
 
 ## Installer 2.01 update
 
