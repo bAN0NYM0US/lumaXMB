@@ -6,53 +6,47 @@ XM""`K
 ["@KL!
 SBSA!I8F
 +F0Jp!4
-)F"F8F
+1F"F8F
 F:F1F F
 +F:F1F
-#F2FAF(F
 4x!#JKF
+#F2FAF(F
 !6J#F9
 BF#!HF
-.h5I0F
-!kh.J1
 FCIDH2F
 2F;F;I F
 .K)F$J
 +F2F F
-LSR1Os
-LST1:f
+LST1Ji
 SBSA0J+-
 3IKF(h
 h*F1F@F
-lJ!F(F
-gJ!F(F
-eJ!F(F
-bJ!F(F
+rJ!F(F
+mJ!F(F
+kJ!F(F
+hJ!F(F
 R9F 2(`
 Q:F 10F
-G#i|IzH
-wJ+FiI
-#iqIrH
-^I+FjJ F
-#i]IUH
-#iIIIH
-:F3I h
+#iwImH
+#iHIHH
+:F1I h
 !j2F8F
 JFAF0F
-BFSF0F
-#AFgh3FIHJF
-#iAIBH
-4Ip2 F
-#i.I,H
- 'HghQ
+#AFgh3FLHJF
+#iDIEH
+7Ip2 F
+#i1I/H
+**HghQ
 QNRIRH3`
 ;F}J1F
 rJsKsI
-M\B\A,`
+LPBPA `
 e"F1F(F
 )wP"!F8F
-#RH0""
-$I%K0*
+#CH0":
+H;F0":
+7hVI8F
+!shOJ:
  B9F0F
 CF:FQFHFhOo
 MCjJ(!
@@ -732,7 +726,7 @@ s=|5t}|ut@
 ! Ffh/
 ,FDF F
 `#F!F>
-#F"F!F
+P#F"F!F
 7h 78F
   
 !3F(F+
@@ -803,8 +797,7 @@ B@(FZ`
 I@"hF'
 I0"hF'
 2F)FhF
-p@2FIF
-X@2FIF
+hp2FIF
 eF"F0FqF
 *h"D*`p
 h*F1F&
@@ -1108,6 +1101,7 @@ rc`!c`b
 *FIF8F
 *FIF3F
 bHb"aA
+YA #*F
 mF@!(F
 aF@"hFmF
 @"iF F
@@ -1273,7 +1267,6 @@ GFBFSFO
 FGFBFSF
 #hPF"k
 _F:F0F
-pA;F2F
 BFiFPF
 APETAGEX
 ux0:/data/lumaXMB/home-test/audio-runtime.txt
@@ -2493,24 +2486,24 @@ ur0:/data/luma-full-boot/disabled
 ur0:/data/luma-full-boot/enabled.bin
 ur0:/data/luma-lite-boot/disabled
 ux0:/app/PSPEMUCFW/sce_module/adrbubblebooter.suprx
-ur0:/data/luma-full-boot/boot-5e06070d3bc2ed67.suprx
+ur0:/data/luma-full-boot/boot-bc823ae67890f367.suprx
 ux0:/data/lumaXMB/app-features.bin
 before
 The interrupted target changed externally. Backups retained for review.
 Interrupted setup reconciled. Previous data and backups retained; run the desired setup action again.
-ux0:/data/lumaXMB/home-test/release-%llu
-A log is unavailable or exceeds the bounded export size; other logs retained.
-Collected %d release logs in %.120s
-Exported records are historical snapshots, not live runtime proof.
-SceLibKernel
-User ABI: SceLibKernel result=0x%08X module=0x%08X
-Merged build: supports Enso 3.60 and 3.65.     
-Unsupported firmware. Existing files and boot setup were retained.                
 ux0:/data/lumaXMB/bundle-pending-%s
 promotion result
 registration check
 package promotion
 %s: %s returned 0x%08X
+SceLibKernel
+User ABI: SceLibKernel result=0x%08X module=0x%08X
+Merged unified build.                      
+Unsupported firmware. Existing files and boot setup were retained.                
+ux0:/data/lumaXMB/home-test/release-%llu
+A log is unavailable or exceeds the bounded export size; other logs retained.
+Collected %d release logs in %.120s
+Exported records are historical snapshots, not live runtime proof.
 ur0:/data/luma-full-boot
 ur0:/data/luma-full-boot/installer-events.log
 %llu %s: %s
@@ -2547,32 +2540,25 @@ System sound package is damaged, missing, or checking was cancelled.
 6414026173472c5b15f2cc263bfe1865e9c9d81408577391a3ba3c98bf869105
 app0:/assets/bundle/resources.zip
 System sounds present. Quick readiness check complete.
-FAILED
-Full verification found missing or different files. Nothing was replaced.
-Full verification complete. Newer app versions receive readiness checks only; same-version executables are hashed.
-Close lumaXMB and stop the temporary session before full verification.
-Full verification: bundled packages, installed executables and system sounds.
-Optional %s is not installed; app-only setup is valid.
-%s: package %s; installed version/registration/executable %s
 ee13c094976461a2ff0ec653d7f423e22b3a8d7f3c44253b1d1524ea125680eb
 A different PSP helper was retained. lumaXMB Return remains disabled.
 Close Adrenaline fully before removing its lumaXMB Return helper.
 lumaXMB PSP Return helper archived. Previous helper backups were retained.
+Installed frontend, session components or Launch Assistant differ. Install this release first.
+ux0:/app/PSPEMUCFW/eboot.bin
+Install this release to update the matching PSP Return helper first.
+Installed frontend, native components and Launch Assistant match this release.
 An interrupted setup transaction remains. Select Recover interrupted setup first.
-774803a6a3b237d9cb4a0196840f99e63b7b68100d43ae82e24a1dac0bf4bbbb
-app0:/assets/release/boot-5e06070d3bc2ed67.suprx
+1fd097c1bf17e9b555e7b31802d86e4e7eaa5fdf90437c34ed7aa8def039bf7c
+app0:/assets/release/boot-bc823ae67890f367.suprx
 %s.setup-%llu
 %s.before-%llu
 ur0:/data/luma-full-boot/tai-rollback.bin
 %s.retired-%llu
-ux0:/app/PSPEMUCFW/eboot.bin
 Adrenaline is not installed; native sessions remain available.
 Close Adrenaline fully before updating its Return helper.
 app0:/assets/release/psp-return.suprx
 Matching PSP Return helper installed and verified; previous helper backed up.
-Installed frontend, session components or Launch Assistant differ. Install this release first.
-Install this release to update the matching PSP Return helper first.
-Installed frontend, native components and Launch Assistant match this release.
 Could not start test worker
 ux0:/tai/config.txt
 tai configuration changed since setup. Automatic rollback refused; backups retained.
@@ -2602,6 +2588,8 @@ data/lumaXMB/global/
 Alternate ux0 tai configuration found or unreadable. Reconcile it before setup.
 Cannot read the active ur0 tai configuration.
 ur0:/data/luma-full-boot/boot-
+{"kind":"luma-full-xmb-managed-skip-v1","owner":"LUMAHOME1"}
+ux0:/app/LUMAXMB01/eboot.bin
 Optional preferences were retained; app-only startup will handle unreadable choices.
 Preserved your existing managed-session, Return and startup choices.
 current
@@ -2610,15 +2598,15 @@ enabled if configured
 unknown
 absent
 unreadable
-ur0:/data/luma-full-boot/failed.pending
-Permanent setup: %s; autoboot: %s; failed-boot record: %s.
+ur0:/data/luma-full-boot/startup-attempt.bin
+Shell plugin: %s; autoboot: %s; unconfirmed startup: %s.
 Configuration status only; resident modules remain until restart. Circle at startup opens LiveArea.
 Autoboot disabled. Existing resident code is retained until restart.
 Managed boot entry removed. Restart when ready; no loaded module was unloaded.
+ur0:/data/luma-full-boot/failed.pending
 No failed-boot record to archive.
 Failed-boot record archived. Autoboot preference unchanged.
-Session setup needs updating. Choose Install or update lumaXMB.
-Previous startup needs review. Use the installer autoboot option to save its record and retry.
+Could not verify the lumaXMB shell startup entry.
 Check the active tai configuration before switching startup.
 LiteLab has an unrecognized startup marker. Review its settings.
 Use Recover interrupted setup, then retry the startup switch.
@@ -2628,8 +2616,7 @@ Autoboot enabled. Hold Circle at startup for LiveArea.
 Permanent session files installed and verified.
 Restart when ready. This action did not load, unload or restart anything.
 {"kind":"luma-full-xmb-test-boot-skip-v1"
-{"kind":"luma-full-xmb-managed-skip-v1","owner":"LUMAHOME1"}
-Boot plugin is missing or different. Repair permanent sessions first.
+Install lumaXMB before enabling autoboot.
 Connect power or charge to at least 30% before setup.
 Session action stopped. Backups and failure records are retained; no automatic restart.
 Preserved your previously enabled autoboot choice.
@@ -2648,7 +2635,6 @@ newer build retained
 lumaXMB is not installed. Choose Set up lumaXMB.
 Installed lumaXMB metadata is unreadable. Choose setup or Full verification.
 Installed lumaXMB %s; bundled %s: %s.
-ux0:/app/LUMAXMB01/eboot.bin
 lumaXMB is not ready to launch. Choose Set up lumaXMB to finish installation.
 Launch lumaXMB is ready. No session mode is required.
 Launch ready; no session prerequisite or session setting changes.
@@ -2717,6 +2703,9 @@ Installing verified lumaXMB package. Keep power connected.
 lumaXMB updated. Launch it normally. No plugin settings changed.
 Temporary choice present; its restart boundary is checked on app launch.
 Temporary choice unreadable; it will not be used.
+FAILED
+Full verification found missing or different files. Nothing was replaced.
+Full verification complete. Newer app versions receive readiness checks only; same-version executables are hashed.
 Full verification complete; files unchanged.
 App ready. Optional features need attention.
 Test stopped; logs explain the failed guard
@@ -2733,6 +2722,12 @@ Close lumaXMB or stop the temporary session, then retry.
 Newer app kept. Use its matching utility to update session plugins.
 lumaXMB is ready. Retry the selected session or startup option when ready.
 Session management is enabled.
+ur0:/data/luma-full-boot/external-power
+Quick-menu Return is enabled. Reinstall managed sessions to repair the optional PSP helper.
+Close lumaXMB and stop the temporary session before full verification.
+Full verification: bundled packages, installed executables and system sounds.
+Optional %s is not installed; app-only setup is valid.
+%s: package %s; installed version/registration/executable %s
 Choices apply on the next app launch; loaded native code is retained until restart.
 USER CONFIRMED
 NOT VERIFIED
@@ -2764,12 +2759,12 @@ app0:/assets/utility-splash.png
 {}[]<>=>;"|&*#
 ux0:/data/lumaXMB/home-test/alpha-checklist.bin
 ux0:/data/lumaXMB/home-test/alpha-checklist.txt
-lumaXMB Test Utility 2.56 (merged)  : manual observations, not automatic proof.
+lumaXMB Test Utility 2.57 (merged)   : manual observations, not automatic proof.
 Recognized startup plugins will be paused when you confirm.
 Startup setup requires ur0 to be the active tai configuration.
 LiteLab
 Press Cross again to reboot, or Circle to cancel.
-XrossMediaBar Test Utility 2.56 (merged)  
+XrossMediaBar Test Utility 2.57 (merged)   
 %s  %llu / %llu KiB
 No results yet.
 load %s / resolve import table / module %04X
@@ -2794,14 +2789,22 @@ Install matched session files; autoboot starts off. Restart later from Recovery.
 Enable lumaXMB at startup and pause recognized autoboot plugins? Hold Circle at startup for LiveArea.
 Archive the failed boot record after reviewing logs. This does not enable autoboot.
 Remove only retired luma developer tools after full verified backups. Current apps and Manager stay installed.
-Enable optional native Return support and its matching helpers.
-Use the app alone; disable owned session/Return/startup choices. Loaded code remains until restart.
+Add Return to lumaXMB to the native quick menu after restart.
+Turn off managed sessions and Return? Your startup choice is preserved.
 Remove the lumaXMB bubble and disable its managed startup? Your lumaXMB settings and media stay in place.
-Cross switches startup to lumaXMB and retries a previous failed boot once. Circle cancels.
+Start lumaXMB at power-on. Hold Circle during startup for LiveArea.
 autoboot-state.json
 failed-boot.bin
 setup-pending.bin
+ur0:/data/luma-full-boot/session-shell.tsv
+ur0:/data/luma-full-boot/session-shell.previous.tsv
+ux0:/data/lumaXMB/session-frontend.tsv
+ux0:/data/lumaXMB/session-frontend.previous.tsv
 ur0:/data/luma-full-boot/state.json
+ur0:/data/luma-full-boot/quick-return.json
+ur0:/data/luma-full-boot/menu-state.json
+ur0:/data/luma-full-boot/menu-observer.json
+ux0:/data/lumaXMB/direct-launch.txt
 ux0:/data/lumaXMB/diagnostics.txt
 SceSysmem
 SceKernelThreadMgr
@@ -2849,10 +2852,10 @@ Serial Bridge Setup
 LUMAWF366
 Serial Bridge Setup 2
 VitaXMB
-d50e44f0747e8aee478f91d47572e79d7fd8172c4aafbbeb10e5dd7a0e61468b
+b1827d017a49e36226c9486db54553641b31822fa2621c337c466cb59314d3be
 ux0:/app/LUMAXMB01/eboot2.bin
 03fdb0d531ae2f6aefbfa28f20dfcc6df1fbd89b16467b8783a9715a1034a8b6
-2f871a1d2a7069eb774aac937f6c54bf3db0cc6a3fef957cf77807bd7e7126ce
+8c8f9ca9fe87c45c596bb08ff58293d2ecebec206f8cc838daae00727bc1cc08
 ux0:/app/LUMAXMB01/sce_sys/param2.sfo
 43a747e13953a216041f71acf4df8be4654097f73d201990b9bf25433f629c48
 ux0:/app/LUMAXMB01/full-xmb/full-xmb-bootstrap-e43ec29ef5252085.suprx
@@ -3059,7 +3062,7 @@ lumaXMB setup and sessions
 Session Settings
 Recovery & Uninstall
 Developer Tools
-Enable session management and autoboot?
+lumaXMB startup and session options
 Launch temporary global session
 Check installed build
 Collect session logs
@@ -3096,7 +3099,9 @@ Stop temporary global session
 Remove lumaXMB app
 Keep my current settings
 Enable session management and keep my startup choice
-Enable session management and start lumaXMB at boot
+Start lumaXMB at boot (keep session settings)
+Use power buttons from another plugin
+Use automatic power buttons
 CRITICAL
 CORRUPTED
 MISMATCH
@@ -3322,7 +3327,7 @@ Permanent sessions and autoboot disabled. Temporary sessions available. Existing
 ur0:/data/lumaXMB/global/installer.log
 alpha253 action=%d result=%d %s
 Session safety worker failed. Use Test Utility before launching games.
-81514680be5b98b29c4adbec282ec83f2f7bc5c3320af5cf6ee3915400750c77
+64ef047a2bd9902f62ba4f26bb94487a6ee3e3e96e8f02fe0aa0aeb20f56ba81
 ff80e3b6af7828618e529ffa716df2015bc7798163cf6d20e2454390c3d6dbd2
 >ff&?\
 h<2{r;
@@ -3351,6 +3356,7 @@ q.CUN3C
 38CB!=C0
 ?VCT][C
 jCW pC
+Ov'=H(
 qdZRMHD@=;86421/.-+*)(''&%$$#""!!  
 
 E=FZGrH
@@ -3803,10 +3809,10 @@ y'y6y?yMa
 ~-~E~W~
 |=|K|^|n|
 }%}.}I
-ltuom"
-stiba=
+ltuoe%
+stibY@
 0123456789ABCDEF
- GVSQD
+ GVSIG
 DFGirl-W6-WIN-BF
 DFGothic-EB
 DFGyoSho-Lt
@@ -3833,7 +3839,7 @@ f i j k d b h
 u v x z o e s c
 n r x z o e s c
 p q g j y
-ltuo)r
+ltuo!u
 Qkkbal
 v$F}%g
  deflate 1.3.2 Copyright 1995-2026 Jean-loup Gailly and Mark Adler 
@@ -3879,9 +3885,9 @@ server
  !"#$%&'()*+,-./01234567
 @ABCDEFGPQRS
 Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.
-H#% (>
-H"#$D>
-H!!(P>
+H#% 8A
+H"#$TA
+H!!(`A
 B26EE} vk
  #%&)*,/12478;=>@CEFIJLOQRTWX[]^abdghkmnpsuvyz|
 threadjpaketest
