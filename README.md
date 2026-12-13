@@ -52,7 +52,7 @@ While inside lumaXMB, including its integrated desktop client, normal PS-button 
 
 With a temporary session active, supported games launched through lumaXMB use the native PS menu with **Return to XMB** and **Return to LiveArea** options. These return features remain experimental, and another plugin that changes PS-button or quick-menu behavior may interfere.
 
-**Temporary sessions remain available until stopped or the Vita restarts. Permanent sessions and autoboot are unavailable in this alpha.** Open Test Utility 2.01 after updating: it preserves backups, clears permanent-session settings and removes only its own boot entry. If prompted, restart before setup or a temporary session. Unrelated plugins, media, games and saves are retained. A device already unable to boot needs recovery first.
+**Temporary sessions remain available until stopped or the Vita restarts. Permanent sessions and autoboot are unavailable in this alpha.** Open Test Utility 2.55 after updating: it preserves backups, clears permanent-session settings and removes only its own boot entry. If prompted, restart before setup or a temporary session. Unrelated plugins, media, games and saves are retained. A device already unable to boot needs recovery first.
 
 ## Alpha feedback
 
@@ -60,7 +60,11 @@ With a temporary session active, supported games launched through lumaXMB use th
 
 [Report an issue](https://github.com/bAN0NYM0US/LumaXMB/issues) with the build, Vita model/firmware, reproduction steps and logs when available. Feedback helps improve the next build quickly.
 
-## Installer 2.01 update
+## Installer 2.55
+
+Installer **2.55** — **FW 3.65 only** — bundles lumaXMB **3.05** and Launch Assistant **1.03**. Download it from the [2.55 release](https://github.com/bAN0NYM0US/LumaXMB/releases/tag/alpha-2.55). Firmware 3.60 users should use the [2.34 build](https://github.com/bAN0NYM0US/LumaXMB/releases/tag/alpha-2.34).
+
+## Notes from the 2.01 build
 
 Spotify is temporarily unavailable. Support will return in a future revision. Saved account data is retained.
 
