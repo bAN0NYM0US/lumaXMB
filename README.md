@@ -2,7 +2,7 @@
 
 **Your Vita, the way it was meant to be played.**
 
-[![PlayStation Vita](https://img.shields.io/badge/PlayStation-Vita-003791?style=flat-square&logo=playstation&logoColor=white)](https://bAN0NYM0US.github.io/lumaXMB/) [![Discord](https://img.shields.io/badge/Discord-testing%20channel-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/nW6XkHmd3W) [![YouTube](https://img.shields.io/badge/YouTube-Frozen%20North%20Productions-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@frozennorthproductions)
+[![PlayStation Vita](https://img.shields.io/badge/PlayStation-Vita-003791?style=flat-square&logo=playstation&logoColor=white)](https://bAN0NYM0US.github.io/lumaXMB/) [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/nW6XkHmd3W) [![YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@frozennorthproductions)
 
 [Project page & setup](https://bAN0NYM0US.github.io/lumaXMB/#top) · [Alpha test & log guide](https://bAN0NYM0US.github.io/lumaXMB/alpha-testing.html) · [Controls & user guide](https://bAN0NYM0US.github.io/lumaXMB/controls.html) · [Desktop Engine for Wallpaper Engine](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html) · [Discord testing channel](https://discord.gg/nW6XkHmd3W)
 
