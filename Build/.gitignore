@@ -1,6 +1,6 @@
 out/
 .cache/
-# fetched at build time from the public alpha-2.55 release (see tools/build-2.55.sh)
+# fetched/built at build time (see tools/build-2.56.sh)
 vpk-src/assets/bundle/LUMAXMB01.vpk
 vpk-src/assets/bundle/resources.zip
 inner-src/LUMAXMB01/eboot.bin
