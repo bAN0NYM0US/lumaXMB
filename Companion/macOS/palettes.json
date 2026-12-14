@@ -1,0 +1,2449 @@
+{
+ "themes": [
+  {
+   "name": "Obsidian",
+   "top": [
+    1,
+    3,
+    4
+   ],
+   "bottom": [
+    7,
+    11,
+    12
+   ],
+   "wave": [
+    188,
+    211,
+    207
+   ]
+  },
+  {
+   "name": "Amethyst",
+   "top": [
+    3,
+    1,
+    6
+   ],
+   "bottom": [
+    15,
+    8,
+    24
+   ],
+   "wave": [
+    187,
+    157,
+    231
+   ]
+  },
+  {
+   "name": "Emerald",
+   "top": [
+    1,
+    5,
+    4
+   ],
+   "bottom": [
+    7,
+    22,
+    18
+   ],
+   "wave": [
+    137,
+    217,
+    182
+   ]
+  },
+  {
+   "name": "Amber",
+   "top": [
+    5,
+    3,
+    0
+   ],
+   "bottom": [
+    24,
+    15,
+    6
+   ],
+   "wave": [
+    230,
+    186,
+    122
+   ]
+  },
+  {
+   "name": "Rose",
+   "top": [
+    5,
+    1,
+    4
+   ],
+   "bottom": [
+    25,
+    9,
+    18
+   ],
+   "wave": [
+    225,
+    152,
+    188
+   ]
+  },
+  {
+   "name": "Azure",
+   "top": [
+    0,
+    3,
+    7
+   ],
+   "bottom": [
+    6,
+    17,
+    28
+   ],
+   "wave": [
+    141,
+    193,
+    239
+   ]
+  },
+  {
+   "name": "OLED Black",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    170,
+    191,
+    212
+   ]
+  },
+  {
+   "name": "OLED Midnight",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    1,
+    5
+   ],
+   "wave": [
+    84,
+    140,
+    228
+   ]
+  },
+  {
+   "name": "OLED Violet",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    3,
+    0,
+    6
+   ],
+   "wave": [
+    169,
+    99,
+    223
+   ]
+  },
+  {
+   "name": "OLED Emerald",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    4,
+    2
+   ],
+   "wave": [
+    73,
+    197,
+    137
+   ]
+  },
+  {
+   "name": "Silver Mist",
+   "top": [
+    179,
+    190,
+    199
+   ],
+   "bottom": [
+    100,
+    116,
+    128
+   ],
+   "wave": [
+    40,
+    66,
+    83
+   ]
+  },
+  {
+   "name": "Platinum",
+   "top": [
+    205,
+    207,
+    211
+   ],
+   "bottom": [
+    129,
+    134,
+    143
+   ],
+   "wave": [
+    66,
+    75,
+    91
+   ]
+  },
+  {
+   "name": "Graphite",
+   "top": [
+    46,
+    52,
+    61
+   ],
+   "bottom": [
+    23,
+    27,
+    33
+   ],
+   "wave": [
+    160,
+    174,
+    192
+   ]
+  },
+  {
+   "name": "Ice Blue",
+   "top": [
+    182,
+    217,
+    231
+   ],
+   "bottom": [
+    100,
+    145,
+    169
+   ],
+   "wave": [
+    43,
+    85,
+    111
+   ]
+  },
+  {
+   "name": "Pearl",
+   "top": [
+    236,
+    237,
+    230
+   ],
+   "bottom": [
+    186,
+    193,
+    191
+   ],
+   "wave": [
+    75,
+    100,
+    98
+   ]
+  },
+  {
+   "name": "Champagne",
+   "top": [
+    226,
+    212,
+    188
+   ],
+   "bottom": [
+    167,
+    147,
+    118
+   ],
+   "wave": [
+    102,
+    78,
+    49
+   ]
+  },
+  {
+   "name": "Soft Rose",
+   "top": [
+    227,
+    201,
+    209
+   ],
+   "bottom": [
+    163,
+    120,
+    139
+   ],
+   "wave": [
+    102,
+    51,
+    82
+   ]
+  },
+  {
+   "name": "OLED Moon Silver",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    3,
+    4,
+    6
+   ],
+   "wave": [
+    210,
+    220,
+    234
+   ]
+  },
+  {
+   "name": "OLED Deep Silver",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    2,
+    2,
+    3
+   ],
+   "wave": [
+    130,
+    146,
+    164
+   ]
+  },
+  {
+   "name": "OLED Ice",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    2,
+    4
+   ],
+   "wave": [
+    138,
+    211,
+    255
+   ]
+  },
+  {
+   "name": "OLED Teal",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    3,
+    3
+   ],
+   "wave": [
+    100,
+    223,
+    210
+   ]
+  },
+  {
+   "name": "OLED Ruby",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    4,
+    0,
+    1
+   ],
+   "wave": [
+    241,
+    112,
+    145
+   ]
+  },
+  {
+   "name": "OLED Orchid",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    3,
+    0,
+    4
+   ],
+   "wave": [
+    219,
+    148,
+    234
+   ]
+  },
+  {
+   "name": "Silver Glass",
+   "top": [
+    85,
+    95,
+    108
+   ],
+   "bottom": [
+    43,
+    52,
+    65
+   ],
+   "wave": [
+    195,
+    214,
+    235
+   ]
+  },
+  {
+   "name": "Dark Silver Glass",
+   "top": [
+    34,
+    39,
+    47
+   ],
+   "bottom": [
+    10,
+    14,
+    20
+   ],
+   "wave": [
+    170,
+    190,
+    213
+   ]
+  },
+  {
+   "name": "Smoked Chrome",
+   "top": [
+    53,
+    59,
+    66
+   ],
+   "bottom": [
+    24,
+    28,
+    34
+   ],
+   "wave": [
+    188,
+    201,
+    218
+   ]
+  },
+  {
+   "name": "Moonlight Platinum",
+   "top": [
+    116,
+    126,
+    141
+   ],
+   "bottom": [
+    60,
+    72,
+    89
+   ],
+   "wave": [
+    223,
+    232,
+    247
+   ]
+  },
+  {
+   "name": "PSP 3000 Pearl",
+   "top": [
+    169,
+    176,
+    183
+   ],
+   "bottom": [
+    88,
+    91,
+    95
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Gold",
+   "top": [
+    204,
+    175,
+    65
+   ],
+   "bottom": [
+    106,
+    90,
+    34
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Lime",
+   "top": [
+    121,
+    192,
+    55
+   ],
+   "bottom": [
+    63,
+    99,
+    28
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Rose",
+   "top": [
+    209,
+    106,
+    153
+   ],
+   "bottom": [
+    108,
+    55,
+    79
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Emerald",
+   "top": [
+    50,
+    167,
+    93
+   ],
+   "bottom": [
+    26,
+    86,
+    48
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Sky",
+   "top": [
+    53,
+    123,
+    202
+   ],
+   "bottom": [
+    27,
+    64,
+    104
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Aqua",
+   "top": [
+    38,
+    169,
+    175
+   ],
+   "bottom": [
+    20,
+    88,
+    90
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Violet",
+   "top": [
+    137,
+    78,
+    187
+   ],
+   "bottom": [
+    71,
+    41,
+    97
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Amber",
+   "top": [
+    233,
+    161,
+    44
+   ],
+   "bottom": [
+    121,
+    84,
+    23
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Copper",
+   "top": [
+    176,
+    106,
+    54
+   ],
+   "bottom": [
+    91,
+    55,
+    28
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Ruby",
+   "top": [
+    193,
+    64,
+    65
+   ],
+   "bottom": [
+    100,
+    33,
+    34
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PSP 3000 Silver",
+   "top": [
+    131,
+    146,
+    159
+   ],
+   "bottom": [
+    68,
+    75,
+    82
+   ],
+   "wave": [
+    238,
+    247,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Gold",
+   "top": [
+    150,
+    148,
+    56
+   ],
+   "bottom": [
+    48,
+    47,
+    18
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Yellow Green",
+   "top": [
+    78,
+    113,
+    40
+   ],
+   "bottom": [
+    25,
+    36,
+    13
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Mauve",
+   "top": [
+    136,
+    59,
+    85
+   ],
+   "bottom": [
+    43,
+    19,
+    27
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Forest",
+   "top": [
+    16,
+    53,
+    15
+   ],
+   "bottom": [
+    5,
+    17,
+    5
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Purple",
+   "top": [
+    64,
+    44,
+    84
+   ],
+   "bottom": [
+    21,
+    14,
+    27
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Teal",
+   "top": [
+    34,
+    121,
+    101
+   ],
+   "bottom": [
+    11,
+    39,
+    32
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Cyan",
+   "top": [
+    43,
+    94,
+    112
+   ],
+   "bottom": [
+    14,
+    30,
+    36
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Violet",
+   "top": [
+    113,
+    52,
+    128
+   ],
+   "bottom": [
+    36,
+    17,
+    41
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Amber",
+   "top": [
+    156,
+    134,
+    46
+   ],
+   "bottom": [
+    50,
+    43,
+    15
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Copper",
+   "top": [
+    60,
+    44,
+    25
+   ],
+   "bottom": [
+    19,
+    14,
+    8
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Crimson",
+   "top": [
+    118,
+    40,
+    40
+   ],
+   "bottom": [
+    38,
+    13,
+    13
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Platinum",
+   "top": [
+    154,
+    154,
+    154
+   ],
+   "bottom": [
+    49,
+    49,
+    49
+   ],
+   "wave": [
+    236,
+    246,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Royal Blue",
+   "top": [
+    25,
+    105,
+    193
+   ],
+   "bottom": [
+    10,
+    31,
+    106
+   ],
+   "wave": [
+    204,
+    231,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Navy",
+   "top": [
+    14,
+    38,
+    75
+   ],
+   "bottom": [
+    4,
+    12,
+    29
+   ],
+   "wave": [
+    182,
+    213,
+    245
+   ]
+  },
+  {
+   "name": "PS3 Burgundy",
+   "top": [
+    92,
+    24,
+    47
+   ],
+   "bottom": [
+    24,
+    6,
+    14
+   ],
+   "wave": [
+    244,
+    204,
+    219
+   ]
+  },
+  {
+   "name": "Silver Mist Flow",
+   "top": [
+    83,
+    90,
+    98
+   ],
+   "bottom": [
+    23,
+    27,
+    33
+   ],
+   "wave": [
+    225,
+    238,
+    250
+   ]
+  },
+  {
+   "name": "Platinum Dawn",
+   "top": [
+    124,
+    127,
+    133
+   ],
+   "bottom": [
+    48,
+    51,
+    61
+   ],
+   "wave": [
+    236,
+    243,
+    255
+   ]
+  },
+  {
+   "name": "Moonstone",
+   "top": [
+    102,
+    99,
+    125
+   ],
+   "bottom": [
+    33,
+    29,
+    48
+   ],
+   "wave": [
+    230,
+    225,
+    255
+   ]
+  },
+  {
+   "name": "Frosted Pearl",
+   "top": [
+    98,
+    114,
+    121
+   ],
+   "bottom": [
+    27,
+    36,
+    40
+   ],
+   "wave": [
+    228,
+    250,
+    255
+   ]
+  },
+  {
+   "name": "Ivory Silk",
+   "top": [
+    120,
+    113,
+    97
+   ],
+   "bottom": [
+    46,
+    42,
+    35
+   ],
+   "wave": [
+    255,
+    239,
+    208
+   ]
+  },
+  {
+   "name": "Dark Silver Depth",
+   "top": [
+    30,
+    34,
+    40
+   ],
+   "bottom": [
+    4,
+    6,
+    9
+   ],
+   "wave": [
+    215,
+    227,
+    242
+   ]
+  },
+  {
+   "name": "Gunmetal Glass",
+   "top": [
+    27,
+    32,
+    38
+   ],
+   "bottom": [
+    2,
+    5,
+    7
+   ],
+   "wave": [
+    183,
+    218,
+    235
+   ]
+  },
+  {
+   "name": "Graphite Current",
+   "top": [
+    24,
+    24,
+    29
+   ],
+   "bottom": [
+    3,
+    3,
+    6
+   ],
+   "wave": [
+    212,
+    216,
+    242
+   ]
+  },
+  {
+   "name": "Chrome Night",
+   "top": [
+    33,
+    36,
+    44
+   ],
+   "bottom": [
+    1,
+    2,
+    5
+   ],
+   "wave": [
+    232,
+    241,
+    255
+   ]
+  },
+  {
+   "name": "Smoked Quartz",
+   "top": [
+    35,
+    28,
+    36
+   ],
+   "bottom": [
+    4,
+    2,
+    6
+   ],
+   "wave": [
+    236,
+    210,
+    242
+   ]
+  },
+  {
+   "name": "OLED Jade",
+   "top": [
+    1,
+    8,
+    5
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    104,
+    235,
+    174
+   ]
+  },
+  {
+   "name": "OLED Sapphire",
+   "top": [
+    1,
+    4,
+    13
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    100,
+    173,
+    255
+   ]
+  },
+  {
+   "name": "OLED Violet Ribbons",
+   "top": [
+    6,
+    1,
+    11
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    199,
+    131,
+    255
+   ]
+  },
+  {
+   "name": "OLED Ruby Current",
+   "top": [
+    12,
+    1,
+    4
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    255,
+    105,
+    137
+   ]
+  },
+  {
+   "name": "OLED Cyan",
+   "top": [
+    0,
+    8,
+    10
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    111,
+    237,
+    255
+   ]
+  },
+  {
+   "name": "OLED Gold",
+   "top": [
+    10,
+    6,
+    0
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    255,
+    213,
+    105
+   ]
+  },
+  {
+   "name": "OLED Rose",
+   "top": [
+    10,
+    2,
+    7
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    255,
+    150,
+    215
+   ]
+  },
+  {
+   "name": "OLED Arctic",
+   "top": [
+    2,
+    6,
+    9
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    208,
+    243,
+    255
+   ]
+  },
+  {
+   "name": "OLED Lime",
+   "top": [
+    5,
+    9,
+    0
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    194,
+    250,
+    102
+   ]
+  },
+  {
+   "name": "OLED Midnight Silk",
+   "top": [
+    1,
+    2,
+    7
+   ],
+   "bottom": [
+    0,
+    0,
+    0
+   ],
+   "wave": [
+    157,
+    185,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Ocean",
+   "top": [
+    19,
+    66,
+    111
+   ],
+   "bottom": [
+    4,
+    17,
+    37
+   ],
+   "wave": [
+    177,
+    226,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Wine",
+   "top": [
+    86,
+    18,
+    50
+   ],
+   "bottom": [
+    21,
+    4,
+    16
+   ],
+   "wave": [
+    255,
+    193,
+    228
+   ]
+  },
+  {
+   "name": "PS3 Moss",
+   "top": [
+    42,
+    68,
+    23
+   ],
+   "bottom": [
+    10,
+    19,
+    4
+   ],
+   "wave": [
+    222,
+    246,
+    172
+   ]
+  },
+  {
+   "name": "PS3 Twilight",
+   "top": [
+    57,
+    37,
+    91
+   ],
+   "bottom": [
+    15,
+    8,
+    30
+   ],
+   "wave": [
+    224,
+    207,
+    255
+   ]
+  },
+  {
+   "name": "PS3 Winter",
+   "top": [
+    58,
+    76,
+    100
+   ],
+   "bottom": [
+    15,
+    22,
+    36
+   ],
+   "wave": [
+    222,
+    243,
+    255
+   ]
+  },
+  {
+   "name": "PSP Coral",
+   "top": [
+    118,
+    43,
+    44
+   ],
+   "bottom": [
+    38,
+    9,
+    13
+   ],
+   "wave": [
+    255,
+    210,
+    199
+   ]
+  },
+  {
+   "name": "PSP Azure",
+   "top": [
+    17,
+    87,
+    147
+   ],
+   "bottom": [
+    2,
+    23,
+    63
+   ],
+   "wave": [
+    180,
+    236,
+    255
+   ]
+  },
+  {
+   "name": "PSP Lavender",
+   "top": [
+    93,
+    62,
+    128
+   ],
+   "bottom": [
+    27,
+    15,
+    51
+   ],
+   "wave": [
+    240,
+    213,
+    255
+   ]
+  },
+  {
+   "name": "PSP Sunlight",
+   "top": [
+    127,
+    95,
+    33
+   ],
+   "bottom": [
+    49,
+    31,
+    7
+   ],
+   "wave": [
+    255,
+    237,
+    164
+   ]
+  },
+  {
+   "name": "PSP Mint",
+   "top": [
+    36,
+    103,
+    82
+   ],
+   "bottom": [
+    7,
+    35,
+    25
+   ],
+   "wave": [
+    187,
+    255,
+    232
+   ]
+  },
+  {
+   "name": "OLED Gradient Emerald",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    5,
+    42,
+    28
+   ],
+   "wave": [
+    110,
+    235,
+    178
+   ]
+  },
+  {
+   "name": "OLED Gradient Sapphire",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    4,
+    20,
+    58
+   ],
+   "wave": [
+    119,
+    181,
+    255
+   ]
+  },
+  {
+   "name": "OLED Gradient Violet",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    26,
+    7,
+    48
+   ],
+   "wave": [
+    203,
+    159,
+    255
+   ]
+  },
+  {
+   "name": "OLED Gradient Ruby",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    48,
+    5,
+    17
+   ],
+   "wave": [
+    255,
+    138,
+    163
+   ]
+  },
+  {
+   "name": "OLED Gradient Amber",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    45,
+    25,
+    3
+   ],
+   "wave": [
+    255,
+    220,
+    151
+   ]
+  },
+  {
+   "name": "OLED Gradient Ice",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    4,
+    28,
+    39
+   ],
+   "wave": [
+    171,
+    237,
+    255
+   ]
+  },
+  {
+   "name": "OLED Gradient Graphite",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    24,
+    28,
+    34
+   ],
+   "wave": [
+    215,
+    229,
+    246
+   ]
+  },
+  {
+   "name": "OLED Gradient Rose",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    37,
+    6,
+    27
+   ],
+   "wave": [
+    255,
+    176,
+    223
+   ]
+  },
+  {
+   "name": "Vivid Gradient Jade",
+   "top": [
+    0,
+    20,
+    12
+   ],
+   "bottom": [
+    0,
+    87,
+    49
+   ],
+   "wave": [
+    0,
+    255,
+    145
+   ]
+  },
+  {
+   "name": "Vivid Gradient Turquoise",
+   "top": [
+    0,
+    20,
+    17
+   ],
+   "bottom": [
+    0,
+    87,
+    73
+   ],
+   "wave": [
+    0,
+    255,
+    214
+   ]
+  },
+  {
+   "name": "Vivid Gradient Electric blue",
+   "top": [
+    0,
+    12,
+    20
+   ],
+   "bottom": [
+    0,
+    52,
+    87
+   ],
+   "wave": [
+    0,
+    152,
+    255
+   ]
+  },
+  {
+   "name": "Vivid Gradient Indigo",
+   "top": [
+    6,
+    3,
+    20
+   ],
+   "bottom": [
+    24,
+    12,
+    87
+   ],
+   "wave": [
+    72,
+    35,
+    255
+   ]
+  },
+  {
+   "name": "Vivid Gradient Ultraviolet",
+   "top": [
+    14,
+    2,
+    20
+   ],
+   "bottom": [
+    60,
+    7,
+    87
+   ],
+   "wave": [
+    177,
+    20,
+    255
+   ]
+  },
+  {
+   "name": "Vivid Gradient Fuchsia",
+   "top": [
+    20,
+    1,
+    12
+   ],
+   "bottom": [
+    87,
+    3,
+    53
+   ],
+   "wave": [
+    255,
+    10,
+    156
+   ]
+  },
+  {
+   "name": "Vivid Gradient Ruby",
+   "top": [
+    20,
+    1,
+    5
+   ],
+   "bottom": [
+    87,
+    4,
+    23
+   ],
+   "wave": [
+    255,
+    12,
+    68
+   ]
+  },
+  {
+   "name": "Vivid Gradient Vermilion",
+   "top": [
+    20,
+    5,
+    1
+   ],
+   "bottom": [
+    87,
+    22,
+    4
+   ],
+   "wave": [
+    255,
+    65,
+    12
+   ]
+  },
+  {
+   "name": "OLED Vivid Jade",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    48,
+    28
+   ],
+   "wave": [
+    0,
+    255,
+    145
+   ]
+  },
+  {
+   "name": "OLED Vivid Turquoise",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    48,
+    41
+   ],
+   "wave": [
+    0,
+    255,
+    214
+   ]
+  },
+  {
+   "name": "OLED Vivid Electric blue",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    29,
+    48
+   ],
+   "wave": [
+    0,
+    152,
+    255
+   ]
+  },
+  {
+   "name": "OLED Vivid Indigo",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    14,
+    7,
+    48
+   ],
+   "wave": [
+    72,
+    35,
+    255
+   ]
+  },
+  {
+   "name": "OLED Vivid Ultraviolet",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    34,
+    4,
+    48
+   ],
+   "wave": [
+    177,
+    20,
+    255
+   ]
+  },
+  {
+   "name": "OLED Vivid Fuchsia",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    48,
+    2,
+    30
+   ],
+   "wave": [
+    255,
+    10,
+    156
+   ]
+  },
+  {
+   "name": "OLED Vivid Ruby",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    48,
+    2,
+    13
+   ],
+   "wave": [
+    255,
+    12,
+    68
+   ]
+  },
+  {
+   "name": "OLED Vivid Vermilion",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    48,
+    12,
+    2
+   ],
+   "wave": [
+    255,
+    65,
+    12
+   ]
+  },
+  {
+   "name": "Vivid Gradient Citrine",
+   "top": [
+    20,
+    17,
+    1
+   ],
+   "bottom": [
+    87,
+    72,
+    3
+   ],
+   "wave": [
+    255,
+    211,
+    8
+   ]
+  },
+  {
+   "name": "Vivid Gradient Tangerine",
+   "top": [
+    20,
+    9,
+    0
+   ],
+   "bottom": [
+    87,
+    37,
+    2
+   ],
+   "wave": [
+    255,
+    108,
+    6
+   ]
+  },
+  {
+   "name": "Vivid Gradient Cerulean",
+   "top": [
+    0,
+    16,
+    20
+   ],
+   "bottom": [
+    0,
+    69,
+    87
+   ],
+   "wave": [
+    0,
+    203,
+    255
+   ]
+  },
+  {
+   "name": "Vivid Gradient Magenta",
+   "top": [
+    20,
+    1,
+    18
+   ],
+   "bottom": [
+    87,
+    6,
+    76
+   ],
+   "wave": [
+    255,
+    18,
+    223
+   ]
+  },
+  {
+   "name": "OLED Vivid Citrine",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    48,
+    40,
+    2
+   ],
+   "wave": [
+    255,
+    211,
+    8
+   ]
+  },
+  {
+   "name": "OLED Vivid Tangerine",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    48,
+    21,
+    1
+   ],
+   "wave": [
+    255,
+    108,
+    6
+   ]
+  },
+  {
+   "name": "OLED Vivid Cerulean",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    0,
+    39,
+    48
+   ],
+   "wave": [
+    0,
+    203,
+    255
+   ]
+  },
+  {
+   "name": "OLED Vivid Magenta",
+   "top": [
+    0,
+    0,
+    0
+   ],
+   "bottom": [
+    48,
+    3,
+    42
+   ],
+   "wave": [
+    255,
+    18,
+    223
+   ]
+  }
+ ],
+ "gradients": [
+  {
+   "name": "January day",
+   "angle": 90.25,
+   "start": [
+    197,
+    197,
+    197
+   ],
+   "end": [
+    201,
+    201,
+    201
+   ]
+  },
+  {
+   "name": "February day",
+   "angle": 67.0,
+   "start": [
+    203,
+    158,
+    13
+   ],
+   "end": [
+    219,
+    214,
+    41
+   ]
+  },
+  {
+   "name": "March day",
+   "angle": 106.0,
+   "start": [
+    142,
+    190,
+    40
+   ],
+   "end": [
+    104,
+    168,
+    22
+   ]
+  },
+  {
+   "name": "April day",
+   "angle": 136.75,
+   "start": [
+    216,
+    182,
+    182
+   ],
+   "end": [
+    231,
+    66,
+    117
+   ]
+  },
+  {
+   "name": "May day",
+   "angle": 1.5,
+   "start": [
+    19,
+    108,
+    19
+   ],
+   "end": [
+    24,
+    156,
+    24
+   ]
+  },
+  {
+   "name": "June day",
+   "angle": 148.75,
+   "start": [
+    198,
+    120,
+    238
+   ],
+   "end": [
+    103,
+    77,
+    161
+   ]
+  },
+  {
+   "name": "July day",
+   "angle": 26.5,
+   "start": [
+    0,
+    167,
+    146
+   ],
+   "end": [
+    10,
+    240,
+    239
+   ]
+  },
+  {
+   "name": "August day",
+   "angle": 62.5,
+   "start": [
+    0,
+    0,
+    95
+   ],
+   "end": [
+    33,
+    217,
+    255
+   ]
+  },
+  {
+   "name": "September day",
+   "angle": 148.5,
+   "start": [
+    146,
+    44,
+    155
+   ],
+   "end": [
+    217,
+    98,
+    236
+   ]
+  },
+  {
+   "name": "October day",
+   "angle": 128.5,
+   "start": [
+    227,
+    151,
+    15
+   ],
+   "end": [
+    224,
+    187,
+    2
+   ]
+  },
+  {
+   "name": "November day",
+   "angle": 90.0,
+   "start": [
+    115,
+    68,
+    20
+   ],
+   "end": [
+    154,
+    118,
+    47
+   ]
+  },
+  {
+   "name": "December day",
+   "angle": 170.5,
+   "start": [
+    236,
+    68,
+    45
+   ],
+   "end": [
+    214,
+    63,
+    43
+   ]
+  },
+  {
+   "name": "January night",
+   "angle": 89.75,
+   "start": [
+    181,
+    181,
+    181
+   ],
+   "end": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "February night",
+   "angle": 93.75,
+   "start": [
+    198,
+    188,
+    128
+   ],
+   "end": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "March night",
+   "angle": 90.25,
+   "start": [
+    152,
+    170,
+    113
+   ],
+   "end": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "April night",
+   "angle": 90.25,
+   "start": [
+    212,
+    174,
+    182
+   ],
+   "end": [
+    10,
+    8,
+    8
+   ]
+  },
+  {
+   "name": "May night",
+   "angle": 116.0,
+   "start": [
+    48,
+    118,
+    48
+   ],
+   "end": [
+    11,
+    3,
+    11
+   ]
+  },
+  {
+   "name": "June night",
+   "angle": 91.0,
+   "start": [
+    209,
+    163,
+    225
+   ],
+   "end": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "July night",
+   "angle": 109.75,
+   "start": [
+    16,
+    129,
+    124
+   ],
+   "end": [
+    17,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "August night",
+   "angle": 69.5,
+   "start": [
+    20,
+    159,
+    176
+   ],
+   "end": [
+    0,
+    0,
+    31
+   ]
+  },
+  {
+   "name": "September night",
+   "angle": 51.0,
+   "start": [
+    116,
+    0,
+    153
+   ],
+   "end": [
+    12,
+    0,
+    11
+   ]
+  },
+  {
+   "name": "October night",
+   "angle": 89.75,
+   "start": [
+    216,
+    142,
+    0
+   ],
+   "end": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "November night",
+   "angle": 90.0,
+   "start": [
+    131,
+    86,
+    32
+   ],
+   "end": [
+    18,
+    20,
+    17
+   ]
+  },
+  {
+   "name": "December night",
+   "angle": 118.25,
+   "start": [
+    157,
+    59,
+    44
+   ],
+   "end": [
+    0,
+    0,
+    3
+   ]
+  }
+ ],
+ "wave_designs": [
+  "Classic PS3 ribbon",
+  "Soft PSP wave",
+  "Layered silk",
+  "Polished glass",
+  "Interlaced ribbons",
+  "Folded currents",
+  "Luminous threads",
+  "Glass horizon",
+  "PS3 Glass"
+ ],
+ "backgrounds": [
+  "PSP Waves",
+  "Liquid ribbons",
+  "Aurora veil",
+  "Prismatic silk",
+  "Floating light forms",
+  "PS2 Idle"
+ ]
+}
