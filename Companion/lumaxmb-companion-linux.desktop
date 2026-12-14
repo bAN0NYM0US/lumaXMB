@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=lumaXMB Companion for Linux
+GenericName=PS Vita Companion
+Comment=Install packages, edit themes, pull logs and manage media on a PS Vita over USB or FTP
+Exec=lumaxmb-companion-linux
+TryExec=lumaxmb-companion-linux
+Icon=lumaxmb-companion-linux
+Terminal=false
+StartupNotify=true
+StartupWMClass=lumaxmb-companion-linux
+Categories=Utility;Game;
+Keywords=vita;lumaxmb;usb;ftp;themes;packages;

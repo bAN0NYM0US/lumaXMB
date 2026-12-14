@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'updater_core.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Local, explicitly started update server compatible with lumaXMB\'s V1 protocol."""
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -117,7 +112,6 @@ def manifest(meta, key):
         body = f"LUMA_UPDATE 1\nTITLE LUMAXMB01\nVERSION {meta['version']}\nSIZE {meta['size']}\nUNPACKED {meta['unpacked']}\nSHA256 {meta['sha']}\nPATH /package.vpk\n".encode('ascii')
         return body + b'MAC ' + hmac.new(key, body, hashlib.sha256).hexdigest().encode() + b'\n'
 def pairing_bytes(address, port, key):
-    # ***<module>.pairing_bytes: Failure: Different control flow
     address = private_ipv4(address)
     if not 1024 <= int(port) <= 65535 or len(key) != 32:
         raise ValueError('Invalid port or pairing key.')
@@ -126,7 +120,7 @@ def pair_usb(root, address, port, key):
     root = Path(root).resolve()
     metadata = root / 'app/LUMAXMB01/sce_sys/param.sfo'
     if not (root / 'data').is_dir() or not metadata.is_file():
-        raise ValueError('Select VitaShell USB storage with lumaXMB installed, normally I:\\.')
+        raise ValueError('Select VitaShell USB storage with lumaXMB installed (the ux0: drive the Vita exports).')
     else:
         if sfo_strings(metadata.read_bytes()).get('TITLE_ID') != 'LUMAXMB01':
             raise ValueError('The selected drive does not contain lumaXMB.')

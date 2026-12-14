@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'library_core.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Library management for lumaXMB: albums, movies, photos, games and their artwork, placed exactly where\nthe app looks (src/media.c, media_library.h, worker.c, cover_art.c, media_cover_worker.h, scan_roots.h).\n\nWhere the app scans\n  ux0:/data/lumaXMB/media/music/<Artist>/<Album>/   albums: a folder of tracks; the artist is the album\'s\n                                                    parent folder (Albums, music, Playlists -> Unknown Artist)\n  ux0:/data/lumaXMB/media/video/<Title (Year)>.mp4  movies (MP4 only), ux0:/data/lumaXMB/media/photos/...\n  ux0:/music, ux0:/picture                          the system folders, also scanned\n  ux0:/app/<TITLEID>                                Vita titles; ux0:/pspemu/PSP/GAME/<dir>/EBOOT.PBP and\n                                                    ux0:/pspemu/ISO/*.iso|.cso PSP and PS1 titles\n  ux0:/data/lumaXMB/library-roots.txt               extra roots, one \"<kind>\\t<path>\" per line\n                                                    (0 photos, 1 music, 2 video, 3 PSP games)\nSupported files  music .mp3 .flac .m4a .aac .wav   video .mp4   photos .png .jpg .jpeg\n\nArtwork\n  Albums and movies: a sidecar image next to the media is what the app prefers (media_art_source.h):\n  for an album folder \"cover.png\"; for a movie \"<same stem>.png\". The app caches it itself under\n  ux0:/data/lumaXMB/covers/M<hash>.png. Online: the same sources the app uses, MusicBrainz + Cover Art\n  Archive for albums, TMDB (needs the user\'s own key) for movies.\n  Games: ux0:/data/lumaXMB/covers/<id>.png, id = TITLEID for Vita titles, \"P\" + FNV-1a of the file path\n  for PSP/PS1 titles; online from the hexflow-covers repository, the app\'s own source.\n\nEvery write goes through the verified transport (.part, read-back, rename). Network access is only the\nimage and search requests named above, and only when asked."""
 from __future__ import annotations
 import io
@@ -100,7 +95,6 @@ def _text(data: bytes, encoding: int) -> str:
         return ''
 def id3_tags(buf: bytes) -> dict:
     """ID3v2.3/2.4 text frames from the start of an MP3: artist, albumartist, album, title, date."""
-    # ***<module>.id3_tags: Failure: Different control flow
     out = {}
     if len(buf) < 10 or buf[:3] != b'ID3':
         return out
@@ -462,7 +456,6 @@ def add_movies(target, files, progress=lambda d, t: None, status=lambda s: None,
     copied, skipped = copy_files(target, pairs, progress, status, replace)
     return dict(remote=f'{MEDIA}/video', copied=copied, skipped=skipped, not_supported=not_supported)
 def add_photos(target, folder, progress=lambda d, t: None, status=lambda s: None, replace=False):
-    # ***<module>.add_photos: Failure: Different bytecode
     folder = Path(folder)
     files = sorted((p for p in folder.iterdir() if p.is_file() and is_kind(p.name, 'photos')))
     not_supported = [p.name for p in folder.iterdir() if p.is_file() and (not is_kind(p.name, 'photos'))]
@@ -598,7 +591,6 @@ def apply_game_cover(target, game, png: bytes):
 PSP_ROOTS = ('ux0:/pspemu/PSP/GAME', 'ux0:/pspemu/ISO')
 def deletable(remote: str, roots=()) -> bool:
     """Only things inside the library folders the app scans (music, video, photos, the PSP folders and the\n    extra library roots) may be deleted, and never a root itself."""
-    # ***<module>.deletable: Failure: Different control flow
     bases = list(MUSIC_ROOTS) + list(VIDEO_ROOTS) + list(PHOTO_ROOTS) + list(PSP_ROOTS) + [p for _, p in roots]
     r = (remote or '').rstrip('/')
     return any((r.startswith(b.rstrip('/') + '/') for b in bases)) and valid_root(r)

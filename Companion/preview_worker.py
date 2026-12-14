@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'preview_worker.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """The wave preview in a process of its own.\n\nRendering a frame takes tens to hundreds of milliseconds of numpy work; done on a thread it shares the\ninterpreter lock with the window, and every click, tab switch and scroll waits on it. So the companion\nstarts itself again as a worker (`--preview-worker WxH first:rows`) and talks to it over its standard\npipes: a JSON line per request, a header line plus raw RGB bytes per frame. A plain subprocess is used\nrather than multiprocessing: spawning through multiprocessing pickles and hands over handles while the\nchild boots, which held the window for half a second even from a thread; Popen returns at once and the\nworker boots in the background."""
 from __future__ import annotations
 import io
@@ -16,7 +11,6 @@ from pathlib import Path
 HERE = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
 def serve_stdio(size, crop):
     """Worker side: read requests from stdin, write frames to stdout, until stdin closes or quit arrives."""
-    # ***<module>.serve_stdio: Failure: Different control flow
     import wave_preview
     import settings_model as sm
     inp = io.open(0, 'rb', buffering=0, closefd=False)
@@ -46,7 +40,10 @@ class PreviewProcess:
         if getattr(sys, 'frozen', False):
             args = [sys.executable]
         else:
-            args = [sys.executable, str(HERE / 'companion.pyw')]
+            script = HERE / 'companion.pyw'
+            if not script.is_file():
+                script = HERE / 'companion.py'
+            args = [sys.executable, str(script)]
         args += ['--preview-worker', f'{int(size[0])}x{int(size[1])}', f'{int(crop[0])}:{int(crop[1])}']
         flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) if os.name == 'nt' else 0
         self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, creationflags=flags, bufsize=0)

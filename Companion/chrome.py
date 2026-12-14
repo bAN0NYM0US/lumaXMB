@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'chrome.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Image-rendered chrome in the idiom of the app\'s own LiveArea label: the\nheader band built from crops of the pearl label (LUMA wordmark, XMB dot cross,\nregulatory spec block, barcode) or of the black splash field (white wordmark,\nfaint icon grid, PS VITA mark); glossy or label-black pill buttons with\nhighlight, pressed and disabled states; LED lamps; a barcode strip for the\nfooter. Rendered with Pillow so gradients, glows and bevels are real, shown\nthrough Tk PhotoImages. The bundled display face is registered for this process\nfrom a neutrally named asset file."""
 from __future__ import annotations
 import ctypes
@@ -22,7 +17,6 @@ SPLASH = 'ui-2c63.dat'
 _registered = {'done': False, 'ok': False}
 _images = {}
 def register_fonts():
-    # ***<module>.register_fonts: Failure: Different control flow
     if _registered['done']:
         return _registered['ok']
     _registered['done'] = True
@@ -38,6 +32,8 @@ def pil_font(size, light=True):
     candidates = ([str(RODIN)] if RODIN.is_file() else []) + (['segoeuil.ttf'] if light else ['segoeui.ttf']) + ['segoeui.ttf', 'arial.ttf']
     if sys.platform == 'darwin':
         candidates += ['/System/Library/Fonts/Helvetica.ttc', '/System/Library/Fonts/Supplemental/Arial.ttf']
+    if sys.platform.startswith('linux'):
+        candidates += ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', '/usr/share/fonts/TTF/DejaVuSans.ttf', '/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf', '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf']
     for candidate in candidates:
         try:
             return ImageFont.truetype(candidate, size)

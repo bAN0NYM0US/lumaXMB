@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'settings_model.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Python port of lumaXMB\'s Settings menu semantics, driven by settings.json\n(exported from src/settings.h), schema.json (src/visual.h) and palettes.json\n(src/themes.h, src/gradients.h). Mirrors: group order and labels, per-setting\nvisibility (setting_visible), value text (setting_value / setting_choice_label),\ncycling with step and wrap (change_setting), the pickers for wave tint,\nanimation design, glass motion and coordinated colours, and global presets\n(global_preset_apply with platform_preset_apply / glass_defaults_apply).\n\nDevice-only actions (previews, file pickers, USB/FTP, session service, ...) are\nreported as such and never change the model."""
 from __future__ import annotations
 import json
@@ -217,7 +212,6 @@ class Model:
             return bool(g('VP_HUM'))
         return True
     def value_text(self, setting):
-        # ***<module>.Model.value_text: Failure: Compilation Error
         k = setting['key']
         g = self.g
         v = self.v[k] if k >= 0 else 0
@@ -543,7 +537,6 @@ class Model:
         self.s('VP_CLOCK_GLOW', 12)
         self.s('VP_CLOCK_BREATH_MS', 6000)
     def glass_defaults_apply(self):
-        # ***<module>.Model.glass_defaults_apply: Failure: Compilation Error
         for key, val in dict(
             VP_WAVE_SPEED=110,
             VP_WAVE_LIGHT=140,

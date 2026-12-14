@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'wave_preview.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Faithful desktop preview of lumaXMB\'s background: colours resolved like the\nVita renderer (themes.h / gradients.h / wave_colour.h) and surface geometry\nported from waves.h (nine wave designs) plus approximations of the ambient\nscenes (liquid ribbons, aurora, prismatic silk, light forms, PS2 idle).\nPS3 Glass Wave uses the port of glass_tide.h (glass_tide.py, numpy). Meshes\nare drawn as the app\'s triangle strips with ordinary alpha blending; there is\nno blur pass, as on the Vita."""
 from __future__ import annotations
 import json
@@ -29,7 +24,6 @@ def clamp(v, lo, hi):
             return v
 def resolve(v, fields, theme):
     """v: list of ints indexed by schema; fields: key->index; theme: coordinated theme index."""
-    # ***<module>.resolve: Failure: Different bytecode
     g = lambda k: v[fields[k]['index']]
     theme = clamp(theme, 0, len(THEMES) - 1)
     bg_pal = g('VP_BACKGROUND_PALETTE')
@@ -50,12 +44,10 @@ def resolve(v, fields, theme):
 def theme_names():
     return [t['name'] for t in THEMES]
 def wave_column(x, t, r):
-    # ***<module>.wave_column: Failure: Different bytecode
     phase = t * 0.23 + r * 0.49
     twist = 0.55 * math.sin(x * 0.65 - phase * 0.4 + r * 0.7) + 0.18
     return dict(x=x, center=0.26 * math.sin(x * 0.83 + phase) + 0.18 * math.sin(x * 0.43 - phase * 0.61), center_d=0.2158 * math.cos(x * 0.83 + phase) + 0.0774 * math.cos(x * 0.43 - phase * 0.61), width=0.46 + 0.1 * math.sin(x * 0.55 + phase), width_d=0.055 * math.cos(x * 0.55 + phase), ct=math.cos(twist), st=math.sin(twist), twist_d=0.3575 * math.cos(x * 0.65 - phase * 0.4 + r * 0.7), z=0.28 * r + 0.32 * math.cos(x * 0.52 - phase * 0.6), z_d=-0.1664 * math.sin(x * 0.52 - phase * 0.6), fold=0.17 * math.sin(x * 0.8 - phase), fold_d=0.136 * math.cos(x * 0.8 - phase))
 def wave_column_design(x, t, r, style):
-    # ***<module>.wave_column_design: Failure: Compilation Error
     if style == 0:
         return wave_column(x, t, r)
     else:
@@ -280,7 +272,6 @@ class Preview:
         self.particles = [(self.rng.random(), self.rng.random(), 0.5 + self.rng.random()) for _ in range(64)]
         self._bg_cache = None
     def background(self, c, shine):
-        # ***<module>.Preview.background: Failure: Different control flow
         key = (tuple(c['top']), tuple(c['bottom']), round(c['angle'], 1), round(shine, 2), self.inner)
         if not self._bg_cache or self._bg_cache[0] != key:
             self._bg_cache = (key, gradient_background(self.inner, c['top'], c['bottom'], c['angle'], shine))
