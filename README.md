@@ -13,8 +13,9 @@
 | Package | What to use |
 | --- | --- |
 | [Test Utility Installer 2.57](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.57/lumaXMB-Installer-2.57.vpk) | The one unified build: installs lumaXMB **3.05**, the Adrenaline helper and resources. Detects your system automatically at install time. |
-| [Companion app for Windows](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
-| [Desktop Engine / Wallpaper Engine package](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
+| [Companion app for macOS](https://github.com/bAN0NYM0US/lumaXMB/releases/download/companion-2.0-macos/lumaXMB-Companion-macOS.dmg) | Completely optional media, artwork, transfer, theme and log tools. |
+| [Companion app for Linux](https://github.com/bAN0NYM0US/LumaXMB/releases/) | Port not finished, link just goes to releases. |
+| [Desktop Engine / Wallpaper Engine package](lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
 
 ## A quick look
 
