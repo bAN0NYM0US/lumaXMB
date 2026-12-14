@@ -1,0 +1,1280 @@
+{
+ "schema": 1,
+ "count": 182,
+ "fields": [
+  {
+   "key": "VP_START",
+   "index": 0,
+   "min": 0,
+   "max": 5,
+   "default": 0
+  },
+  {
+   "key": "VP_RETURN",
+   "index": 1,
+   "min": 0,
+   "max": 5,
+   "default": 0
+  },
+  {
+   "key": "VP_START_MS",
+   "index": 2,
+   "min": 400,
+   "max": 6000,
+   "default": 2600
+  },
+  {
+   "key": "VP_RETURN_MS",
+   "index": 3,
+   "min": 250,
+   "max": 4000,
+   "default": 1400
+  },
+  {
+   "key": "VP_OPEN_MS",
+   "index": 4,
+   "min": 80,
+   "max": 3000,
+   "default": 800
+  },
+  {
+   "key": "VP_CLOSE_MS",
+   "index": 5,
+   "min": 80,
+   "max": 3000,
+   "default": 1000
+  },
+  {
+   "key": "VP_EASE",
+   "index": 6,
+   "min": 0,
+   "max": 2,
+   "default": 2
+  },
+  {
+   "key": "VP_IDLE",
+   "index": 7,
+   "min": 0,
+   "max": 120,
+   "default": 0
+  },
+  {
+   "key": "VP_START_ORBIT",
+   "index": 8,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_GLOW",
+   "index": 9,
+   "min": 0,
+   "max": 100,
+   "default": 65
+  },
+  {
+   "key": "VP_BREATH",
+   "index": 10,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_BREATH_MS",
+   "index": 11,
+   "min": 1500,
+   "max": 10000,
+   "default": 4400
+  },
+  {
+   "key": "VP_ICON",
+   "index": 12,
+   "min": 70,
+   "max": 140,
+   "default": 90
+  },
+  {
+   "key": "VP_FONT",
+   "index": 13,
+   "min": 75,
+   "max": 125,
+   "default": 86
+  },
+  {
+   "key": "VP_SPACING",
+   "index": 14,
+   "min": 80,
+   "max": 180,
+   "default": 100
+  },
+  {
+   "key": "VP_ORBIT_X",
+   "index": 15,
+   "min": 100,
+   "max": 860,
+   "default": 310
+  },
+  {
+   "key": "VP_ORBIT_Y",
+   "index": 16,
+   "min": 90,
+   "max": 454,
+   "default": 140
+  },
+  {
+   "key": "VP_ORBIT_W",
+   "index": 17,
+   "min": 60,
+   "max": 300,
+   "default": 170
+  },
+  {
+   "key": "VP_ORBIT_H",
+   "index": 18,
+   "min": 20,
+   "max": 140,
+   "default": 32
+  },
+  {
+   "key": "VP_ORBIT_SPEED",
+   "index": 19,
+   "min": 0,
+   "max": 300,
+   "default": 100
+  },
+  {
+   "key": "VP_DEPTH",
+   "index": 20,
+   "min": 0,
+   "max": 100,
+   "default": 70
+  },
+  {
+   "key": "VP_FRONT",
+   "index": 21,
+   "min": 0,
+   "max": 100,
+   "default": 80
+  },
+  {
+   "key": "VP_BACK",
+   "index": 22,
+   "min": 0,
+   "max": 100,
+   "default": 90
+  },
+  {
+   "key": "VP_SHADOW",
+   "index": 23,
+   "min": 0,
+   "max": 100,
+   "default": 5
+  },
+  {
+   "key": "VP_REFLECT",
+   "index": 24,
+   "min": 0,
+   "max": 100,
+   "default": 5
+  },
+  {
+   "key": "VP_WAVE_SPEED",
+   "index": 25,
+   "min": 10,
+   "max": 200,
+   "default": 110
+  },
+  {
+   "key": "VP_WAVE_LIGHT",
+   "index": 26,
+   "min": 0,
+   "max": 150,
+   "default": 140
+  },
+  {
+   "key": "VP_REDUCED",
+   "index": 27,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_VISIBLE",
+   "index": 28,
+   "min": 1,
+   "max": 1023,
+   "default": 1023
+  },
+  {
+   "key": "VP_ORDER",
+   "index": 29,
+   "min": 0,
+   "max": 9,
+   "default": 0
+  },
+  {
+   "key": "VP_RESPONSE",
+   "index": 30,
+   "min": 8,
+   "max": 30,
+   "default": 15
+  },
+  {
+   "key": "VP_WAVE_DETAIL",
+   "index": 31,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_SOUND_START",
+   "index": 32,
+   "min": 0,
+   "max": 7,
+   "default": 6
+  },
+  {
+   "key": "VP_SOUND_RETURN",
+   "index": 33,
+   "min": 0,
+   "max": 16,
+   "default": 1
+  },
+  {
+   "key": "VP_PALETTE",
+   "index": 34,
+   "min": 0,
+   "max": 6,
+   "default": 3
+  },
+  {
+   "key": "VP_ORBIT_GLOW",
+   "index": 35,
+   "min": 0,
+   "max": 200,
+   "default": 160
+  },
+  {
+   "key": "VP_ORBIT_PULSE",
+   "index": 36,
+   "min": 50,
+   "max": 400,
+   "default": 180
+  },
+  {
+   "key": "VP_REAR_TOUCH",
+   "index": 37,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_REAR_GAIN",
+   "index": 38,
+   "min": 50,
+   "max": 180,
+   "default": 100
+  },
+  {
+   "key": "VP_DRAG_SOFTNESS",
+   "index": 39,
+   "min": 150,
+   "max": 700,
+   "default": 400
+  },
+  {
+   "key": "VP_DRAG_STRETCH",
+   "index": 40,
+   "min": 0,
+   "max": 150,
+   "default": 100
+  },
+  {
+   "key": "VP_FRONT_SWIPE",
+   "index": 41,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_SWIPE_GAIN",
+   "index": 42,
+   "min": 25,
+   "max": 200,
+   "default": 100
+  },
+  {
+   "key": "VP_SPIN_COAST",
+   "index": 43,
+   "min": 500,
+   "max": 6000,
+   "default": 2300
+  },
+  {
+   "key": "VP_OPEN_STYLE",
+   "index": 44,
+   "min": 0,
+   "max": 5,
+   "default": 0
+  },
+  {
+   "key": "VP_CLOSE_STYLE",
+   "index": 45,
+   "min": 0,
+   "max": 5,
+   "default": 0
+  },
+  {
+   "key": "VP_FTP",
+   "index": 46,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_ORBIT_ENABLED",
+   "index": 47,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_ITEM_SPACE",
+   "index": 48,
+   "min": 40,
+   "max": 104,
+   "default": 44
+  },
+  {
+   "key": "VP_VERTICAL_EFFECT",
+   "index": 49,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_BATTERY",
+   "index": 50,
+   "min": 0,
+   "max": 2,
+   "default": 1
+  },
+  {
+   "key": "VP_AMBIENCE_TRACK",
+   "index": 51,
+   "min": 0,
+   "max": 8,
+   "default": 0
+  },
+  {
+   "key": "VP_PARTICLES",
+   "index": 52,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_PARTICLE_COUNT",
+   "index": 53,
+   "min": 12,
+   "max": 48,
+   "default": 28
+  },
+  {
+   "key": "VP_INTRO",
+   "index": 54,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_INTRO_MS",
+   "index": 55,
+   "min": 1200,
+   "max": 12000,
+   "default": 9000
+  },
+  {
+   "key": "VP_HORIZONTAL_DEPTH",
+   "index": 56,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_GLASS_TINT",
+   "index": 57,
+   "min": 0,
+   "max": 60,
+   "default": 28
+  },
+  {
+   "key": "VP_CATEGORY_SCALE",
+   "index": 58,
+   "min": 50,
+   "max": 160,
+   "default": 100
+  },
+  {
+   "key": "VP_CATEGORY_COLOR",
+   "index": 59,
+   "min": 0,
+   "max": 9,
+   "default": 0
+  },
+  {
+   "key": "VP_CATEGORY_ALPHA",
+   "index": 60,
+   "min": 0,
+   "max": 100,
+   "default": 100
+  },
+  {
+   "key": "VP_FOLDER_SCALE",
+   "index": 61,
+   "min": 50,
+   "max": 160,
+   "default": 100
+  },
+  {
+   "key": "VP_FOLDER_COLOR",
+   "index": 62,
+   "min": 0,
+   "max": 9,
+   "default": 0
+  },
+  {
+   "key": "VP_FOLDER_ALPHA",
+   "index": 63,
+   "min": 0,
+   "max": 100,
+   "default": 100
+  },
+  {
+   "key": "VP_ART_SCALE",
+   "index": 64,
+   "min": 50,
+   "max": 160,
+   "default": 100
+  },
+  {
+   "key": "VP_ART_ALPHA",
+   "index": 65,
+   "min": 0,
+   "max": 100,
+   "default": 100
+  },
+  {
+   "key": "VP_ART_TINT",
+   "index": 66,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_ART_COLOR",
+   "index": 67,
+   "min": 0,
+   "max": 9,
+   "default": 0
+  },
+  {
+   "key": "VP_ICON_EMPHASIS",
+   "index": 68,
+   "min": 0,
+   "max": 100,
+   "default": 55
+  },
+  {
+   "key": "VP_ICON_GLOW_COLOR",
+   "index": 69,
+   "min": 0,
+   "max": 9,
+   "default": 0
+  },
+  {
+   "key": "VP_ICON_GLOW",
+   "index": 70,
+   "min": 0,
+   "max": 150,
+   "default": 65
+  },
+  {
+   "key": "VP_HALO_EXTENT",
+   "index": 71,
+   "min": 50,
+   "max": 150,
+   "default": 100
+  },
+  {
+   "key": "VP_VERTICAL_FADE",
+   "index": 72,
+   "min": 0,
+   "max": 100,
+   "default": 65
+  },
+  {
+   "key": "VP_TAP_OPEN",
+   "index": 73,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_WAVE_STYLE",
+   "index": 74,
+   "min": 0,
+   "max": 8,
+   "default": 8
+  },
+  {
+   "key": "VP_WAVE_FINISH",
+   "index": 75,
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  {
+   "key": "VP_WAVE_COLOR",
+   "index": 76,
+   "min": 0,
+   "max": 37,
+   "default": 0
+  },
+  {
+   "key": "VP_WAVE_ALPHA",
+   "index": 77,
+   "min": 0,
+   "max": 100,
+   "default": 75
+  },
+  {
+   "key": "VP_BACKGROUND",
+   "index": 78,
+   "min": 0,
+   "max": 5,
+   "default": 0
+  },
+  {
+   "key": "VP_BG_GLOW",
+   "index": 79,
+   "min": 0,
+   "max": 200,
+   "default": 200
+  },
+  {
+   "key": "VP_BG_SPREAD",
+   "index": 80,
+   "min": 50,
+   "max": 180,
+   "default": 55
+  },
+  {
+   "key": "VP_BG_BREATH",
+   "index": 81,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_BG_BREATH_MS",
+   "index": 82,
+   "min": 1500,
+   "max": 12000,
+   "default": 4750
+  },
+  {
+   "key": "VP_BG_BREATH_DEPTH",
+   "index": 83,
+   "min": 0,
+   "max": 70,
+   "default": 70
+  },
+  {
+   "key": "VP_BG_REACTIVE",
+   "index": 84,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_BG_REACT_GAIN",
+   "index": 85,
+   "min": 0,
+   "max": 150,
+   "default": 65
+  },
+  {
+   "key": "VP_HUM",
+   "index": 86,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_HUM_VOLUME",
+   "index": 87,
+   "min": 0,
+   "max": 100,
+   "default": 55
+  },
+  {
+   "key": "VP_USB_TARGET",
+   "index": 88,
+   "min": 0,
+   "max": 3,
+   "default": 2
+  },
+  {
+   "key": "VP_FOCUS_SPACE",
+   "index": 89,
+   "min": 24,
+   "max": 72,
+   "default": 40
+  },
+  {
+   "key": "VP_BG_BREATH_STYLE",
+   "index": 90,
+   "min": 0,
+   "max": 2,
+   "default": 1
+  },
+  {
+   "key": "VP_BG_PAN_WIDTH",
+   "index": 91,
+   "min": 25,
+   "max": 150,
+   "default": 85
+  },
+  {
+   "key": "VP_BG_ORBIT_SPEED",
+   "index": 92,
+   "min": 10,
+   "max": 100,
+   "default": 25
+  },
+  {
+   "key": "VP_SIZE_PRESET",
+   "index": 93,
+   "min": 0,
+   "max": 2,
+   "default": 1
+  },
+  {
+   "key": "VP_DIM_TIMEOUT",
+   "index": 94,
+   "min": 0,
+   "max": 600,
+   "default": 60
+  },
+  {
+   "key": "VP_ADVANCED",
+   "index": 95,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_GAME_PREVIEW",
+   "index": 96,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_GAME_PREVIEW_DELAY",
+   "index": 97,
+   "min": 200,
+   "max": 2000,
+   "default": 450
+  },
+  {
+   "key": "VP_GAME_PREVIEW_ALPHA",
+   "index": 98,
+   "min": 10,
+   "max": 80,
+   "default": 40
+  },
+  {
+   "key": "VP_GRADIENT",
+   "index": 99,
+   "min": 0,
+   "max": 24,
+   "default": 0
+  },
+  {
+   "key": "VP_WALLPAPER",
+   "index": 100,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_WALLPAPER_FIT",
+   "index": 101,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_PHOTO_VIEW",
+   "index": 102,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_MUSIC_VIEW",
+   "index": 103,
+   "min": 0,
+   "max": 4,
+   "default": 2
+  },
+  {
+   "key": "VP_VIDEO_VIEW",
+   "index": 104,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_PHOTO_SORT",
+   "index": 105,
+   "min": 0,
+   "max": 4,
+   "default": 0
+  },
+  {
+   "key": "VP_MUSIC_SORT",
+   "index": 106,
+   "min": 0,
+   "max": 4,
+   "default": 2
+  },
+  {
+   "key": "VP_VIDEO_SORT",
+   "index": 107,
+   "min": 0,
+   "max": 4,
+   "default": 0
+  },
+  {
+   "key": "VP_PSN_ICON",
+   "index": 108,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_BG_COLOR_MODE",
+   "index": 109,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_BG_SOURCE",
+   "index": 110,
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  {
+   "key": "VP_BG_TOP_R",
+   "index": 111,
+   "min": 0,
+   "max": 255,
+   "default": 1
+  },
+  {
+   "key": "VP_BG_TOP_G",
+   "index": 112,
+   "min": 0,
+   "max": 255,
+   "default": 3
+  },
+  {
+   "key": "VP_BG_TOP_B",
+   "index": 113,
+   "min": 0,
+   "max": 255,
+   "default": 4
+  },
+  {
+   "key": "VP_BG_BOTTOM_R",
+   "index": 114,
+   "min": 0,
+   "max": 255,
+   "default": 7
+  },
+  {
+   "key": "VP_BG_BOTTOM_G",
+   "index": 115,
+   "min": 0,
+   "max": 255,
+   "default": 11
+  },
+  {
+   "key": "VP_BG_BOTTOM_B",
+   "index": 116,
+   "min": 0,
+   "max": 255,
+   "default": 12
+  },
+  {
+   "key": "VP_WAVE_R",
+   "index": 117,
+   "min": 0,
+   "max": 255,
+   "default": 188
+  },
+  {
+   "key": "VP_WAVE_G",
+   "index": 118,
+   "min": 0,
+   "max": 255,
+   "default": 211
+  },
+  {
+   "key": "VP_WAVE_B",
+   "index": 119,
+   "min": 0,
+   "max": 255,
+   "default": 207
+  },
+  {
+   "key": "VP_BG_VIDEO_FIT",
+   "index": 120,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_BG_VIDEO_DIM",
+   "index": 121,
+   "min": 0,
+   "max": 80,
+   "default": 20
+  },
+  {
+   "key": "VP_BG_VIDEO_OVERLAY",
+   "index": 122,
+   "min": 0,
+   "max": 3,
+   "default": 0
+  },
+  {
+   "key": "VP_BG_BLUR",
+   "index": 123,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_BG_BLUR_LEVEL",
+   "index": 124,
+   "min": 0,
+   "max": 100,
+   "default": 25
+  },
+  {
+   "key": "VP_REAR_WAVE",
+   "index": 125,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_REAR_WAVE_GAIN",
+   "index": 126,
+   "min": 0,
+   "max": 100,
+   "default": 40
+  },
+  {
+   "key": "VP_XMB_TOUCH",
+   "index": 127,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_PARTICLE_SIZE",
+   "index": 128,
+   "min": 50,
+   "max": 200,
+   "default": 100
+  },
+  {
+   "key": "VP_PARTICLE_GLOW",
+   "index": 129,
+   "min": 0,
+   "max": 150,
+   "default": 65
+  },
+  {
+   "key": "VP_SHIMMER",
+   "index": 130,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_SHIMMER_MS",
+   "index": 131,
+   "min": 6000,
+   "max": 30000,
+   "default": 16000
+  },
+  {
+   "key": "VP_ICON_PRESET",
+   "index": 132,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_HOME_HIDDEN",
+   "index": 133,
+   "min": 0,
+   "max": 4095,
+   "default": 0
+  },
+  {
+   "key": "VP_GLOBAL_PRESET",
+   "index": 134,
+   "min": -1,
+   "max": 75,
+   "default": 35
+  },
+  {
+   "key": "VP_SKIP_ALPHA_NOTICE",
+   "index": 135,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_RENDER_QUALITY",
+   "index": 136,
+   "min": 0,
+   "max": 2,
+   "default": 1
+  },
+  {
+   "key": "VP_XMB_LAYOUT",
+   "index": 137,
+   "min": 0,
+   "max": 2,
+   "default": 1
+  },
+  {
+   "key": "VP_BACKGROUND_PALETTE",
+   "index": 138,
+   "min": -1,
+   "max": 115,
+   "default": -1
+  },
+  {
+   "key": "VP_ANIMATION_PALETTE",
+   "index": 139,
+   "min": -1,
+   "max": 115,
+   "default": -1
+  },
+  {
+   "key": "VP_ANIMATION_COLOR_MODE",
+   "index": 140,
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  {
+   "key": "VP_MUSIC_REACTIVE",
+   "index": 141,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_MUSIC_SENSITIVITY",
+   "index": 142,
+   "min": 10,
+   "max": 200,
+   "default": 100
+  },
+  {
+   "key": "VP_MUSIC_GLOW",
+   "index": 143,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_MUSIC_MOTION",
+   "index": 144,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_WAVE_FPS",
+   "index": 145,
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  {
+   "key": "VP_ORBIT_WAVE_ROLL",
+   "index": 146,
+   "min": 0,
+   "max": 300,
+   "default": 0
+  },
+  {
+   "key": "VP_ORBIT_WAVE_SPEED",
+   "index": 147,
+   "min": 50,
+   "max": 400,
+   "default": 300
+  },
+  {
+   "key": "VP_ORBIT_WAVE_EXPANSION",
+   "index": 148,
+   "min": 0,
+   "max": 30,
+   "default": 6
+  },
+  {
+   "key": "VP_ORBIT_WAVE_PULSE",
+   "index": 149,
+   "min": 0,
+   "max": 200,
+   "default": 100
+  },
+  {
+   "key": "VP_ORBIT_WAVE_PULSE_MS",
+   "index": 150,
+   "min": 1000,
+   "max": 16000,
+   "default": 4500
+  },
+  {
+   "key": "VP_STICK_WAVE",
+   "index": 151,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_STICK_WAVE_GAIN",
+   "index": 152,
+   "min": 0,
+   "max": 100,
+   "default": 35
+  },
+  {
+   "key": "VP_STICK_WAVE_DEADZONE",
+   "index": 153,
+   "min": 5,
+   "max": 40,
+   "default": 18
+  },
+  {
+   "key": "VP_BACKGROUND_ADVANCED",
+   "index": 154,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_ANIMATION_ADVANCED",
+   "index": 155,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_BOOT_SCENE",
+   "index": 156,
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  {
+   "key": "VP_LAUNCH_SCENE",
+   "index": 157,
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  {
+   "key": "VP_LINK_OVERRIDE",
+   "index": 158,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_THEME_PACK",
+   "index": 159,
+   "min": 0,
+   "max": 16,
+   "default": 0
+  },
+  {
+   "key": "VP_COVER_GRID",
+   "index": 160,
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  {
+   "key": "VP_ORBIT_FIRST_SOUND",
+   "index": 161,
+   "min": 0,
+   "max": 9,
+   "default": 0
+  },
+  {
+   "key": "VP_ORBIT_SECOND_SOUND",
+   "index": 162,
+   "min": 0,
+   "max": 9,
+   "default": 0
+  },
+  {
+   "key": "VP_GLASS_GPU",
+   "index": 163,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_WAVE_BUTTONS",
+   "index": 164,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_WAVE_BUTTON_GAIN",
+   "index": 165,
+   "min": 0,
+   "max": 100,
+   "default": 75
+  },
+  {
+   "key": "VP_WAVE_BUTTON_SETTLE",
+   "index": 166,
+   "min": 300,
+   "max": 5000,
+   "default": 1600
+  },
+  {
+   "key": "VP_CLOCK_SIZE",
+   "index": 167,
+   "min": 60,
+   "max": 140,
+   "default": 100
+  },
+  {
+   "key": "VP_CLOCK_DATE",
+   "index": 168,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_CLOCK_GLOW",
+   "index": 169,
+   "min": 0,
+   "max": 50,
+   "default": 12
+  },
+  {
+   "key": "VP_CLOCK_BREATH_MS",
+   "index": 170,
+   "min": 2000,
+   "max": 30000,
+   "default": 6000
+  },
+  {
+   "key": "VP_STATUS_STYLE",
+   "index": 171,
+   "min": 0,
+   "max": 2,
+   "default": 1
+  },
+  {
+   "key": "VP_ICON_GLASS",
+   "index": 172,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_ICON_REFRACTION",
+   "index": 173,
+   "min": 0,
+   "max": 100,
+   "default": 75
+  },
+  {
+   "key": "VP_ICON_REFLECTION",
+   "index": 174,
+   "min": 0,
+   "max": 100,
+   "default": 75
+  },
+  {
+   "key": "VP_ICON_GLASS_HUE",
+   "index": 175,
+   "min": 0,
+   "max": 4,
+   "default": 0
+  },
+  {
+   "key": "VP_ICON_GLASS_OPACITY",
+   "index": 176,
+   "min": 0,
+   "max": 100,
+   "default": 25
+  },
+  {
+   "key": "VP_CHARGING_WAVE",
+   "index": 177,
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  {
+   "key": "VP_SETUP_LANGUAGE",
+   "index": 178,
+   "min": 0,
+   "max": 8,
+   "default": 0
+  },
+  {
+   "key": "VP_SOUND_LAUNCH",
+   "index": 179,
+   "min": -1,
+   "max": 7,
+   "default": -1
+  },
+  {
+   "key": "VP_PLAYBACK_REFLECTION",
+   "index": 180,
+   "min": 0,
+   "max": 100,
+   "default": 25
+  },
+  {
+   "key": "VP_PLAYBACK_SHADOW",
+   "index": 181,
+   "min": 0,
+   "max": 100,
+   "default": 45
+  }
+ ]
+}
