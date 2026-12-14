@@ -56,4 +56,4 @@ pending (see `reports/UPDATE-2.57.md`). Development is focused on the
 current profile, with legacy compatibility kept best‑effort.
 Hardware testing on legacy systems is not available to the maintainer
 (current‑profile device only) — reports from legacy users welcome.
-Keep autoboot/permanent sessions off during alpha testing.
+Autoboot works and can be used.

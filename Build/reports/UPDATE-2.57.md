@@ -39,12 +39,12 @@ existing retained‑files failure message.
    inside the frontend is not yet implemented (remaining source‑level
    step). Legacy compatibility is best‑effort until then.
 2. The installed autoboot and PSP‑helper modules are the primary
-   profile's variants (autoboot/permanent sessions remain
-   unavailable in alpha, default off).
+   profile's variants (autoboot itself works and can be used;
+   automatic legacy‑variant selection is the pending piece above).
 3. The patched installer ELF was re‑packed with a locally built
    `vita-make-fself` (round‑trip verified). The maintainer tests on
    a current‑profile device only; legacy‑system testing is not
-   available here — reports welcome. Keep autoboot off during alpha.
+   available here — reports welcome. Autoboot works and can be used.
 
 ## Verification performed
 

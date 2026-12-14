@@ -10,9 +10,7 @@
 
 | Package | What to use |
 | --- | --- |
-| [Test Utility installer 2.55 VPK (FW 3.65 only)](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.55/lumaXMB-Installer-2.55-FW3.65-bc82.vpk) | Start here on FW 3.65: installs lumaXMB **3.05**, the Adrenaline helper and resources. 3.60 users, use the 2.34 build below. |
-| [Test Utility 2.34 · FW 3.60](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.34/lumaXMB-Test-Utility-2.34-FW-3.60.vpk) | lumaXMB **2.92**, for 3.60 users. |
-| [Test Utility 2.34 · FW 3.65](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.34/lumaXMB-Test-Utility-2.34-FW-3.65.vpk) | lumaXMB **2.92**, for 3.65 users. |
+| [Test Utility installer 2.57 VPK](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.57/lumaXMB-Installer-2.57.vpk) | The one unified build: installs lumaXMB **3.05**, the Adrenaline helper and resources. Detects your system automatically at install time. |
 | [Companion app for Windows](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
 | [Desktop Engine / Wallpaper Engine package](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
 
@@ -54,17 +52,17 @@ While inside lumaXMB, including its integrated desktop client, normal PS-button 
 
 With a temporary session active, supported games launched through lumaXMB use the native PS menu with **Return to XMB** and **Return to LiveArea** options. These return features remain experimental, and another plugin that changes PS-button or quick-menu behavior may interfere.
 
-**Temporary sessions remain available until stopped or the Vita restarts. Permanent sessions and autoboot are unavailable in this alpha.** Open Test Utility 2.55 after updating: it preserves backups, clears permanent-session settings and removes only its own boot entry. If prompted, restart before setup or a temporary session. Unrelated plugins, media, games and saves are retained. A device already unable to boot needs recovery first.
+**Temporary sessions remain available until stopped or the Vita restarts. Permanent sessions remain unavailable in this alpha; autoboot works and can be used.** Open Test Utility 2.57 after updating: it preserves backups, clears permanent-session settings and removes only its own boot entry. If prompted, restart before setup or a temporary session. Unrelated plugins, media, games and saves are retained. A device already unable to boot needs recovery first.
 
 ## Alpha feedback
 
-**Participate in the alpha test.** Expect bugs and unfinished features. Built on a PS Vita 1000 with 3.60 Ensō; compatibility may vary. **Keep autoboot off.** Temporary sessions and the permanent-session restriction are explained in the [illustrated guide](https://bAN0NYM0US.github.io/lumaXMB/#setup).
+**Participate in the alpha test.** Expect bugs and unfinished features. Built and tested on a PS Vita 1000; compatibility may vary. **Autoboot works and can be used.** Temporary sessions and the permanent-session restriction are explained in the [illustrated guide](https://bAN0NYM0US.github.io/lumaXMB/#setup).
 
 [Report an issue](https://github.com/bAN0NYM0US/LumaXMB/issues) with the build, Vita model/firmware, reproduction steps and logs when available. Feedback helps improve the next build quickly.
 
-## Installer 2.55
+## Installer 2.57
 
-Installer **2.55** — **FW 3.65 only** — bundles lumaXMB **3.05** and Launch Assistant **1.03**. Download it from the [2.55 release](https://github.com/bAN0NYM0US/LumaXMB/releases/tag/alpha-2.55). Firmware 3.60 users should use the [2.34 build](https://github.com/bAN0NYM0US/LumaXMB/releases/tag/alpha-2.34).
+Installer **2.57** is the one unified build: a single VPK that detects your system at install time, bundles lumaXMB **3.05** and Launch Assistant **1.03**, and includes legacy profiles built in for compatibility. Download it from the [2.57 release](https://github.com/bAN0NYM0US/lumaXMB/releases/tag/alpha-2.57). Autoboot works and can be used.
 
 ## Notes from the 2.01 build
 
