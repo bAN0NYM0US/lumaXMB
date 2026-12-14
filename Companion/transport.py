@@ -1,9 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'transport.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
-# ***<module>: Failure detected at line number 452 and instruction offset 310: Different bytecode
 """Vita transports shared by every companion tab: a mounted ux0: drive (VitaShell\nor lumaXMB USB mode) and the Vita FTP dialect on port 1337 (VitaShell,\nMolecularShell, lumaXMB). Every write is staged as `.part`, read back and\ncompared by SHA-256, then renamed, so a half-copied package can never sit under\nthe final name. Only `ux0:` paths are accepted. Standard library only."""
 from __future__ import annotations
 import ftplib
@@ -28,7 +22,6 @@ Progress = Callable[[int], None]
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 def sha256_file(path: Path) -> str:
-    # ***<module>.sha256_file: Failure: Compilation Error
     h = hashlib.sha256()
     with Path(path).open('rb') as f:
         for block in iter(lambda: f.read(1048576), b''):
@@ -77,7 +70,6 @@ class Target:
         return
     def put_file(self, local: Path, remote: str, progress: Progress=lambda n: None, expected_sha: Optional[str]=None) -> str:
         """Stage, verify by read-back hash, then rename into place. Returns the SHA-256."""
-        # ***<module>.Target.put_file: Failure: Different control flow
         local = Path(local)
         check_remote(remote)
         expected = expected_sha or sha256_file(local)
@@ -206,7 +198,6 @@ class UsbTarget(Target):
     def rename(self, src, dst):
         os.replace(self._path(src), self._path(dst))
     def _store(self, local, remote, progress):
-        # ***<module>.UsbTarget._store: Failure: Compilation Error
         with Path(local).open('rb') as src:
             with self._path(remote).open('wb') as dst:
                 for block in iter(lambda: src.read(CHUNK), b''):
@@ -220,7 +211,6 @@ class UsbTarget(Target):
             dst.flush()
             os.fsync(dst.fileno())
     def get_file(self, remote, local, progress=lambda n: None):
-        # ***<module>.UsbTarget.get_file: Failure: Compilation Error
         total = 0
         with self._path(remote).open('rb') as src, Path(local).open('wb') as dst:
                 for block in iter(lambda: src.read(CHUNK), b''):
@@ -345,7 +335,6 @@ class FtpTarget(Target):
             self.ftp.voidcmd('RNTO ' + self._p(dst))
     def _store(self, local, remote, progress):
         def go():
-            # ***<module>.FtpTarget._store.go: Failure: Different control flow
             with Path(local).open('rb') as f:
                 self.ftp.storbinary('STOR ' + self._p(remote), f, blocksize=CHUNK, callback=lambda b: progress(len(b)))
         self._again(go)
@@ -353,7 +342,6 @@ class FtpTarget(Target):
         self._again(lambda: self.ftp.storbinary('STOR ' + self._p(remote), io.BytesIO(data), blocksize=CHUNK))
     def get_file(self, remote, local, progress=lambda n: None):
         def go():
-            # ***<module>.FtpTarget.get_file.go: Failure: Different control flow
             total = 0
             with Path(local).open('wb') as dst:
                 def take(block):
@@ -367,7 +355,6 @@ class FtpTarget(Target):
     def peek(self, remote, size, offset=0):
         """A partial RETR: read what is needed, drop the data connection, then reopen the control\n        connection, since the Vita\'s server does not negotiate an abort cleanly."""
         def go():
-            # ***<module>.FtpTarget.peek.go: Failure: Different control flow
             chunks, got = ([], 0)
             conn = self.ftp.transfercmd('RETR ' + self._p(remote), rest=offset or None)
             try:
@@ -393,7 +380,6 @@ class FtpTarget(Target):
             self.ftp.close()
             return None
 def looks_like_ux0(path: Path) -> bool:
-    # ***<module>.looks_like_ux0: Failure: Different control flow
     try:
         names = {p.name.lower() for p in Path(path).iterdir()}
     except OSError:
@@ -418,6 +404,12 @@ def usb_candidates() -> List[Path]:
                         roots.append(Path(drive))
     else:
         user = os.environ.get('USER', '')
+        if not user:
+            try:
+                import getpass
+                user = getpass.getuser()
+            except Exception:
+                user = ''
         for base in ['/Volumes', f'/media/{user}', '/media', f'/run/media/{user}', '/mnt']:
             b = Path(base)
             if b.is_dir():
@@ -443,7 +435,6 @@ def local_ipv4s() -> List[str]:
     return sorted((ip for ip in ips if not ip.startswith(('127.', '169.254.'))))
 def pair_address(stored: str, host: str='') -> str:
     """This PC\'s address for the Vita\'s pairing file. The remembered one stays while it is still one of\n    this PC\'s private addresses; otherwise the local address on the Vita\'s own subnet (the FTP host),\n    otherwise the first private local address. A PC that moved networks no longer pairs a dead address."""
-    # ***<module>.pair_address: Failure: Different control flow
     import ipaddress
     private = []
     for ip in local_ipv4s():
@@ -498,11 +489,20 @@ def ftp_scan(port: int, timeout: float, hint: Optional[str], status: Callable[[s
             return (h, b) if b else None
         with ThreadPoolExecutor(max_workers=128) as pool:
             return [r for r in pool.map(probe, hosts) if r]
+def app_data_dir() -> Path:
+    """This app's own settings folder: ~/Library/Application Support/lumaXMB Companion
+    on macOS, $XDG_CONFIG_HOME/lumaxmb-companion-linux (default ~/.config/lumaxmb-companion-linux)
+    on Linux, %LOCALAPPDATA%\\lumaXMB Companion on Windows."""
+    if sys.platform == 'darwin':
+        return Path.home() / 'Library' / 'Application Support' / 'lumaXMB Companion'
+    if sys.platform.startswith('linux'):
+        return Path(os.environ.get('XDG_CONFIG_HOME') or (Path.home() / '.config')) / 'lumaxmb-companion-linux'
+    return Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'lumaXMB Companion'
 class Store:
-    """%LOCALAPPDATA%\\lumaXMB Companion: settings.json plus the pairing key file\n    the 1.0 companion created, so existing Vita pairings keep working."""
+    """app_data_dir(): settings.json plus the pairing key file the 1.0 companion
+    created, so existing Vita pairings keep working."""
     def __init__(self, folder: Optional[Path]=None):
-        _base = Path.home() / 'Library' / 'Application Support' if sys.platform == 'darwin' else Path(os.environ.get('LOCALAPPDATA', str(Path.home())))
-        self.folder = Path(folder or _base / 'lumaXMB Companion')
+        self.folder = Path(folder or app_data_dir())
         self.folder.mkdir(parents=True, exist_ok=True)
         self.file = self.folder / 'settings.json'
         try:
@@ -515,6 +515,10 @@ class Store:
         self.data.update(values)
         tmp = self.file.with_suffix('.json.tmp')
         tmp.write_text(json.dumps(self.data, indent=2), encoding='utf-8')
+        try:
+            os.chmod(tmp, 0o600)
+        except OSError:
+            pass
         os.replace(tmp, self.file)
     def pairing_key(self) -> bytes:
         import secrets
@@ -522,10 +526,14 @@ class Store:
         try:
             key = keyfile.read_bytes()
             if len(key) == 32:
+                try:
+                    os.chmod(keyfile, 0o600)
+                except OSError:
+                    pass
                 return key
         except OSError:
             pass
-        old = (Path.home() / 'Library' / 'Application Support' if sys.platform == 'darwin' else Path(os.environ.get('LOCALAPPDATA', str(Path.home())))) / 'lumaXMB Updater' / 'settings.json'
+        old = app_data_dir().parent / 'lumaXMB Updater' / 'settings.json'
         try:
             key = bytes.fromhex(json.loads(old.read_text(encoding='utf-8'))['key'])
             if len(key) != 32:
@@ -534,6 +542,10 @@ class Store:
             key = secrets.token_bytes(32)
         tmp = keyfile.with_suffix('.key.tmp')
         tmp.write_bytes(key)
+        try:
+            os.chmod(tmp, 0o600)
+        except OSError:
+            pass
         os.replace(tmp, keyfile)
         return key
 def human(n: float) -> str:

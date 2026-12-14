@@ -1,18 +1,13 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'vaio_style.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 global FAMILY
 global P
 global SCALE
 global MODE
 global _gdi_ready
-# ***<module>: Failure: Compilation Error
 """Sony/VAIO visual language for the companion. A finish switches the whole\nframe: chassis, header band (built from the app\'s own banner art), tabs,\nstatus strip and the Windows title bar, plus the plates that sit on it:\n\"pearl\" (warm grey chassis, cream label plates), \"graphite\" (black label field,\ndark plates) and \"silver\" (aluminium chassis, brushed plates). Every finish\nkeeps the same depth: shadowed plates, inset lists and a bezelled preview.\nType is the bundled Rodin face when available. Only the wordmark, wave motif\nand thin rules carry the blue > violet > magenta gradient.\n\nSizes given to px() are logical (96 dpi) and scaled for the monitor; the app\nis DPI-aware so text and artwork stay sharp.\n\n`apply(root, mode)` configures the ttk styles and rebinds this module\'s colour\nglobals (PANEL, INK, ...) so widgets created afterwards pick up the current\nfinish; widgets that keep explicit colours are re-coloured by the app.\nButton faces are image elements installed by chrome.install_buttons()."""
 import ctypes
 import math
 import os
+import sys
 import tkinter as tk
 from tkinter import ttk
 NAVY, BLUE, VIOLET, MAGENTA = ('#17246b', '#2d47b5', '#7a3cb1', '#c4359b')
@@ -254,6 +249,13 @@ def paint_gradient(canvas, x0, y0, x1, y1, stops, horizontal=True, tag='grad'):
             canvas.create_line(x0, y0 + i, x1, y0 + i, fill=color, tags=tag)
 FONTS = {}
 FAMILY = None
+def default_family(light=False):
+    """System sans/mono fallbacks when no bundled display face is registered."""
+    if sys.platform.startswith('linux'):
+        return 'DejaVu Sans'
+    return 'Segoe UI Light' if light else 'Segoe UI'
+def default_mono():
+    return 'DejaVu Sans Mono' if sys.platform.startswith('linux') else 'Consolas'
 def set_family(family):
     global FAMILY
     FAMILY = family
@@ -261,15 +263,14 @@ def set_family(family):
     fonts()
 def fonts():
     if not FONTS:
-        fam = FAMILY or 'Segoe UI'
-        light = FAMILY or 'Segoe UI Light'
-        FONTS.update({'body': (fam, 9), 'small': (fam, 8), 'caption': (fam, 7), 'subtitle': (fam, 8), 'button': (fam, 9), 'big_button': (fam, 10), 'title': (light, 20), 'heading': (light, 13), 'step_title': (light, 12), 'numeral': (light, 22), 'spec': (fam, 6), 'mono': ('Consolas', 8)})
+        fam = FAMILY or default_family()
+        light = FAMILY or default_family(light=True)
+        FONTS.update({'body': (fam, 9), 'small': (fam, 8), 'caption': (fam, 7), 'subtitle': (fam, 8), 'button': (fam, 9), 'big_button': (fam, 10), 'title': (light, 20), 'heading': (light, 13), 'step_title': (light, 12), 'numeral': (light, 22), 'spec': (fam, 6), 'mono': (default_mono(), 8)})
     return FONTS
 def apply(root, mode='pearl'):
     """Configure ttk styles for the finish; returns the font dict."""
     global MODE
     global P
-    # ***<module>.apply: Failure: Different bytecode
     MODE = mode if mode in PALETTES else 'pearl'
     P = PALETTES[MODE]
     _bind_globals()
@@ -363,7 +364,6 @@ class Rule(tk.Canvas):
             self._job = self.after(1, self._tick)
     def _glint_image(self, w):
         """The highlight as one translucent image, moved along the rule each tick: a single canvas item\n        instead of a hundred lines redrawn forty times a second."""
-        # ***<module>.Rule._glint_image: Failure: Different control flow
         span = int(w * 0.09) + 12
         if self._glint is None or self._glint_w != span:
             from PIL import Image, ImageTk
@@ -452,7 +452,6 @@ class Veil:
     def __init__(self, root):
         self.root, self.top, self.label, self.photo, self.active, self._token = (root, None, None, None, False, 0)
     def _ensure(self):
-        # ***<module>.Veil._ensure: Failure: Different control flow
         if self.top is None or not self.top.winfo_exists():
             t = tk.Toplevel(self.root)
             t.withdraw()
@@ -756,13 +755,11 @@ class Caption(tk.Frame):
         self.mark.configure(bg=bg)
         self.mark.delete('all')
         s = px(18)
-        self.mark.create_text(s // 2, s // 2, text='X', font=(FAMILY or 'Segoe UI Light', int(13 * SCALE)), fill=gradient_color(P['gradient'], 0.6))
+        self.mark.create_text(s // 2, s // 2, text='X', font=(FAMILY or default_family(light=True), int(13 * SCALE)), fill=gradient_color(P['gradient'], 0.6))
         self.mark.create_line(px(3), s - px(2), s - px(3), s - px(2), fill=gradient_color(P['gradient'], 0.9))
 class MenuBar(tk.Frame):
-    # ***<module>.MenuBar: Failure: Different bytecode
     """A menu bar as a late-90s application had it, part of the chassis rather than a band of its own:\n    titles with underlined mnemonics (Alt+F, F10) on the window\'s own grey, a raised bevel under the\n    pointer, pressed-in while its menu is open, an etched rule beneath; the menus are raised 3-D panels\n    with a full-width selection bar, etched separators, check and bullet marks, right-aligned shortcuts,\n    and the arrow keys walk them (Left/Right between menus, Up/Down inside, Return chooses).\n    model: [(name, entries_fn)], entries_fn() -> list of\n      (\"item\", text, command, shortcut, enabled) | (\"check\", text, var, command) |\n      (\"radio\", text, var, value, command, shortcut) | (\"sep\",)\n    While one menu is open, hovering another title switches to it, as menus have always done."""
     def __init__(self, master, model, title='', controls=None):
-        # ***<module>.MenuBar.__init__: Failure: Compilation Error
         super().__init__(master, bg=P['bg'], bd=0, highlightthickness=0)
         self.model, self.labels, self.open_name, self.popup = (model, {}, None, None)
         self.names = [name for name, _ in model]
@@ -825,7 +822,7 @@ class MenuBar(tk.Frame):
             self.mark.configure(bg=P['bg'])
             self.mark.delete('all')
             s = px(16)
-            self.mark.create_text(s // 2, s // 2, text='X', font=(FAMILY or 'Segoe UI Light', int(11 * SCALE)), fill=gradient_color(P['gradient'], 0.6))
+            self.mark.create_text(s // 2, s // 2, text='X', font=(FAMILY or default_family(light=True), int(11 * SCALE)), fill=gradient_color(P['gradient'], 0.6))
             self.mark.create_line(px(2), s - px(2), s - px(2), s - px(2), fill=gradient_color(P['gradient'], 0.9))
     def _press(self, e):
         top = self.winfo_toplevel()
@@ -892,7 +889,6 @@ class MenuBar(tk.Frame):
                 self.rows[self.hot][3]()
         return 'break'
     def open(self, name):
-        # ***<module>.MenuBar.open: Failure: Different control flow
         self.close()
         entries = dict(self.model)[name]()
         lab = self.labels[name]

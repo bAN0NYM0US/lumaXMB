@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'psp_wave.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """PSP Waves (wave designs 0-7 of src/waves.h) for the preview: the app\'s own cross-section bands,\nvertex lighting and alpha, rasterised as Gouraud-shaded triangles in the app\'s strip order.\n\ndraw_waves_morph builds, per sheet, a grid[column][band] of lit vertices (wave_vertex_band) and draws\nit as one triangle strip, band after band, column after column, with ordinary alpha blending and no\nblur pass. This module does the same with numpy:\n\n  * band positions come from wave_psp_band_u (8 / 12 / 20 bands packed towards the thin edges and the\n    u = .2 highlight), not uniform steps;\n  * wave_band gives the edge (a smoothstep over the outer 4.5 % of the half-width), the highlight and\n    the glow shape exactly as the C code;\n  * every triangle interpolates colour and alpha between its vertices, like the GPU, so the thin bright\n    edge, the crease highlight and the translucent body read as on the Vita.\n\nColumn geometry (WaveColumn) is supplied by the caller as a list of dicts, one per column."""
 from __future__ import annotations
 import math
@@ -56,7 +51,6 @@ def lit_grid(columns, us, tint, intensity, light, glow, spread, stretch=1.0, off
     return (xs, ys, rgba)
 def render_mesh(image, xs, ys, rgba, sx, sy, y0, cap=96):
     """Alpha-blend the sheet onto image (H x W x 3 float32, in place) as the GPU draws the strip: band by\n    band, the two triangles of each cell in column order, colour and alpha interpolated per pixel."""
-    # ***<module>.render_mesh: Failure: Different control flow
     h, w = image.shape[:2]
     X = (xs * sx).astype(np.float32)
     Y = ((ys - y0) * sy).astype(np.float32)
@@ -121,8 +115,9 @@ def draw_sheet(image, columns, us, tint, intensity, light, glow, spread, sx, sy,
     render_mesh(image, xs, ys, rgba, sx, sy, y0)
 if __name__ == '__main__':
     import sys
+    from pathlib import Path
     from PIL import Image
-    sys.path.insert(0, __file__.rsplit('\\', 1)[0])
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import wave_preview
     size = (960, 544)
     img = np.zeros((size[1], size[0], 3), dtype=np.float32)

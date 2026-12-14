@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'logs_core.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Logs & diagnostics for crash reports and alpha testing.\n\nWhat lumaXMB and the Test Utility leave on the Vita, where, and what the companion can do with it:\n  ux0:/data/lumaXMB/logs/*            the app\'s per-feature logs (ftp, usb, installer, media, artwork,\n                                      glass-shader, system-ui, home-actions, hosted, spotify, movie-previews)\n                                      and usb-session.txt; each is capped by the app itself\n  ux0:/data/lumaXMB/diagnostics.txt   written when lumaXMB exits (the Test Utility copies it into its reports)\n  ux0:/data/lumaXMB/settings.txt/.bak the current look, favourites and collections\n  ux0:/data/lumaXMB/update-*.txt      staged-update record and pairing (the key is redacted in the bundle)\n  ux0:/data/psp2core-*.psp2dmp        HENkaku/taiHEN crash dumps, the file that explains a crash\n  ux0:/data/lumaXMB/home-test/**      the Test Utility\'s records and test reports (one level of folders)\n\nEverything here reads from the device. A pull copies the chosen files into a dated folder under the\nbundle root, verifies sizes, writes report.txt (device summary, companion version, file list with\nSHA-256) and manifest.json, adds the companion\'s own log and zips the folder for attaching to a report.\nRemoval is a separate, explicit step: only logs and crash dumps that were pulled, and only when the copy\non the Vita still hashes the same as the pulled one."""
 from __future__ import annotations
 import ctypes
@@ -11,6 +6,7 @@ import json
 import os
 import platform
 import re
+import sys
 import time
 import zipfile
 from pathlib import Path
@@ -72,15 +68,22 @@ def tail(target, remote, limit=VIEW_LIMIT) -> str:
         text = f'… (showing the last {len(data):,} of {size:,} bytes)\n' + text
     return redact(text)
 def default_root() -> Path:
-    """<Documents>\\lumaXMB Companion\\logs, resolving the real Documents folder on Windows."""
+    """<Documents>/<app folder>/logs, resolving the real Documents folder:
+    the Windows shell folder there, $XDG_DOCUMENTS_DIR (default ~/Documents)
+    on Linux, ~/Documents elsewhere. The folder is 'lumaXMB Companion for
+    Linux' on Linux and 'lumaXMB Companion' elsewhere."""
+    folder = 'lumaXMB Companion for Linux' if sys.platform.startswith('linux') else 'lumaXMB Companion'
     if os.name == 'nt':
         try:
             buf = ctypes.create_unicode_buffer(1024)
             if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:
-                return Path(buf.value) / 'lumaXMB Companion' / 'logs'
+                return Path(buf.value) / folder / 'logs'
         except Exception:
             pass
-    return Path.home() / 'Documents' / 'lumaXMB Companion' / 'logs'
+    if sys.platform.startswith('linux'):
+        documents = os.environ.get('XDG_DOCUMENTS_DIR') or str(Path.home() / 'Documents')
+        return Path(documents) / folder / 'logs'
+    return Path.home() / 'Documents' / folder / 'logs'
 def sha256_file(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as f:

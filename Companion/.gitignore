@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-linux/
+.tools/
+build/
+dist/
+*.dmg
+*.AppImage
+AppDir/

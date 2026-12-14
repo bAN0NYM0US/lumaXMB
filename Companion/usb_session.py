@@ -1,9 +1,4 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'usb_session.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
-"""Companion side of the lumaXMB USB Companion protocol v1 (Companion-USB-protocol.md).\n\nWhile the Vita exports its storage over USB it sends one HMAC-authenticated UDP query per second to the\npaired PC (the address and numeric port of update-host.txt, the same port the HTTP updater uses). The\ncompanion answers each query, once, from that same port with the live state of its work on the drive:\n\n    LUMA_USB_QUERY 1          ->   LUMA_USB_STATUS 1\n    SESSION <32 hex>               SESSION <echo>\n    SEQ <n>                        SEQ <echo>\n    TARGET 0..3                    STATE ready|transferring|verifying|ejected|error\n    STATE starting|active|closing  DONE <bytes>\n    VERSION 01.90                  TOTAL <bytes or 0 when unknown>\n    BATTERY 0..100                 PC <this PC, printable ASCII 1..63>\n    MAC <64 hex>                   ITEM <file being written, 1..127, or ->\n                                   RESULT none|staged|synced\n                                   MAC <64 hex>\n\nBoth directions are signed with HMAC-SHA256 over every byte before \"MAC \" (the preceding LF included)\nusing the 32-byte pairing key. The key never appears in packets or logs. `ejected` is only ever sent\nafter this PC has really ejected the exact Windows volume the session belongs to; the Vita then closes\nUSB mode by itself and returns to the XMB. A `closing` query acknowledges that and ends the session.\n\nEverything that can be checked without a Vita lives in pure functions and `StatusServer.handle()`, so the\nhost checks drive it with crafted datagrams; the socket thread only moves bytes."""
+"""Companion side of the lumaXMB USB Companion protocol v1 (Companion-USB-protocol.md).\n\nWhile the Vita exports its storage over USB it sends one HMAC-authenticated UDP query per second to the\npaired PC (the address and numeric port of update-host.txt, the same port the HTTP updater uses). The\ncompanion answers each query, once, from that same port with the live state of its work on the drive:\n\n    LUMA_USB_QUERY 1          ->   LUMA_USB_STATUS 1\n    SESSION <32 hex>               SESSION <echo>\n    SEQ <n>                        SEQ <echo>\n    TARGET 0..3                    STATE ready|transferring|verifying|ejected|error\n    STATE starting|active|closing  DONE <bytes>\n    VERSION 01.90                  TOTAL <bytes or 0 when unknown>\n    BATTERY 0..100                 PC <this PC, printable ASCII 1..63>\n    MAC <64 hex>                   ITEM <file being written, 1..127, or ->\n                                   RESULT none|staged|synced\n                                   MAC <64 hex>\n\nBoth directions are signed with HMAC-SHA256 over every byte before \"MAC \" (the preceding LF included)\nusing the 32-byte pairing key. The key never appears in packets or logs. `ejected` is only ever sent\nafter this PC has really ejected the exact volume the session belongs to; the Vita then closes\nUSB mode by itself and returns to the XMB. A `closing` query acknowledges that and ends the session.\n\nEverything that can be checked without a Vita lives in pure functions and `StatusServer.handle()`, so the\nhost checks drive it with crafted datagrams; the socket thread only moves bytes."""
 from __future__ import annotations
 import collections
 import ctypes
@@ -13,6 +8,7 @@ import os
 import platform
 import re
 import socket
+import sys
 import threading
 import time
 import unicodedata
@@ -125,7 +121,8 @@ class StatusServer:
     """Answers authenticated queries with the companion\'s state. handle() is pure for the checks; start()\n    runs a UDP socket bound to the paired address and the updater\'s port."""
     def __init__(self, key, port, address=None, pc_name=None, log=None, now=time.monotonic):
         self.key, self.port, self.address = (bytes(key), int(port), address or '')
-        self.pc_name, self.log, self.now = (pc_name or platform.node() or 'PC', log, now)
+        # Generic label for the Vita's USB screen: never the machine's hostname.
+        self.pc_name, self.log, self.now = (pc_name or 'PC', log, now)
         self.progress = Progress()
         self.sessions = {}
         self.recent = collections.defaultdict(collections.deque)
@@ -267,7 +264,41 @@ class StatusServer:
                 pass
         self.sock = self.thread = None
 def eject_volume(letter: str, attempts: int=8, pause: float=0.4) -> None:
-    """Safely remove the volume with this drive letter: lock, dismount, allow removal, eject, then confirm\n    the letter is gone. Raises OSError (device in use, access denied) and leaves the drive mounted then."""
+    """Safely remove the Vita's volume: the drive letter on Windows, the mount
+    point on macOS/Linux. Raises OSError (device in use, access denied) and
+    leaves the volume mounted then."""
+    if sys.platform.startswith('linux'):
+        import shutil
+        import subprocess
+        from pathlib import Path
+        volume = (letter or '').strip()
+        mount = Path(volume)
+        if not volume or not mount.is_dir():
+            raise OSError(f'Not a mounted folder: {volume!r}')
+        commands = []
+        device = ''
+        if shutil.which('findmnt'):
+            found = subprocess.run(['findmnt', '-n', '-o', 'SOURCE', '--target', volume], capture_output=True, text=True)
+            device = (found.stdout or '').strip().splitlines()[0] if found.returncode == 0 and (found.stdout or '').strip() else ''
+        if device and shutil.which('udisksctl'):
+            commands.append(['udisksctl', 'unmount', '-b', device, '--no-user-interaction'])
+        if shutil.which('eject'):
+            commands.append(['eject', volume])
+        if shutil.which('umount'):
+            commands.append(['umount', volume])
+        if device and shutil.which('udisksctl'):
+            commands.append(['udisksctl', 'unmount', '-b', device])
+        errors = []
+        for command in commands:
+            done_process = subprocess.run(command, capture_output=True, text=True)
+            if done_process.returncode == 0 and not mount.is_mount():
+                if device and shutil.which('udisksctl') and command[0] != 'eject':
+                    subprocess.run(['udisksctl', 'eject', '-b', device, '--no-user-interaction'], capture_output=True, text=True)
+                return None
+            errors.append(f"{' '.join(command)}: {((done_process.stderr or done_process.stdout or '').strip() or 'still mounted')}")
+        if not mount.is_mount():
+            return None
+        raise OSError(f'Could not unmount {volume} — close anything using it and try again. ' + ('; '.join(errors) if errors else 'No unmount tool (udisksctl/eject/umount) was found.'))
     if platform.system() == 'Darwin':
         import subprocess
         volume = (letter or '').strip()

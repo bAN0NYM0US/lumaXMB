@@ -1,9 +1,4 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'companion.pyw'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
-"""lumaXMB Companion 2.0: one Windows desktop companion for the PS Vita app.\n\nTabs: Install (a guided three-step flow), Packages (every transfer option and\nthe connection controls), Wi-Fi update (the r206 paired HTTP sharing) and\nThemes (a mirror of the console\'s Settings menus driving a live preview, plus\nthe icon and sound slots of a community asset pack). Nothing is transferred\nuntil a button is pressed; every device write is read back before it replaces\nanything. Three finishes: pearl (default), graphite and silver.\n"""
+"""Companion 2.0 for lumaXMB (macOS and Linux): the desktop companion for the PS Vita app.\n\nTabs: Install (a guided three-step flow), Packages (every transfer option and\nthe connection controls), Wi-Fi update (the r206 paired HTTP sharing) and\nThemes (a mirror of the console\'s Settings menus driving a live preview, plus\nthe icon and sound slots of a community asset pack). Nothing is transferred\nuntil a button is pressed; every device write is read back before it replaces\nanything. Three finishes: pearl (default), graphite and silver.\n"""
 from __future__ import annotations
 import argparse
 import json
@@ -34,6 +29,7 @@ import preview_worker
 from PIL import Image, ImageTk
 from transport import human
 VERSION = '2.0'
+APP_NAME = 'lumaXMB Companion for Linux' if sys.platform.startswith('linux') else 'lumaXMB Companion'
 SCHEMA = sm.SCHEMA
 FIELDS = sm.FIELDS
 NAMES = {'LUMAXMB01': 'lumaXMB', 'LUMAHOME1': 'Test Utility', 'LUMAPSP01': 'PSP Utility'}
@@ -44,8 +40,11 @@ if sys.platform == 'darwin':
     HELP = HELP.replace('The window draws its own frame: drag the caption strip to move it, double-click it to maximise, drag the corner grip to resize.', 'The window uses the macOS frame; drag the corner grip in the status bar to resize.')
     HELP = HELP.replace(r'%LOCALAPPDATA%\lumaXMB Companion\logs\companion.log', '~/Library/Application Support/lumaXMB Companion/logs/companion.log')
     HELP = HELP.replace(r'%LOCALAPPDATA%\lumaXMB Companion', '~/Library/Application Support/lumaXMB Companion')
-_DATA_BASE = Path.home() / 'Library' / 'Application Support' if sys.platform == 'darwin' else Path(os.environ.get('LOCALAPPDATA', str(Path.home())))
-LOG_DIR = _DATA_BASE / 'lumaXMB Companion' / 'logs'
+elif sys.platform.startswith('linux'):
+    HELP = HELP.replace('The window draws its own frame: drag the caption strip to move it, double-click it to maximise, drag the corner grip to resize.', 'The window uses your desktop frame; drag the corner grip in the status bar to resize.')
+    HELP = HELP.replace(r'%LOCALAPPDATA%\lumaXMB Companion\logs\companion.log', '~/.config/lumaxmb-companion-linux/logs/companion.log')
+    HELP = HELP.replace(r'%LOCALAPPDATA%\lumaXMB Companion', '~/.config/lumaxmb-companion-linux')
+LOG_DIR = transport.app_data_dir() / 'logs'
 def _open_folder(path):
     if sys.platform == 'darwin':
         import subprocess
@@ -57,7 +56,6 @@ def _open_folder(path):
         subprocess.Popen(['xdg-open', str(path)])
 def open_log():
     """A plain-text log of what the companion did (connections, every file written and its hash,\n    errors with details), kept for the last few runs, so a failed transfer can be explained."""
-    # ***<module>.open_log: Failure: Different control flow
     import logging
     from logging.handlers import RotatingFileHandler
     log = logging.getLogger('companion')
@@ -74,7 +72,7 @@ def open_log():
 def explain(error_text):
     """Plain-language advice for the failures a Vita transfer actually runs into."""
     t = error_text.lower()
-    hints = ((('timed out', 'timeout', 'eoferror', 'connection reset', 'connection dropped', 'connectionerror', 'winerror 10054', 'winerror 10060'), 'The Vita stopped answering over Wi-Fi. Keep its screen on, stay near the router, check FTP is still running (VitaShell: SELECT), then try again. Nothing half-written replaces an existing file.'), (('no space', 'errno 28', 'winerror 112', 'disk full'), 'The Vita\'s memory card is full. Free some space on ux0: and try again.'), (('permission', 'access is denied', 'errno 13', 'winerror 5'), 'Windows refused access to the drive. Check the USB connection and that no other program holds the file.'), (('not a folder', 'does not look like', 'no vita found', 'no usb drive'), 'Start USB mode on the Vita (VitaShell: Start > USB) and wait for the drive letter, or start FTP and enter its address.'), (('sha-256', 'read-back', 'size after transfer'), 'The copy on the Vita did not match the source, so the old file was kept. Try again; if it repeats, test the memory card or cable.'), (('pair', 'key'), 'Pairing is needed for staged updates: use Pair this Vita on the Packages tab with this PC\'s address.'))
+    hints = ((('timed out', 'timeout', 'eoferror', 'connection reset', 'connection dropped', 'connectionerror', 'winerror 10054', 'winerror 10060'), 'The Vita stopped answering over Wi-Fi. Keep its screen on, stay near the router, check FTP is still running (VitaShell: SELECT), then try again. Nothing half-written replaces an existing file.'), (('no space', 'errno 28', 'winerror 112', 'disk full'), 'The Vita\'s memory card is full. Free some space on ux0: and try again.'), (('permission', 'access is denied', 'errno 13', 'winerror 5'), 'The system refused access to the drive. Check the USB connection and that no other program holds the file.'), (('not a folder', 'does not look like', 'no vita found', 'no usb drive'), 'Start USB mode on the Vita (VitaShell: Start > USB) and wait for the drive to appear, or start FTP and enter its address.'), (('sha-256', 'read-back', 'size after transfer'), 'The copy on the Vita did not match the source, so the old file was kept. Try again; if it repeats, test the memory card or cable.'), (('pair', 'key'), 'Pairing is needed for staged updates: use Pair this Vita on the Packages tab with this PC\'s address.'))
     for keys, hint in hints:
         if any((k in t for k in keys)):
             return hint
@@ -98,9 +96,7 @@ class ResultLabel(ttk.Label):
         return result
     config = configure
 class App(tk.Tk):
-    # ***<module>.App: Failure: Different bytecode
     def __init__(self, theme=None, remember_size=True, watch=True, store_dir=None):
-        # ***<module>.App.__init__: Failure: Compilation Error
         self.dpi_aware = vs.enable_dpi_awareness()
         super().__init__()
         self.store = transport.Store(store_dir) if store_dir else transport.Store()
@@ -128,17 +124,25 @@ class App(tk.Tk):
         chrome.register_fonts()
         vs.set_family(chrome.display_family())
         vs.set_scale(self)
-        self.custom_frame = self.store.get('frame', 'system' if sys.platform == 'darwin' else 'custom') == 'custom' if remember_size else sys.platform != 'darwin'
+        _system_frame = sys.platform == 'darwin' or sys.platform.startswith('linux')
+        self.custom_frame = self.store.get('frame', 'system' if _system_frame else 'custom') == 'custom' if remember_size else not _system_frame
         if self.custom_frame:
             self.overrideredirect(True)
         self.fonts = vs.apply(self, self.theme)
         chrome.install_buttons(self, self.theme)
-        self.title(f'lumaXMB Companion {VERSION}')
+        self.title(f'{APP_NAME} {VERSION}')
         self.fit_window()
         icon = HERE / 'companion.ico'
         if icon.is_file():
             try:
                 self.iconbitmap(default=str(icon))
+            except tk.TclError:
+                pass
+        png_icon = HERE / 'lumaxmb-companion-linux.png'
+        if png_icon.is_file():
+            try:
+                self._app_icon = tk.PhotoImage(file=str(png_icon))
+                self.iconphoto(True, self._app_icon)
             except tk.TclError:
                 pass
         self.events = queue.Queue()
@@ -160,7 +164,7 @@ class App(tk.Tk):
         self._restore_geometry = None
         self.configure(highlightthickness=1 if self.custom_frame else 0, highlightbackground=vs.P['bevel_dark'], highlightcolor=vs.P['bevel_dark'])
         self.recolor.append(lambda: self.configure(highlightbackground=vs.P['bevel_dark'], highlightcolor=vs.P['bevel_dark']))
-        self.menubar = vs.MenuBar(self, self.menu_model(), title=f'lumaXMB Companion {VERSION}', controls=(self.minimize, self.toggle_maximize, self.close))
+        self.menubar = vs.MenuBar(self, self.menu_model(), title=f'{APP_NAME} {VERSION}', controls=(self.minimize, self.toggle_maximize, self.close))
         self.menubar.pack(fill='x')
         self.menubar.show_controls(self.custom_frame)
         self.recolor.append(self.menubar.retheme)
@@ -244,7 +248,7 @@ class App(tk.Tk):
             LOG_DIR.mkdir(parents=True, exist_ok=True)
             _open_folder(LOG_DIR)
         except Exception as error:
-            messagebox.showinfo('lumaXMB Companion', f'The log is in {LOG_DIR}\n({error})')
+            messagebox.showinfo(APP_NAME, f'The log is in {LOG_DIR}\n({error})')
             return None
     def watch_usb(self):
         """Notice a Vita by itself: a ux0: drive that appears is connected (read-only until you press\n        Install); a drive that disappears disconnects. Drives you disconnected on purpose are left alone\n        until you press Find my Vita again."""
@@ -299,16 +303,16 @@ class App(tk.Tk):
                 self.step_result[1].configure(text=self.device_summary())
         self._usb_shown = bool(live)
     def finish_usb(self):
-        """Finish outstanding work, eject the exact Windows volume the Vita exported, and only then let the
+        """Finish outstanding work, eject the exact volume the Vita exported, and only then let the
         status channel answer `ejected`; the Vita closes USB mode and returns to the XMB by itself."""
         if not isinstance(self.target, transport.UsbTarget):
-            messagebox.showinfo('lumaXMB Companion', 'Finish and return to XMB needs the Vita connected over USB.')
+            messagebox.showinfo(APP_NAME, 'Finish and return to XMB needs the Vita connected over USB.')
             return
         if self.busy:
-            messagebox.showinfo('lumaXMB Companion', 'Wait for the current transfer to finish first.')
+            messagebox.showinfo(APP_NAME, 'Wait for the current transfer to finish first.')
             return
         if not self.device.get('paired'):
-            messagebox.showinfo('lumaXMB Companion', 'The connected drive is not paired with this PC, so it cannot be the Vita that is in USB mode with this companion. Pick the right drive, or pair it from the Packages tab first.')
+            messagebox.showinfo(APP_NAME, 'The connected drive is not paired with this PC, so it cannot be the Vita that is in USB mode with this companion. Pick the right drive, or pair it from the Packages tab first.')
             return
         root = self.target.root
         letter = str(root)[0] if os.name == 'nt' else str(root)
@@ -331,12 +335,12 @@ class App(tk.Tk):
             self.refresh_device_panel()
             self.gate()
             self.usb_refresh()
-            self.step_result[1].configure(text=f'Ejected {result}:. The Vita leaves USB mode and returns to the XMB by itself. Reconnect when you want to send more.')
-            self.status.set(f'Ejected {result}:. The Vita is returning to the XMB.')
+            shown = f'{result}:' if os.name == 'nt' else str(root)
+            self.step_result[1].configure(text=f'Ejected {shown}. The Vita leaves USB mode and returns to the XMB by itself. Reconnect when you want to send more.')
+            self.status.set(f'Ejected {shown}. The Vita is returning to the XMB.')
         self.run('Finishing and returning to XMB…', work, done, led=1)
     def fit_window(self):
         """Open at a comfortable size for the screen (remembered between runs), never larger than the work area."""
-        # ***<module>.App.fit_window: Failure: Compilation Error
         sw, sh = (self.winfo_screenwidth(), self.winfo_screenheight())
         w, h = (min(vs.px(1000), int(sw * 0.9)), min(vs.px(720), int(sh * 0.85)))
         saved = self.store.get('window') if self.remember_size else None
@@ -385,11 +389,11 @@ class App(tk.Tk):
             ]),
             ('Help', lambda: [
                 ('item', 'How to install lumaXMB', self.show_help, 'F1', True),
-                ('item', 'About lumaXMB Companion', self.about, '', True),
+                ('item', f'About {APP_NAME}', self.about, '', True),
             ]),
         ]
     def about(self):
-        messagebox.showinfo('About lumaXMB Companion', f'lumaXMB Companion {VERSION}\nfor PlayStation®Vita\n\nInstaller, Wi-Fi updater, theme editor, log and library tools for lumaXMB.\nEvery device write goes to ux0:/data/install or ux0:/data/lumaXMB and is read back before it replaces anything.')
+        messagebox.showinfo(f'About {APP_NAME}', f'{APP_NAME} {VERSION}\nfor PlayStation®Vita\n\nInstaller, Wi-Fi updater, theme editor, log and library tools for lumaXMB.\nEvery device write goes to ux0:/data/install or ux0:/data/lumaXMB and is read back before it replaces anything.')
     def minimize(self):
         if self.custom_frame:
             self.overrideredirect(False)
@@ -416,7 +420,6 @@ class App(tk.Tk):
         self.geometry(f'{w}x{h}')
     def apply_frame(self):
         """Switch between the companion\'s own frame and the system title bar, at once."""
-        # ***<module>.App.apply_frame: Failure: Compilation Error
         self.custom_frame = not self.frame_var.get()
         self.overrideredirect(self.custom_frame)
         self.deiconify()
@@ -429,7 +432,7 @@ class App(tk.Tk):
         if self.remember_size:
             self.store.set(frame='custom' if self.custom_frame else 'system')
     def show_help(self):
-        messagebox.showinfo('lumaXMB Companion', HELP)
+        messagebox.showinfo(APP_NAME, HELP)
     def fade(self, target, ms, then=None):
         """Ease the window\'s opacity to target over ms, then call then()."""
         if self._fade_job:
@@ -463,7 +466,6 @@ class App(tk.Tk):
         step()
     def flash_status(self):
         """A new status line lights up in the accent colour, then settles."""
-        # ***<module>.App.flash_status: Failure: Compilation Error
         if not hasattr(self, 'status_label'):
             return
         else:
@@ -558,7 +560,6 @@ class App(tk.Tk):
             self.status_rule.sweep()
     def warm_pages(self, attempt=0):
         """A page\'s first paint costs up to 200 ms at 4K (tree views, fonts, images); later paints about\n        45 ms. Shortly after launch, while nothing has been clicked, every page is painted once beneath\n        a snapshot of the current one, so the first real switch dissolves as quickly as any other."""
-        # ***<module>.App.warm_pages: Failure: Compilation Error
         if self._pages_warm:
             return
         else:
@@ -653,7 +654,6 @@ class App(tk.Tk):
                 vs.fade_window(pop, 1.0, 0.0, 100, then=pop.destroy)
         self.settle_opacity()
     def apply_opacity(self, value, pct=None):
-        # ***<module>.App.apply_opacity: Failure: Compilation Error
         self.opacity = max(0.5, min(1.0, value / 100))
         if pct is not None:
             pct.configure(text=f'{int(round(value))}%')
@@ -738,7 +738,7 @@ class App(tk.Tk):
         """Run fn(report) on a worker thread, then done(result) on the UI thread. quiet: no status line,\n        lamp, progress or log entry (short reads such as the log viewer\'s refresh)."""
         if self.busy:
             if not quiet:
-                messagebox.showinfo('lumaXMB Companion', 'Wait for the current operation to finish.')
+                messagebox.showinfo(APP_NAME, 'Wait for the current operation to finish.')
             return None
         else:
             self.busy, self._quiet = (True, quiet)
@@ -759,7 +759,6 @@ class App(tk.Tk):
                 else:
                     self.post('status', a[0])
             def work():
-                # ***<module>.App.run.work: Failure: Different control flow
                 try:
                     result = fn(report)
                 except Exception as error:
@@ -807,7 +806,7 @@ class App(tk.Tk):
                         if led in self.leds:
                             self.leds[led].set('error')
                         self.status.set(text.splitlines()[0] if text else 'Failed.')
-                        messagebox.showerror('lumaXMB Companion', f'{text}\n\n{explain(text)}')
+                        messagebox.showerror(APP_NAME, f'{text}\n\n{explain(text)}')
                     else:
                         callback, result, led = value
                         if callback:
@@ -816,7 +815,6 @@ class App(tk.Tk):
             pass
         self.after(100, self.poll)
     def when_idle(self, fn):
-        # ***<module>.App.when_idle: Failure: Compilation Error
         if self.busy:
             self.after(200, lambda: self.when_idle(fn))
         else:
@@ -879,7 +877,6 @@ class App(tk.Tk):
         self.refresh_device_panel()
         self.gate()
     def connect(self, mode=None, usb=None, host=None):
-        # ***<module>.App.connect: Failure: Different bytecode
         if self.target:
             self.disconnect()
         mode = mode or self.mode.get()
@@ -922,7 +919,6 @@ class App(tk.Tk):
             report('Reading the Vita…')
             return (target, self.read_device(target))
         def done(result):
-            # ***<module>.App.connect.done: Failure: Compilation Error
             self.target, self.device = result
             self.target.on_phase = self.usb.progress.phase
             self.target.on_bytes = self.usb.progress.bytes
@@ -1024,7 +1020,7 @@ class App(tk.Tk):
         self.go_button.pack(side='left')
         vs.Tooltip(self.go_button, 'Writes only to ux0:/data/install and reads every file back. The install itself finishes on the Vita.')
         self.finish_button = self.gloss(actions, 'Finish and return to XMB', self.finish_usb, kind='secondary', size='normal')
-        vs.Tooltip(self.finish_button, 'Finishes outstanding work, safely ejects the Vita\'s drive from Windows, then tells the Vita so it leaves USB mode and returns to the XMB by itself. Nothing is installed by this.')
+        vs.Tooltip(self.finish_button, 'Finishes outstanding work, safely ejects the Vita\'s drive, then tells the Vita so it leaves USB mode and returns to the XMB by itself. Nothing is installed by this.')
         ttk.Label(page, text=SPEC, style='Spec.TLabel').pack(anchor='w', side='bottom', pady=(vs.px(6), 0))
         ttk.Label(page, text='Every transfer option is on the Packages tab. Help in the header repeats these steps.', style='Muted.TLabel').pack(anchor='w', side='bottom')
         self.recolor.append(self.refresh_steps)
@@ -1101,7 +1097,7 @@ class App(tk.Tk):
         try:
             pkg = packages.inspect(path)
         except Exception as error:
-            messagebox.showerror('lumaXMB Companion', f'{path.name}: {error}')
+            messagebox.showerror(APP_NAME, f'{path.name}: {error}')
             return None
         self.simple_pkg, self.simple_extra = (pkg, None)
         self.add_package(path, pkg)
@@ -1129,7 +1125,7 @@ class App(tk.Tk):
             return
         else:
             if not self.simple_pkg:
-                messagebox.showinfo('lumaXMB Companion', 'Choose the lumaXMB package first (step 2).')
+                messagebox.showinfo(APP_NAME, 'Choose the lumaXMB package first (step 2).')
                 return
             else:
                 chosen = [self.simple_pkg]
@@ -1146,7 +1142,6 @@ class App(tk.Tk):
                     self.refresh_steps()
                 self.begin_transfer(chosen, stage=stage, copy=not stage, cleanup=False, sound_dir=None, on_done=finished, led=3)
     def install_tab(self):
-        # ***<module>.App.install_tab: Failure: Compilation Error
         page = ttk.Frame(self.book, style='Panel.TFrame', padding=(vs.px(14), vs.px(10)))
         self.book.add(page, text='Packages')
         page.columnconfigure(0, weight=3)
@@ -1245,14 +1240,14 @@ class App(tk.Tk):
         if folder:
             found = packages.scan_folder(Path(folder))
             if not found:
-                messagebox.showinfo('lumaXMB Companion', 'No readable VPK files in that folder.')
+                messagebox.showinfo(APP_NAME, 'No readable VPK files in that folder.')
             for pkg in found:
                 self.add_package(pkg.path, pkg)
     def add_package(self, path: Path, pkg: packages.Package | None=None):
         try:
             pkg = pkg or packages.inspect(path)
         except Exception as error:
-            messagebox.showerror('lumaXMB Companion', f'{path.name}: {error}')
+            messagebox.showerror(APP_NAME, f'{path.name}: {error}')
             return None
         key = str(Path(path).resolve())
         if key in self.packages:
@@ -1301,7 +1296,7 @@ class App(tk.Tk):
         self.device_text.configure(state='disabled')
     def need_target(self):
         if not self.target:
-            messagebox.showinfo('lumaXMB Companion', 'Connect a Vita first (step 1 on the Install tab).')
+            messagebox.showinfo(APP_NAME, 'Connect a Vita first (step 1 on the Install tab).')
             return False
         else:
             return True
@@ -1342,18 +1337,17 @@ class App(tk.Tk):
             sounds = self.opt_sounds.get()
             sound_dir = Path(self.sound_dir.get()) if sounds and self.sound_dir.get() else None
             if not chosen and (not sound_dir):
-                messagebox.showinfo('lumaXMB Companion', 'Select at least one package, or enable the sound sync.')
+                messagebox.showinfo(APP_NAME, 'Select at least one package, or enable the sound sync.')
                 return
             else:
                 if sounds and (not sound_dir or not (sound_dir / 'data' / 'lumaXMB' / 'audio').is_dir()):
-                    messagebox.showerror('lumaXMB Companion', 'The sound bundle folder must contain data/lumaXMB/audio (build/audio-bundle from the app tree).')
+                    messagebox.showerror(APP_NAME, 'The sound bundle folder must contain data/lumaXMB/audio (build/audio-bundle from the app tree).')
                     return
                 else:
                     if sound_dir:
                         self.store.set(sound_bundle=str(sound_dir))
                     self.begin_transfer(chosen, self.opt_stage.get(), self.opt_copy.get(), self.opt_cleanup.get(), sound_dir, on_done=lambda steps: self.next_steps.configure(text=f'Checked on the Vita. Next:\n' + '\n'.join((f'{i + 1}. {s}' for i, s in enumerate(steps)))))
     def begin_transfer(self, chosen, stage, copy, cleanup, sound_dir, on_done, led=None):
-        # ***<module>.App.begin_transfer: Failure: Compilation Error
         if stage and any((p.kind == 'app' for p in chosen)) and (not self.device.get('paired')):
             if not messagebox.askyesno('Pair first?', 'This Vita is not paired with this PC\'s key, so the Test Utility would reject the staged update.\n\nPair it now and continue?'):
                 return
@@ -1369,7 +1363,6 @@ class App(tk.Tk):
                         cleanup = False
             target, key, usb = (self.target, self.key, isinstance(self.target, transport.UsbTarget))
             def work(report):
-                # ***<module>.App.begin_transfer.work: Failure detected at line number 932 and instruction offset 80: Different bytecode
                 results = []
                 for pkg in chosen:
                     moved = [0]
@@ -1405,7 +1398,6 @@ class App(tk.Tk):
                         removed.append(name)
                 return (results, removed, self.read_device(target))
             def done(result):
-                # ***<module>.App.begin_transfer.done: Failure detected at line number 969 and instruction offset 174: Different bytecode
                 results, removed, info = result
                 for k, *rest in results:
                     if k in ['staged', 'copied']:
@@ -1493,7 +1485,7 @@ class App(tk.Tk):
             ttk.Label(row, text=f'{n}', style='CardTitle.TLabel', width=2).pack(side='left', anchor='n')
             ttk.Label(row, text=line, style='Card.TLabel', wraplength=vs.px(210), justify='left').pack(side='left', anchor='w')
         ttk.Separator(s).pack(fill='x', pady=vs.px(8))
-        ttk.Label(s, text='Windows may ask to allow this app on private networks. Only the chosen VPK and its signed manifest are served. “Sent” is not proof of installation; the Vita reports verification and installation itself.', style='CardMuted.TLabel', wraplength=vs.px(240), justify='left').pack(anchor='w')
+        ttk.Label(s, text='Your firewall may ask to allow this app on private networks. Only the chosen VPK and its signed manifest are served. “Sent” is not proof of installation; the Vita reports verification and installation itself.', style='CardMuted.TLabel', wraplength=vs.px(240), justify='left').pack(anchor='w')
     def wifi_browse(self):
         chosen = filedialog.askopenfilename(title='Choose lumaXMB build', filetypes=[('Vita application', '*.vpk')])
         if chosen:
@@ -1502,7 +1494,7 @@ class App(tk.Tk):
     def wifi_from_install(self):
         apps = ([self.simple_pkg] if self.simple_pkg and self.simple_pkg.kind == 'app' else []) or [p for p in self.packages.values() if p.kind == 'app']
         if not apps:
-            messagebox.showinfo('lumaXMB Companion', 'Choose the main lumaXMB VPK on the Install or Packages tab first.')
+            messagebox.showinfo(APP_NAME, 'Choose the main lumaXMB VPK on the Install or Packages tab first.')
             return
         else:
             self.wifi_package.set(str(apps[0].path))
@@ -1527,7 +1519,7 @@ class App(tk.Tk):
         else:
             path, address, port = (self.wifi_package.get().strip(), self.wifi_address.get().strip(), self.wifi_port.get().strip())
             if not path:
-                messagebox.showinfo('lumaXMB Companion', 'Choose the lumaXMB VPK to share.')
+                messagebox.showinfo(APP_NAME, 'Choose the lumaXMB VPK to share.')
                 return
             else:
                 def work(report):
@@ -1543,7 +1535,6 @@ class App(tk.Tk):
                 self.run('Starting the update server…', work, done)
     QUICK = ('Global preset', 'Coordinated colours', 'Gradient preset', 'Animation design', 'Wave design', 'Wave colour', 'Animation speed')
     def themes_tab(self):
-        # ***<module>.App.themes_tab: Failure: Compilation Error
         page = ttk.Frame(self.book, style='Panel.TFrame', padding=(vs.px(12), vs.px(10)))
         self.book.add(page, text='Themes')
         self.icons = {}
@@ -1639,7 +1630,6 @@ class App(tk.Tk):
             return row
     def refresh_rows(self, parent, sts, card=False, name_width=30):
         """Rows are built once per visible set and only their values change afterwards: rebuilding a hundred\n        ttk widgets on every arrow click is what made the sheet feel sluggish."""
-        # ***<module>.App.refresh_rows: Failure: Different bytecode
         cache = self.__dict__.setdefault('_row_cache', {})
         keys = [(st['key'], st['name'], self.model.editable(st)) for st in sts]
         entry = cache.get(str(parent))
@@ -1660,7 +1650,6 @@ class App(tk.Tk):
                         seen[st['name']] = st
         self.refresh_rows(self.quick_rows, [seen[n] for n in self.QUICK if n in seen], card=True, name_width=19)
     def settings_ui(self, parent):
-        # ***<module>.App.settings_ui: Failure: Compilation Error
         parent.columnconfigure(1, weight=1)
         parent.rowconfigure(0, weight=1)
         left = ttk.Frame(parent, style='Panel.TFrame', padding=(vs.px(8), vs.px(6)))
@@ -1696,8 +1685,8 @@ class App(tk.Tk):
         self.rows_window = self.rows_canvas.create_window((0, 0), window=self.rows_frame, anchor='nw')
         self.rows_frame.bind('<Configure>', lambda e: self.rows_canvas.configure(scrollregion=self.rows_canvas.bbox('all')))
         self.rows_canvas.bind('<Configure>', lambda e: self.rows_canvas.itemconfigure(self.rows_window, width=e.width))
-        self.rows_canvas.bind('<Enter>', lambda e: self.rows_canvas.bind_all('<MouseWheel>', lambda ev: self.rows_canvas.yview_scroll(int(-ev.delta / 120), 'units')))
-        self.rows_canvas.bind('<Leave>', lambda e: self.rows_canvas.unbind_all('<MouseWheel>'))
+        self.rows_canvas.bind('<Enter>', lambda e: (self.rows_canvas.bind_all('<MouseWheel>', lambda ev: self.rows_canvas.yview_scroll(int(-ev.delta / 120), 'units')), self.rows_canvas.bind_all('<ButtonPress-4>', lambda ev: self.rows_canvas.yview_scroll(-3, 'units')), self.rows_canvas.bind_all('<ButtonPress-5>', lambda ev: self.rows_canvas.yview_scroll(3, 'units'))))
+        self.rows_canvas.bind('<Leave>', lambda e: (self.rows_canvas.unbind_all('<MouseWheel>'), self.rows_canvas.unbind_all('<ButtonPress-4>'), self.rows_canvas.unbind_all('<ButtonPress-5>')))
         self.recolor.append(lambda: self.rows_canvas.configure(bg=vs.PANEL))
         self.recolor[(-1)]()
         self.group_box.selection_set(0)
@@ -1709,7 +1698,6 @@ class App(tk.Tk):
         gid, name, detail = self.current_group()
         changed = getattr(self, '_shown_gid', None) != gid
         def change():
-            # ***<module>.App.show_group.change: Failure: Different control flow
             self.group_title.configure(text=name.upper())
             self.group_detail.configure(text=detail)
             rebuilt = self.refresh_rows(self.rows_frame, self.model.settings_for(gid))
@@ -1847,7 +1835,6 @@ class App(tk.Tk):
             search.focus_set()
     def pick_value(self, setting, restore):
         """Slider for a numeric setting, snapped to its step; the preview follows while dragging."""
-        # ***<module>.App.pick_value: Failure: Different bytecode
         f = FIELDS[sm.INDEX_KEY[setting['key']]]
         lo, hi, step = (f['min'], f['max'], max(1, setting.get('step', 1)))
         w = self.dialog(setting['name'], vs.px(400), vs.px(210))
@@ -1900,7 +1887,7 @@ class App(tk.Tk):
         try:
             fn()
         except Exception as error:
-            messagebox.showerror('lumaXMB Companion', str(error))
+            messagebox.showerror(APP_NAME, str(error))
             self.status.set(str(error))
             return None
     def preview_visible(self):
@@ -1975,7 +1962,6 @@ class App(tk.Tk):
                                     self._preview_proc, self._preview_proc_failed = (None, True)
                             else:
                                 def work():
-                                    # ***<module>.App.preview_tick.work: Failure: Different control flow
                                     try:
                                         self._preview_frame = self.preview.frame(values, FIELDS, theme, t)
                                     except Exception as error:
@@ -2005,7 +1991,6 @@ class App(tk.Tk):
             self._preview_proc = None
             proc.stop()
     def logs_tab(self):
-        # ***<module>.App.logs_tab: Failure: Compilation Error
         page = ttk.Frame(self.book, style='Panel.TFrame', padding=(vs.px(14), vs.px(10)))
         self.book.add(page, text='Logs')
         self.log_items, self.last_bundle, self.current_log = ([], None, None)
@@ -2171,7 +2156,7 @@ class App(tk.Tk):
             return
         items = self.selected_log_items() if selected_only else list(self.log_items)
         if not items:
-            messagebox.showinfo('lumaXMB Companion', 'Select files on the left first.' if selected_only else 'Nothing listed yet. Press Refresh.')
+            messagebox.showinfo(APP_NAME, 'Select files on the left first.' if selected_only else 'Nothing listed yet. Press Refresh.')
             return
         target, root, version = (self.target, self.log_root, VERSION)
         info = dict(installed=self.device.get('installed', {}), paired=self.device.get('paired'), paired_other=self.device.get('paired_other'))
@@ -2198,7 +2183,7 @@ class App(tk.Tk):
             folder.mkdir(parents=True, exist_ok=True)
             _open_folder(folder)
         except Exception as error:
-            messagebox.showinfo('lumaXMB Companion', f'Bundles are in {folder}\n({error})')
+            messagebox.showinfo(APP_NAME, f'Bundles are in {folder}\n({error})')
             return
     def choose_log_root(self):
         folder = filedialog.askdirectory(title='Where should log bundles go?', initialdir=str(self.log_root))
@@ -2212,7 +2197,7 @@ class App(tk.Tk):
         else:
             candidates = [p for p in self.last_bundle['files'] if p['group'] in logs_core.REMOVABLE and (not p.get('redacted'))]
             if not candidates:
-                messagebox.showinfo('lumaXMB Companion', 'The last bundle holds no logs or crash dumps to remove. Settings, diagnostics and Test Utility records are never removed.')
+                messagebox.showinfo(APP_NAME, 'The last bundle holds no logs or crash dumps to remove. Settings, diagnostics and Test Utility records are never removed.')
                 return
             else:
                 names = '\n'.join((p['remote'] for p in candidates))
@@ -2227,7 +2212,6 @@ class App(tk.Tk):
                         self.refresh_logs()
                     self.run('Removing pulled logs from the Vita…', lambda report: logs_core.remove_pulled(target, files), done)
     def library_tab(self):
-        # ***<module>.App.library_tab: Failure: Compilation Error
         page = ttk.Frame(self.book, style='Panel.TFrame', padding=(vs.px(14), vs.px(10)))
         self.book.add(page, text='Media Manager')
         self.library = dict(albums=[], movies=[], photos=[], games=[], roots=[])
@@ -2424,7 +2408,6 @@ class App(tk.Tk):
             self.log.warning('library cache not saved: %s', error)
             return None
     def fill_library_tree(self):
-        # ***<module>.App.fill_library_tree: Failure: Different control flow
         tree, lib, kind = (self.lib_tree, self.library, self.lib_kind.get())
         tree.delete(*tree.get_children())
         headings = {'games': ('Title', 'Platform · id', 'Cover'), 'albums': ('Album', 'Artist', 'Art'), 'photos': ('Folder', 'Photos', ''), 'movies': ('Movie', 'Size', 'Poster'), 'roots': ('Folder', 'Scanned as', '')}[kind]
@@ -2616,7 +2599,7 @@ class App(tk.Tk):
             kind, it = self.lib_selected
             remote = it['cover'] if kind == 'games' else f"{it['remote']}/{it['art'][0]}" if kind == 'albums' and it['art'] else f"{it['folder']}/{it['art']}" if kind == 'movies' and it['art'] else None
             if not remote or not self.target.exists(remote):
-                messagebox.showinfo('lumaXMB Companion', 'There is no cover file to remove for this item.')
+                messagebox.showinfo(APP_NAME, 'There is no cover file to remove for this item.')
                 return
             else:
                 if not messagebox.askyesno('Remove cover?', f'Delete {remote} from the Vita?'):
@@ -2639,7 +2622,6 @@ class App(tk.Tk):
                     self.run('Removing the cover…', lambda report: target.remove(remote), done)
     def lib_fetch_all_art(self):
         """Every game, album and movie without artwork, in one pass, from the sources the app itself uses."""
-        # ***<module>.App.lib_fetch_all_art: Failure: Different bytecode
         if not self.need_target():
             return
         else:
@@ -2700,7 +2682,7 @@ class App(tk.Tk):
                     self.fill_library_tree()
                     self.status.set(f'Artwork: {len(found)} written, {len(missing)} without an exact match, {len(failed)} failed.')
                     if missing or failed:
-                        messagebox.showinfo('lumaXMB Companion', 'No exact match (name the folder or file as the app expects, or use an image file):\n' + '\n'.join(missing[:20]) + ('\n\nFailed:\n' + '\n'.join(failed[:10]) if failed else ''))
+                        messagebox.showinfo(APP_NAME, 'No exact match (name the folder or file as the app expects, or use an image file):\n' + '\n'.join(missing[:20]) + ('\n\nFailed:\n' + '\n'.join(failed[:10]) if failed else ''))
                 self.run('Fetching artwork…', work, done)
     def lib_download_game_covers(self):
         self.lib_fetch_all_art()
@@ -2715,10 +2697,10 @@ class App(tk.Tk):
                 try:
                     plans = library_core.plan_music(Path(folder))
                 except OSError as error:
-                    messagebox.showerror('lumaXMB Companion', str(error))
+                    messagebox.showerror(APP_NAME, str(error))
                     return None
                 if not plans:
-                    messagebox.showinfo('lumaXMB Companion', 'No tracks there. lumaXMB plays MP3, FLAC, M4A, AAC and WAV.')
+                    messagebox.showinfo(APP_NAME, 'No tracks there. lumaXMB plays MP3, FLAC, M4A, AAC and WAV.')
                     return
                 else:
                     tracks = sum((len(p['tracks']) for p in plans))
@@ -2771,7 +2753,7 @@ class App(tk.Tk):
             else:
                 count = sum((1 for p in Path(folder).iterdir() if p.is_file() and library_core.is_kind(p.name, 'photos')))
                 if not count:
-                    messagebox.showinfo('lumaXMB Companion', 'No PNG or JPEG photos in that folder.')
+                    messagebox.showinfo(APP_NAME, 'No PNG or JPEG photos in that folder.')
                     return
                 else:
                     if not messagebox.askyesno('Add photos?', f'Copy {count} photo(s) to ux0:/data/lumaXMB/media/photos/{library_core.safe_name(Path(folder).name)}/?'):
@@ -2801,11 +2783,10 @@ class App(tk.Tk):
             buttons = ttk.Frame(w, style='Panel.TFrame')
             buttons.pack(fill='x', padx=vs.px(12), pady=vs.px(4))
             def apply(event=None):
-                # ***<module>.App.lib_add_root.apply: Failure: Different bytecode
                 k = {v: n for n, v in library_core.KINDS.items()}[kind.get()]
                 p = path.get().strip().rstrip('/')
                 if not library_core.valid_root(p):
-                    messagebox.showerror('lumaXMB Companion', 'That is not a folder path lumaXMB accepts.', parent=w)
+                    messagebox.showerror(APP_NAME, 'That is not a folder path lumaXMB accepts.', parent=w)
                     return
                 w.destroy()
                 target, rows = (self.target, [r for r in self.library['roots'] if r != (k, p)] + [(k, p)])
@@ -2826,7 +2807,7 @@ class App(tk.Tk):
     def lib_save_tmdb(self):
         key = self.tmdb_key.get().strip()
         if key and (not re.fullmatch('[0-9a-f]{32}', key)):
-            messagebox.showerror('lumaXMB Companion', 'A TMDB API key is 32 hex characters.')
+            messagebox.showerror(APP_NAME, 'A TMDB API key is 32 hex characters.')
             return
         else:
             self.store.set(tmdb_key=key)
@@ -2836,7 +2817,6 @@ class App(tk.Tk):
             else:
                 self.status.set('TMDB key saved on this PC.' if key else 'TMDB key cleared.')
     def assets_ui(self, parent, slots, assets, kind):
-        # ***<module>.App.assets_ui: Failure: Compilation Error
         ttk.Label(parent, text='Icon slots are the XMB categories (shell.c cat_names); PNG/JPG/WebP are fitted to 128x128.' if kind == 'icon' else 'Sound slots are the app\'s system sounds (audio.c); WAV 16-bit PCM, 44.1 or 48 kHz, at most 20 seconds.', style='Muted.TLabel').pack(anchor='w', padx=vs.px(10), pady=vs.px(6))
         well = vs.Well(parent)
         self.recolor.append(well.retheme)
@@ -2854,13 +2834,11 @@ class App(tk.Tk):
         image = ttk.Label(controls, style='Panel.TLabel')
         image.pack(pady=vs.px(4))
         def chosen_slot():
-            # ***<module>.App.assets_ui.chosen_slot: Failure: Different bytecode
             if not box.curselection():
                 raise ValueError('Select the target slot first.')
             else:
                 return slots[box.curselection()[0]]
         def accept(path):
-            # ***<module>.App.assets_ui.accept: Failure detected at line number 2054 and instruction offset 44: Different bytecode
             k = chosen_slot()
             data = companion_core.icon_bytes(path) if kind == 'icon' else companion_core.sound_bytes(path)
             assets[k] = path
@@ -2883,8 +2861,13 @@ class App(tk.Tk):
             elif k in assets and sys.platform == 'darwin':
                     import subprocess
                     subprocess.Popen(['afplay', str(assets[k])])
+            elif k in assets and sys.platform.startswith('linux'):
+                    import shutil
+                    import subprocess
+                    player = shutil.which('paplay') or shutil.which('aplay') or shutil.which('ffplay')
+                    if player:
+                        subprocess.Popen([player, str(assets[k])], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         def clear():
-            # ***<module>.App.assets_ui.clear: Failure: Different control flow
             if box.curselection():
                 assets.pop(slots[box.curselection()[0]], None)
                 info.configure(text='Built-in asset will be used for this slot.')
@@ -2975,13 +2958,12 @@ class App(tk.Tk):
         self.refresh_slot_label()
         self.status.set('Design reset to the app\'s defaults. Nothing on the Vita changed.')
 def main():
-    # ***<module>.main: Failure: Different control flow
     if len(sys.argv) >= 4 and sys.argv[1] == '--preview-worker':
         w, h = (int(v) for v in sys.argv[2].split('x'))
         first, rows = (int(v) for v in sys.argv[3].split(':'))
         preview_worker.serve_stdio((w, h), (first, rows))
     else:
-        parser = argparse.ArgumentParser(description='lumaXMB Companion')
+        parser = argparse.ArgumentParser(description=APP_NAME)
         parser.add_argument('--check-package', metavar='VPK', help='identify a package and print JSON')
         parser.add_argument('--theme', choices=vs.FINISHES, help='start with this finish (also remembered)')
         parser.add_argument('--smoke-test', action='store_true', help='open the window, record its state, close')
@@ -3007,7 +2989,7 @@ def main():
                 smoke_store = None
                 if args.smoke_test:
                     import tempfile
-                    smoke_store = Path(tempfile.mkdtemp(prefix='lumaxmb-companion-smoke-'))
+                    smoke_store = Path(tempfile.mkdtemp(prefix='lumaxmb-companion-linux-smoke-'))
                 app = App(theme=args.theme, remember_size=not args.smoke_test, watch=not args.smoke_test, store_dir=smoke_store)
                 if args.smoke_test:
                     dialogs = []
@@ -3021,13 +3003,11 @@ def main():
                     app.protocol('WM_DELETE_WINDOW', lambda: None)
                     def settle(seconds):
                         """Let timers (fades, dissolves) run to the end before looking at the result."""
-                        # ***<module>.main.settle, None: Failure: Missing bytecode
                         end = time.monotonic() + seconds
                         while time.monotonic() < end:
                             time.sleep(0.02)
                             app.update()
                     def shot(index):
-                        # ***<module>.main.shot, None: Failure: Missing bytecode
                         if not args.screenshot:
                             return
                         else:
@@ -3051,7 +3031,6 @@ def main():
                             except Exception as error:
                                 dialogs.append(('screenshot', str(error)))
                     def step():
-                        # ***<module>.main.step, None: Failure: Compilation Error
                         if app.busy:
                             app.after(100, step)
                             return

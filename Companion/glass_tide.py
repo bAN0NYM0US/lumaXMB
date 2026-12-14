@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'glass_tide.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Port of the app\'s PS3 Glass Wave renderer (src/glass_tide.h, scalar path).\n\nThe scalar path is the app\'s own host reference for regression captures; this\nmodule follows it line by line with numpy over the whole mesh. It covers the\nsteady XMB state, which is what a theme preview shows: no boot/launch sequence,\nno orbit roll or contour flattening, no bloom halo, arrival complete. Breathing\nand the travelling sweep come in through `sweep` (per screen column) and the\nalready-pulsed light/glow values.\n\nReturns vertex positions in the 960x544 screen and RGBA8 colours, laid out as\ngrid[column][band] exactly like the C code, so the caller can draw the same\ntriangle strips in the same order with ordinary alpha blending."""
 from __future__ import annotations
 import math

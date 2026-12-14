@@ -1,8 +1,3 @@
-# Decompiled with PyLingual (https://pylingual.io)
-# Internal filename: 'packages.py'
-# Bytecode version: 3.12.0rc2 (3531)
-# Source timestamp: 1970-01-01 00:00:00 UTC (0)
-
 """Package identification and device installation for the Install tab.\n\nThree lumaXMB packages are recognised by TITLE_ID. All of them are copied to\nux0:/data/install/ (never the storage root) with read-back verification. The\nmain application can additionally be *staged* for the Test Utility\'s\n\"Install staged XMB update\" action: the companion owns the Wi-Fi pairing key,\nso it writes the same HMAC-signed record lumaXMB\'s downloader would write\n(src/update_protocol.h), and the utility re-verifies everything on the Vita\nbefore promoting. Nothing here installs anything by itself."""
 from __future__ import annotations
 import hashlib
@@ -66,7 +61,7 @@ def inspect(path: Path) -> Package:
     return Package(path, title_id, title, version, len(data), hashlib.sha256(data).hexdigest(), total, kind, note)
 def scan_folder(folder: Path) -> List[Package]:
     out = []
-    for p in sorted(Path(folder).glob('*.vpk')):
+    for p in sorted((p for p in Path(folder).iterdir() if p.is_file() and p.suffix.lower() == '.vpk'), key=lambda p: p.name.lower()):
         try:
             out.append(inspect(p))
         except (ValueError, OSError, zipfile.BadZipFile):
