@@ -2,7 +2,9 @@
 
 **Your Vita, the way it was meant to be played.**
 
-[![PlayStation Vita](https://img.shields.io/badge/PlayStation-Vita-003791?style=flat-square&logo=playstation&logoColor=white)](https://bAN0NYM0US.github.io/lumaXMB/) [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/nW6XkHmd3W) [![YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@frozennorthproductions)
+[![PlayStation Vita](https://img.shields.io/badge/PlayStation-Vita-003791?style=flat&logo=playstation&logoColor=white)](https://bAN0NYM0US.github.io/lumaXMB/) [![Alpha Testing](https://img.shields.io/badge/Status-Alpha-C8C2B8?style=flat&logo=circleci&logoColor=white)](https://github.com/bAN0NYM0US/lumaXMB) [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat&logo=discord&logoColor=white)](https://discord.gg/nW6XkHmd3W) [![YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=flat&logo=youtube&logoColor=white)](https://www.youtube.com/@frozennorthproductions)
+
+![Banner](Assets/banner.png)
 
 [Project page & setup](https://bAN0NYM0US.github.io/lumaXMB/#top) · [Alpha test & log guide](https://bAN0NYM0US.github.io/lumaXMB/alpha-testing.html) · [Controls & user guide](https://bAN0NYM0US.github.io/lumaXMB/controls.html) · [Desktop Engine for Wallpaper Engine](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html) · [Discord testing channel](https://discord.gg/nW6XkHmd3W)
 
@@ -10,11 +12,13 @@
 
 | Package | What to use |
 | --- | --- |
-| [Test Utility installer 2.57 VPK](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.57/lumaXMB-Installer-2.57.vpk) | The one unified build: installs lumaXMB **3.05**, the Adrenaline helper and resources. Detects your system automatically at install time. |
+| [Test Utility Installer 2.57](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.57/lumaXMB-Installer-2.57.vpk) | The one unified build: installs lumaXMB **3.05**, the Adrenaline helper and resources. Detects your system automatically at install time. |
 | [Companion app for Windows](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Companion-Windows.exe) | Completely optional media, artwork, transfer, theme and log tools. |
 | [Desktop Engine / Wallpaper Engine package](https://github.com/bAN0NYM0US/LumaXMB/releases/download/desktop-extras/lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
 
 ## A quick look
+
+![Banner](Assets/features.png)
 
 | Games | Movies |
 | --- | --- |
@@ -60,18 +64,3 @@ With a temporary session active, supported games launched through lumaXMB use th
 
 [Report an issue](https://github.com/bAN0NYM0US/LumaXMB/issues) with the build, Vita model/firmware, reproduction steps and logs when available. Feedback helps improve the next build quickly.
 
-## Installer 2.57
-
-Installer **2.57** is the one unified build: a single VPK that detects your system at install time, bundles lumaXMB **3.05** and Launch Assistant **1.03**, and includes legacy profiles built in for compatibility. Download it from the [2.57 release](https://github.com/bAN0NYM0US/lumaXMB/releases/tag/alpha-2.57). Autoboot works and can be used.
-
-## Notes from the 2.01 build
-
-Spotify is temporarily unavailable. Support will return in a future revision. Saved account data is retained.
-
-Permanent-session startup is not fixed by this release; activation is disabled. Do not re-enable it through an older utility or external plugin tool. Temporary sessions remain experimental. Build and package checks are distinct from physical-device validation.
-
-Installer 2.01 removes the Select+L+R temporary-session stop shortcut, restores the game artwork download option in XMB, and adds a mounted lookup for encrypted installed game backgrounds. Use Test Utility Stop or reboot to end a temporary session. Reboot before starting the updated session module. Background mounting and display still require physical-device validation.
-
-Installer 2.01 fixes the Enhanced profile background blur appearing only in the upper-left quarter. 
-
-Installer 2.01 makes background blur Off by default in both setup profiles and all built-in defaults. Previously saved blur is turned Off once on upgrade; enabling blur manually afterward remains saved. Permanent sessions and autoboot remain disabled.
