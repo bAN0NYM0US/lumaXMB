@@ -73,6 +73,15 @@ and the bundle manifest; the Launch Assistant entry was already
 correct). `tools/build-2.57.sh` now also verifies the embedded
 table (sha, size, unpacked) against `manifest.json` at build
 time, which is the check that was missing. The 2.56 installer
-has the same stale size fields and is superseded by this build.
-Rebuilt VPK SHA‑256:
-`d5e9fe2c107d518bcf31b7453c517df4e1ba79a60ca3f744eb16888f2fd6f5a4`.
+has the same stale size fields and additionally a stale Launch
+Assistant version string (`01.02` recorded vs the bundled
+`01.03`), which failed its Launch Assistant install step; both
+are corrected in the 2.56 release asset (title there remains
+“lumaXMB 2.56 (merged)”, and that build is now hardware‑confirmed
+working on a current‑profile Enso device). The 2.57 Test Utility
+title bar also had a “(merged)” suffix baked into its title
+string; that is removed here (no suffix after 2.57, as the main
+build going forward), in both the title‑bar string and the
+alpha‑checklist header string. Rebuilt VPK SHA‑256:
+`2039d194c31cc7a138484cd1c94cc5c2651907a2e4f6415940a6d96a711ec095`
+(previous corrected build: `d5e9fe2c…`).
