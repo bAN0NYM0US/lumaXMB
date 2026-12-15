@@ -75,8 +75,8 @@ man = json.loads(pathlib.Path("vpk-src/assets/bundle/manifest.json").read_text()
 ok = True
 for pkg in man["packages"]:
     i = elf.find(pkg["sha256"].encode())
-    good = i >= 0 and struct.unpack_from("<II", elf, i + 66) == (pkg["size"], pkg["unpacked"])
-    print(("OK  " if good else "FAIL"), pkg["title"], "embedded sha/size/unpacked")
+    good = i >= 0 and struct.unpack_from("<II", elf, i + 66) == (pkg["size"], pkg["unpacked"]) and elf[i-6:i] == (pkg["version"].encode() + b"\x00")[:6]
+    print(("OK  " if good else "FAIL"), pkg["title"], "embedded version/sha/size/unpacked")
     ok = ok and good
 sys.exit(0 if ok else 1)
 PY

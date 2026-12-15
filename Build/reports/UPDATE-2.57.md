@@ -82,6 +82,13 @@ working on a current‑profile Enso device). The 2.57 Test Utility
 title bar also had a “(merged)” suffix baked into its title
 string; that is removed here (no suffix after 2.57, as the main
 build going forward), in both the title‑bar string and the
-alpha‑checklist header string. Rebuilt VPK SHA‑256:
-`2039d194c31cc7a138484cd1c94cc5c2651907a2e4f6415940a6d96a711ec095`
-(previous corrected build: `d5e9fe2c…`).
+alpha‑checklist header string. Finally, the 2.55‑based
+installer’s app‑only setup mode silently skipped the optional
+Launch Assistant package; the setup loop’s mode branch and the
+install dialog handler’s setup‑mode argument are patched so the
+default install (including the install‑with‑autoboot option)
+runs the full setup and installs the PSP helper out of the box.
+That behavior is hardware‑confirmed on a current‑profile Enso
+device for both 2.56 and 2.57. Rebuilt VPK SHA‑256:
+`ef09952f199247e625a2118fc421e828e1b4d0399cea7ef2068c692acbc1558e`
+(previous corrected builds: `2039d194…`, `d5e9fe2c…`).
