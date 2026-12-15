@@ -2759,12 +2759,13 @@ app0:/assets/utility-splash.png
 {}[]<>=>;"|&*#
 ux0:/data/lumaXMB/home-test/alpha-checklist.bin
 ux0:/data/lumaXMB/home-test/alpha-checklist.txt
-lumaXMB Test Utility 2.57 (merged)   : manual observations, not automatic proof.
+lumaXMB Test Utility 2.57            : manual observations, not automatic proof.
 Recognized startup plugins will be paused when you confirm.
 Startup setup requires ur0 to be the active tai configuration.
 LiteLab
 Press Cross again to reboot, or Circle to cancel.
-XrossMediaBar Test Utility 2.57 (merged)   
+XrossMediaBar Test Utility 2.57
+           
 %s  %llu / %llu KiB
 No results yet.
 load %s / resolve import table / module %04X
