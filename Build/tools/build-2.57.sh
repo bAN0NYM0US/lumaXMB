@@ -66,6 +66,21 @@ print(("OK  " if digest == lp["sha256"] else "FAIL"), lp["archive"])
 sys.exit(0 if digest == lp["sha256"] else 1)
 PY
 
+echo "== verifying installer embedded bundle table against manifest =="
+python3 - <<'PY'
+import json, pathlib, struct, subprocess, sys
+subprocess.run([sys.executable, "tools/fself_extract.py", "vpk-src/eboot.bin", ".cache/outer-check.elf"], check=True, stdout=subprocess.DEVNULL)
+elf = pathlib.Path(".cache/outer-check.elf").read_bytes()
+man = json.loads(pathlib.Path("vpk-src/assets/bundle/manifest.json").read_text())
+ok = True
+for pkg in man["packages"]:
+    i = elf.find(pkg["sha256"].encode())
+    good = i >= 0 and struct.unpack_from("<II", elf, i + 66) == (pkg["size"], pkg["unpacked"])
+    print(("OK  " if good else "FAIL"), pkg["title"], "embedded sha/size/unpacked")
+    ok = ok and good
+sys.exit(0 if ok else 1)
+PY
+
 echo "== packing outer VPK (Installer 2.57, one unified build) =="
 python3 tools/make_vpk.py pack vpk-src "$OUT/lumaXMB-Installer-2.57.vpk"
 python3 - <<'PY'

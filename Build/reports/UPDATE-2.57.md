@@ -54,3 +54,25 @@ existing retained‑files failure message.
 - Fresh‑clone build reproduces the candidate byte‑for‑byte
   (deterministic packing; fetched payloads hash‑verified).
 - Tracked tree scanned: no build‑machine or maintainer identifiers.
+
+## Correction (2026‑12‑14) — installer bundle size fields
+
+First hardware test report: setup stopped at bundle verification
+with “bundled package is damaged or missing” on a current‑profile
+Enso device, while the original single‑profile build installed
+fine. Diagnosis: the installer’s embedded bundle table (in the
+outer `eboot`) carries, per package, the version, SHA‑256 hex,
+file size and unpacked size, and verification compares the
+installed bundle file’s size and hash against all of them. The
+2.57 port updated the table’s SHA‑256 strings to the union
+packages but left the size/unpacked fields at the previous
+single‑profile inner package’s values, so verification failed
+on size before hashing. Fixed in the tracked outer `eboot.bin`
+and ELF copy (size/unpacked now match the union inner package
+and the bundle manifest; the Launch Assistant entry was already
+correct). `tools/build-2.57.sh` now also verifies the embedded
+table (sha, size, unpacked) against `manifest.json` at build
+time, which is the check that was missing. The 2.56 installer
+has the same stale size fields and is superseded by this build.
+Rebuilt VPK SHA‑256:
+`d5e9fe2c107d518bcf31b7453c517df4e1ba79a60ca3f744eb16888f2fd6f5a4`.
