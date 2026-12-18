@@ -3,11 +3,11 @@
   "packages": [
     {
       "title": "LUMAXMB01",
-      "version": "03.05",
-      "size": 21305705,
-      "unpacked": 28109788,
-      "sha256": "64ef047a2bd9902f62ba4f26bb94487a6ee3e3e96e8f02fe0aa0aeb20f56ba81",
-      "eboot_sha256": "b1827d017a49e36226c9486db54553641b31822fa2621c337c466cb59314d3be",
+      "version": "03.06",
+      "size": 24657791,
+      "unpacked": 44645773,
+      "sha256": "fa046de1e9070a6c63e025567b13b572c869df1cfda5951c49fd7137a4b35489",
+      "eboot_sha256": "fedf6d72581bed185fdeeee2bcc9cc3d26f851b1e41d511d7e5fa934a2ca5a66",
       "name": "lumaXMB",
       "archive": "assets/bundle/LUMAXMB01.vpk"
     },

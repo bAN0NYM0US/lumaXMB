@@ -1,59 +1,60 @@
-# Build/ — Installer 2.57 (one unified build)
+# Build/ — Installer 2.58 (one unified build)
 
-Recovered/merged on 2026-12-13 from the shipped release VPKs.
-Original release files were never modified; all work was done on
-copies. See `reports/UPDATE-2.57.md` for the port notes and the
-current limitations, and `reports/MERGED-2.56.md` for the merge that
-preceded this update.
+Updated for 2.58 (UsagiForge). Earlier history: recovered/merged on
+2026‑12‑13 from the shipped release VPKs (see `reports/UPDATE-2.57.md`
+and `reports/MERGED-2.56.md`).
 
 ## What is in here
 
 | Path | Contents |
 |---|---|
-| `vpk-src/` | Outer Test Utility tree for 2.57. `eboot.bin` is the current installer with the unified firmware gate (accepts either legacy or current system module IDs) and neutral merged titles. Three payloads are fetched/built at build time (below). |
-| `inner-src/LUMAXMB01/` | Inner package: shared assets + the primary profile stack + legacy profile stacks (kept built‑in), current autoboot module active plus the legacy one retained. Its `eboot.bin` is fetched at build time. |
+| `vpk-src/` | Outer Test Utility tree for 2.58 (inner lumaXMB 3.06): unified firmware gate, simplified 5‑item main menu with single‑click **Install or update lumaXMB** (installs everything, enables permanent sessions + Return to XMB + autoboot by default, then auto‑reboots). |
+| `inner-src/LUMAXMB01/` | Inner package with the UsagiForge frontend (combined UsagiPKGi + VitaForge catalogs, bundled in `assets/store/` for offline use) plus shared assets and profile stacks. Its patched `eboot.bin` is committed in this tree. |
 | `inner-src/LUMAPSP01/` | Launch Assistant package. |
-| `elf/merged/` | Every executable in this build as ARM ELF (SELF segments are plain/zlib; conversion via `tools/fself_extract.py`). Build‑machine path strings in ELF copies are redacted same‑length. |
-| `decompiled/merged/` | Ghidra pseudo‑C for the executables (reconstruction aid — not original C source). |
-| `strings/merged/` | `strings` dumps of the ELFs. |
+| `elf/merged/` | Every executable in this build as ARM ELF (SELF segments are plain/zlib; conversion via `tools/fself_extract.py`). Upstream build‑machine path strings in these reference copies are redacted same‑length. |
+| `decompiled/merged/` | Ghidra pseudo‑C for the executables (2.57‑era reconstruction aid — not original C source; not regenerated for 2.58). |
+| `strings/merged/` | `strings` dumps of the ELFs (2.57‑era). |
 | `reports/` | Comparison/inventory reports and merge/port notes. |
-| `tools/` | `build-2.57.sh`, `make_vpk.py` (deterministic pack/verify), `update_bundle_manifest.py`, `fself_extract.py`. |
+| `tools/` | `build-2.58.sh`, `make_vpk.py` (deterministic pack/verify), `update_bundle_manifest.py`, `fself_extract.py`. |
 
 ## Identifier redaction & fetched payloads
 
 No identifying information (original build‑machine paths/usernames, or
-maintainer machine paths) is present in this folder's tracked files —
-verified by scanning for those byte patterns before upload. Three
-shipped payloads embed such identifiers inside the binaries/metadata
-themselves and are not stored here; `tools/build-2.57.sh` fetches the
-first two from the public `alpha-2.55` release and hash‑verifies them,
-and builds the third deterministically from `inner-src/`:
+maintainer machine paths) is present in this folder's tracked source
+files — verified by scanning for those byte patterns before upload.
+Shipped binaries contain pre‑existing upstream library assert path
+strings (stb_vorbis/dr_libs `__FILE__` paths, already public since
+2.55); the `elf/merged/` reference copies have those redacted
+same‑length. Payloads fetched/built at build time:
 
-- `vpk-src/assets/bundle/resources.zip` (fetched, SHA‑256 verified)
-- `inner-src/LUMAXMB01/eboot.bin` (fetched, SHA‑256 verified)
-- `vpk-src/assets/bundle/LUMAXMB01.vpk` (built, SHA‑256 verified)
+- `vpk-src/assets/bundle/resources.zip` (fetched from the public
+  `alpha-2.57` release, SHA‑256 verified; unchanged since 2.55)
+- `vpk-src/assets/bundle/LUMAXMB01.vpk` (built deterministically
+  from `inner-src/`, SHA‑256 verified). The patched frontend
+  `inner-src/LUMAXMB01/eboot.bin` is committed in this tree so the
+  build needs no SELF packing tool.
 
 ## Rebuild (macOS / Linux)
 
 ```bash
-bash tools/build-2.57.sh
+bash tools/build-2.58.sh
 ```
 
 Requires Python 3 (stdlib), `curl`, `unzip`. First run needs network
-once (to fetch the two payloads into `.cache/`); later runs are
-offline. Packing is deterministic: same contents → same bytes.
-Output: `out/lumaXMB-Installer-2.57.vpk`. See the wiki Building pages
-for the step‑by‑step version. Windows build instructions are
-intentionally not provided.
+once (to fetch `resources.zip` into `.cache/`); later runs are
+offline. Packing is deterministic: same contents → same bytes, and
+the script asserts the output SHA‑256 matches the published 2.58
+release. Output: `out/lumaXMB-Installer-2.58.vpk`. See the wiki
+Building pages for the step‑by‑step version. Windows build
+instructions are intentionally not provided.
 
 ## Status
 
-2.57 is the single unified build going forward: one VPK, one installer,
+2.58 is the single unified build going forward: one VPK, one installer,
 detects the system at install time, legacy profile stacks retained
-inside the package for compatibility. The frontend loads the primary
-profile stack; automatic legacy‑stack selection inside the frontend is
-pending (see `reports/UPDATE-2.57.md`). Development is focused on the
-current profile, with legacy compatibility kept best‑effort.
+inside the package for compatibility. Fresh installs default to
+everything on (permanent sessions, Return to XMB, autoboot, PSP
+helper) with a single‑click install that auto‑reboots into lumaXMB.
 Hardware testing on legacy systems is not available to the maintainer
 (current‑profile device only) — reports from legacy users welcome.
 Autoboot works and can be used.

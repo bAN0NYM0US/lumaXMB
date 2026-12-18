@@ -12,9 +12,9 @@
 
 | Package | What to use |
 | --- | --- |
-| [Test Utility Installer 2.57](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.57/lumaXMB-Installer-2.57.vpk) | The one unified build: installs lumaXMB **3.05**, the Adrenaline helper and resources. Detects your system automatically at install time. |
+| [Test Utility Installer 2.58](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.58/lumaXMB-Installer-2.58.vpk) | The one unified build: installs lumaXMB **3.06**, the Adrenaline helper and resources. Detects your system automatically at install time. |
 | [Companion app for macOS](https://github.com/bAN0NYM0US/lumaXMB/releases/download/companion-2.0-macos/lumaXMB-Companion-macOS.dmg) | Completely optional media, artwork, transfer, theme and log tools for macOS. |
-| [Companion app for Linux](https://github.com/bAN0NYM0US/lumaXMB/releases/download/companion-2.0-macos/lumaXMB-Companion-Linux.appimage) | ompletely optional media, artwork, transfer, theme and log tools for Linux. |
+| [Companion app for Linux](https://github.com/bAN0NYM0US/lumaXMB/releases/download/companion-2.0-macos/lumaXMB-Companion-Linux.appimage) | Completely optional media, artwork, transfer, theme and log tools for Linux. |
 | [Desktop Engine / Wallpaper Engine package](lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
 
 ## A quick look
@@ -31,7 +31,9 @@ Lightweight previews. Full-resolution captures and more features are on the proj
 
 ## Get started
 
-On a homebrew-enabled Vita running **3.60 or higher**, copy the installer VPK by normal USB drag-and-drop or FTP, install it in VitaShell, then open **Test Utility → Set up lumaXMB**. Choose **Launch lumaXMB** when setup finishes. The companion is completely optional.
+On a homebrew-enabled Vita running **3.60 or higher**, copy the installer VPK by normal USB drag-and-drop or FTP, install it in VitaShell, then open **Test Utility → Install or update lumaXMB**. That single click installs everything (lumaXMB, permanent sessions, Return to XMB, autoboot and the Adrenaline helper) and the Vita **reboots automatically** straight into lumaXMB. If a game ever fails to launch, reboot once — autoboot reinitializes the backend services. To bypass autoboot for one boot, hold **Circle** during startup to open LiveArea; as a failsafe, boot with plugins disabled. The companion is completely optional.
+
+Inside lumaXMB, **UsagiForge** combines the UsagiPKGi and VitaForge catalogs (Vita/PSP/PS1 games, DLC, homebrew and plugins), bundled for offline use. Its download progress indicator isn't working yet — return to LiveArea and let downloads finish installing there.
 
 For Desktop Engine, extract the complete ZIP, open **lumaXMB Desktop Engine.exe**, then choose your display and live settings in Wallpaper Engine. Requires Wallpaper Engine on Windows; no Python installation is needed.
 
@@ -57,11 +59,11 @@ While inside lumaXMB, including its integrated desktop client, normal PS-button 
 
 With a temporary session active, supported games launched through lumaXMB use the native PS menu with **Return to XMB** and **Return to LiveArea** options. These return features remain experimental, and another plugin that changes PS-button or quick-menu behavior may interfere.
 
-**Temporary sessions remain available until stopped or the Vita restarts. Permanent sessions remain unavailable in this alpha; autoboot works and can be used.** Open Test Utility 2.57 after updating: it preserves backups, clears permanent-session settings and removes only its own boot entry. If prompted, restart before setup or a temporary session. Unrelated plugins, media, games and saves are retained. A device already unable to boot needs recovery first.
+**Since 2.58, the single-click install enables permanent sessions, Return to XMB and autoboot by default** (fresh installs default to everything on). Session options live under **Session Settings** in Test Utility 2.58; temporary sessions remain available there until stopped or the Vita restarts. Unrelated plugins, media, games and saves are retained. A device already unable to boot needs recovery first.
 
 ## Alpha feedback
 
-**Participate in the alpha test.** Expect bugs and unfinished features. Built and tested on a PS Vita 1000; compatibility may vary. **Autoboot works and can be used.** Temporary sessions and the permanent-session restriction are explained in the [illustrated guide](https://bAN0NYM0US.github.io/lumaXMB/#setup).
+**Participate in the alpha test.** Expect bugs and unfinished features. Built and tested on a PS Vita 1000; compatibility may vary. **Autoboot works and can be used.** Sessions and the single-click install are explained in the [illustrated guide](https://bAN0NYM0US.github.io/lumaXMB/#setup).
 
 [Report an issue](https://github.com/bAN0NYM0US/LumaXMB/issues) with the build, Vita model/firmware, reproduction steps and logs when available. Feedback helps improve the next build quickly.
 
