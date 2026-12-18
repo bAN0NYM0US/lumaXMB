@@ -1,6 +1,6 @@
 out/
 .cache/
-# fetched/built at build time (see tools/build-2.56.sh)
+# fetched/built at build time (see tools/build-2.58.sh)
 vpk-src/assets/bundle/LUMAXMB01.vpk
 vpk-src/assets/bundle/resources.zip
-inner-src/LUMAXMB01/eboot.bin
+# inner-src/LUMAXMB01/eboot.bin is committed (patched 2.58 frontend payload)
