@@ -12,7 +12,7 @@
 
 | Package | What to use |
 | --- | --- |
-| [Test Utility Installer 2.58](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.58/lumaXMB-Installer-2.58.vpk) | The one unified build: installs lumaXMB **3.06**, the Adrenaline helper and resources. Detects your system automatically at install time. |
+| [Test Utility Installer 2.59](https://github.com/bAN0NYM0US/LumaXMB/releases/download/alpha-2.59/lumaXMB-Installer-2.59.vpk) | The one unified build: installs lumaXMB **3.06**, the Adrenaline helper and resources. Detects your system automatically at install time. **2.59 is an install fix for Enso 3.60** (the firmware gate rejected 3.60 devices); unchanged on 3.65. |
 | [Companion app for macOS](https://github.com/bAN0NYM0US/lumaXMB/releases/download/companion-2.0-macos/lumaXMB-Companion-macOS.dmg) | Completely optional media, artwork, transfer, theme and log tools for macOS. |
 | [Companion app for Linux](https://github.com/bAN0NYM0US/lumaXMB/releases/download/companion-2.0-macos/lumaXMB-Companion-Linux.appimage) | Completely optional media, artwork, transfer, theme and log tools for Linux. |
 | [Desktop Engine / Wallpaper Engine package](lumaXMB-Desktop-Engine-Wallpaper-Engine-2026-10-25.zip) | Windows desktop waves and live controls. [Installation guide](https://bAN0NYM0US.github.io/lumaXMB/desktop-engine.html#install). |
